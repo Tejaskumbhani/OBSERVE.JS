@@ -84,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Drop one snippet into any site to track clicks, page views, network requests, JS errors, and funnel drop-off. Built for product and engineering teams.",
       },
       { name: "author", content: "Observe.js" },
-      { property: "og:title", content: "Observe.js — Front-end observability" },
+      { property: "og:title", content: "Observe.js — Front-end observability for every click and error" },
       {
         property: "og:description",
         content:
@@ -92,6 +92,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Observe.js — Front-end observability for every click and error" },
+      { name: "description", content: "Track user interactions across your website to identify engagement patterns and points of friction." },
+      { property: "og:description", content: "Track user interactions across your website to identify engagement patterns and points of friction." },
+      { name: "twitter:description", content: "Track user interactions across your website to identify engagement patterns and points of friction." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/4cc98604-d023-4ed0-90e1-ee60c14402e4/id-preview-3b9dcea8--c9eced65-c3ea-49be-b8ed-57dd59b600c2.lovable.app-1781939680129.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/4cc98604-d023-4ed0-90e1-ee60c14402e4/id-preview-3b9dcea8--c9eced65-c3ea-49be-b8ed-57dd59b600c2.lovable.app-1781939680129.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
