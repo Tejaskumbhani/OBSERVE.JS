@@ -417,11 +417,19 @@ const ProjectsPanel = forwardRef<
       </header>
       <div className="p-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {projects.map((p) => (
-          <button
+          <div
             key={p.id}
+            role="button"
+            tabIndex={0}
             onClick={() => onPick(p.id)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onPick(p.id);
+              }
+            }}
             className={
-              "text-left rounded-lg border p-3.5 transition-colors group " +
+              "text-left rounded-lg border p-3.5 transition-colors group cursor-pointer " +
               (active === p.id
                 ? "border-primary/50 bg-primary/[0.06]"
                 : "border-white/8 bg-white/[0.02] hover:bg-white/[0.04]")
@@ -449,7 +457,7 @@ const ProjectsPanel = forwardRef<
                 <Trash2 className="size-3.5" />
               </button>
             </div>
-          </button>
+          </div>
         ))}
 
         <form
