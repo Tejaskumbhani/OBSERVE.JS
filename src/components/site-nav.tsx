@@ -5,11 +5,10 @@ import { Github } from "lucide-react";
 
 const links = [
   { to: "/features", label: "Features" },
-  { to: "/integrations", label: "Solutions" },
   { to: "/integrations", label: "Integrations" },
   { to: "/pricing", label: "Pricing" },
-  { to: "/pricing", label: "Enterprise" },
   { to: "/docs", label: "Docs" },
+  { to: "/about", label: "Company" },
 ] as const;
 
 export function SiteNav() {
