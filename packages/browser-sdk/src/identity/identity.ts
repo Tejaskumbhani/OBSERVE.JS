@@ -27,9 +27,9 @@ export class IdentityManager {
     local.set(K_DEVICE, deviceId);
 
     const userId = local.get(K_USER) || undefined;
-    const userTraits = safeJSON(local.get(K_USER_TRAITS)) || undefined;
+    const userTraits = safeJSON<Record<string, unknown>>(local.get(K_USER_TRAITS));
     const groupId = local.get(K_GROUP) || undefined;
-    const groupTraits = safeJSON(local.get(K_GROUP_TRAITS)) || undefined;
+    const groupTraits = safeJSON<Record<string, unknown>>(local.get(K_GROUP_TRAITS));
 
     const { sessionId, sessionStartedAt } = this.rollSession();
 
