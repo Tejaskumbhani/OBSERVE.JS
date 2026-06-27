@@ -333,7 +333,7 @@ function ErrorsPage() {
           <EventsTable />
         </div>
       </div>
-    </div>
+    </AdminShell>
   );
 }
 
