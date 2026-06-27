@@ -70,7 +70,8 @@ function AboutPage() {
         </div>
       </section>
 
-      <CtaSection />
+      <SocialProof />
+      <FinalCta />
     </PageShell>
   );
 }
