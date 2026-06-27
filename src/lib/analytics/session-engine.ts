@@ -157,7 +157,7 @@ export async function upsertSessions(
       browser_version: d.browserVersion ?? (prev?.browser_version as string | undefined) ?? null,
       os: d.os ?? (prev?.os as string | undefined) ?? null,
       is_bounce: pageviews <= 1,
-      is_returning: knownSet.has(d.visitorId),
+      is_returning: known.has(d.visitorId),
     };
   });
 
