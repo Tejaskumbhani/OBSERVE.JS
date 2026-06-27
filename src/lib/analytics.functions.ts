@@ -23,7 +23,8 @@ function defaultRange(from?: string, to?: string) {
   return { from: fromDate.toISOString(), to: toDate.toISOString() };
 }
 
-async function assertSiteAccess(siteId: string, supabase: { from: (t: string) => { select: (c: string) => { eq: (col: string, val: string) => { maybeSingle: () => Promise<{ data: unknown; error: unknown }> } } } }) {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function assertSiteAccess(siteId: string, supabase: any) {
   const { data, error } = await supabase
     .from("sites").select("id").eq("id", siteId).maybeSingle();
   if (error || !data) throw new Error("Forbidden: site not accessible");
