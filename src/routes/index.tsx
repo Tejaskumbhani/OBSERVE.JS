@@ -70,22 +70,13 @@ function HomePage() {
                 <span className="text-muted">{"<script>"}</span>
                 {"\n  "}
                 <span className="text-primary">window</span>
-                {".OBSERVE_ID = "}
-                <span className="text-amber-400">{"'prj_829x'"}</span>
+                {".__OBSERVE_ID = "}
+                <span className="text-amber-400">{"'your-tracking-key'"}</span>
                 {";\n  "}
                 <span className="text-primary">import</span>
-                {" { init } "}
-                <span className="text-primary">from</span>{" "}
-                <span className="text-amber-400">{"'@observe/sdk'"}</span>
-                {";\n  init({ "}
-                <span className="text-zinc-400">heatmaps</span>
-                {": "}
-                <span className="text-cyan-400">true</span>
-                {", "}
-                <span className="text-zinc-400">errors</span>
-                {": "}
-                <span className="text-cyan-400">true</span>
-                {" });\n"}
+                {"("}
+                <span className="text-amber-400">{"'/observe.js'"}</span>
+                {")\n"}
                 <span className="text-muted">{"</script>"}</span>
               </CodeSnippet>
             </div>
