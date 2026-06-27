@@ -117,26 +117,26 @@ export function SiteNav() {
 
       {/* Mobile panel */}
       {open && (
-        <div className="lg:hidden border-t border-border bg-background/95 backdrop-blur-xl">
-          <div className="px-4 sm:px-6 py-5 space-y-1">
+        <div className="lg:hidden mx-auto max-w-5xl mt-2 rounded-2xl border border-white/10 bg-black/80 backdrop-blur-xl shadow-elevated">
+          <div className="px-4 py-4 space-y-1">
             {links.map((l) => (
               <Link
                 key={l.to}
                 to={l.to}
                 onClick={() => setOpen(false)}
-                className="block px-3 py-3 rounded-md text-[15px] font-medium text-muted hover:text-foreground hover:bg-accent"
-                activeProps={{ className: "text-foreground bg-accent" }}
+                className="block px-3 py-2.5 rounded-lg text-[14px] font-medium text-muted hover:text-foreground hover:bg-white/5"
+                activeProps={{ className: "text-foreground bg-white/[0.06]" }}
                 activeOptions={{ exact: true }}
               >
                 {l.label}
               </Link>
             ))}
-            <div className="pt-4 mt-3 border-t border-border space-y-2">
+            <div className="pt-3 mt-3 border-t border-white/10 space-y-2">
               {isAuthed ? (
                 <Link
                   to="/dashboard"
                   onClick={() => setOpen(false)}
-                  className="block w-full text-center bg-foreground text-background px-4 py-3 rounded-md text-sm font-semibold"
+                  className="block w-full text-center bg-white text-black px-4 py-2.5 rounded-full text-sm font-medium"
                 >
                   Open dashboard
                 </Link>
@@ -145,7 +145,7 @@ export function SiteNav() {
                   <Link
                     to="/auth"
                     onClick={() => setOpen(false)}
-                    className="block w-full text-center border border-border bg-surface/60 px-4 py-3 rounded-md text-sm font-medium"
+                    className="block w-full text-center border border-white/10 bg-white/[0.03] px-4 py-2.5 rounded-full text-sm font-medium"
                   >
                     Sign in
                   </Link>
@@ -153,9 +153,9 @@ export function SiteNav() {
                     to="/auth"
                     search={{ mode: "signup" } as never}
                     onClick={() => setOpen(false)}
-                    className="block w-full text-center bg-foreground text-background px-4 py-3 rounded-md text-sm font-semibold"
+                    className="block w-full text-center bg-white text-black px-4 py-2.5 rounded-full text-sm font-medium"
                   >
-                    Start free →
+                    Start free
                   </Link>
                 </>
               )}
@@ -163,7 +163,7 @@ export function SiteNav() {
                 href="https://github.com"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-center gap-2 px-4 py-3 text-sm text-muted hover:text-foreground"
+                className="flex items-center justify-center gap-2 px-4 py-2.5 text-sm text-muted hover:text-foreground"
               >
                 <Github className="size-4" /> GitHub
               </a>
