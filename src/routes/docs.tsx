@@ -67,29 +67,20 @@ function DocsPage() {
               For frameworks like React, Next.js, and Vue — use the typed SDK.
             </p>
             <CodeSnippet filename="app.tsx">
-              <span className="text-primary">import</span>{" "}
-              <span className="text-foreground">{"{ init }"}</span>{" "}
-              <span className="text-primary">from</span>{" "}
-              <span className="text-amber-400">{"'@observe/sdk'"}</span>
-              {";\n\n"}
-              <span className="text-foreground">init</span>
-              {"({\n  "}
-              <span className="text-zinc-400">projectId</span>
-              {": "}
-              <span className="text-amber-400">{"'prj_YOUR_ID'"}</span>
-              {",\n  "}
-              <span className="text-zinc-400">heatmaps</span>
-              {": "}
-              <span className="text-cyan-400">true</span>
-              {",\n  "}
-              <span className="text-zinc-400">errors</span>
-              {": "}
-              <span className="text-cyan-400">true</span>
-              {",\n  "}
-              <span className="text-zinc-400">network</span>
-              {": "}
-              <span className="text-cyan-400">true</span>
-              {",\n});\n"}
+              <span className="text-primary">window</span>
+              {".__OBSERVE_ID = "}
+              <span className="text-amber-400">{"'your-tracking-key'"}</span>
+              {";\n"}
+              <span className="text-primary">await import</span>
+              {"("}
+              <span className="text-amber-400">{"'/observe.js'"}</span>
+              {")\n\n// Or after init:\n"}
+              <span className="text-foreground">window</span>
+              {".observe.track("}
+              <span className="text-amber-400">{"'signup_completed'"}</span>
+              {", { plan: "}
+              <span className="text-amber-400">{"'pro'"}</span>
+              {" });\n"}
             </CodeSnippet>
           </div>
 
