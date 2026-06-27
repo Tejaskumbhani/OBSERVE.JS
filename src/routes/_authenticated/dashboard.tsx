@@ -1,6 +1,17 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useState, useEffect, Suspense } from "react";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useState, useEffect, useRef, Suspense } from "react";
 import { useSuspenseQuery, useQueryClient, queryOptions } from "@tanstack/react-query";
+import {
+  Activity,
+  AlertTriangle,
+  ArrowUpRight,
+  Copy,
+  MousePointerClick,
+  Network,
+  Sparkles,
+  Trash2,
+  TrendingUp,
+} from "lucide-react";
 import {
   getUserTeams,
   getTeamSites,
@@ -14,14 +25,18 @@ import {
 } from "@/lib/dashboard.functions";
 import { useServerFn } from "@tanstack/react-start";
 import { CodeSnippet } from "@/components/code-snippet";
-import { supabase } from "@/integrations/supabase/client";
 import { OnboardingWizard } from "@/components/onboarding-wizard";
+import {
+  DashboardChrome,
+  type Env,
+  type Project,
+  type Range,
+} from "@/components/dashboard/shell";
+
+/* ============================== Queries ============================== */
 
 const teamsQueryOptions = () =>
-  queryOptions({
-    queryKey: ["teams"],
-    queryFn: () => getUserTeams(),
-  });
+  queryOptions({ queryKey: ["teams"], queryFn: () => getUserTeams() });
 
 const sitesQueryOptions = (teamId: string) =>
   queryOptions({
@@ -29,7 +44,7 @@ const sitesQueryOptions = (teamId: string) =>
     queryFn: () => getTeamSites({ data: { teamId } }),
   });
 
-const statsQueryOptions = (siteId: string, range: "24h" | "7d" | "30d") =>
+const statsQueryOptions = (siteId: string, range: Range) =>
   queryOptions({
     queryKey: ["stats", siteId, range],
     queryFn: () => getSiteStats({ data: { siteId, range } }),
@@ -41,19 +56,19 @@ const eventsQueryOptions = (siteId: string) =>
     queryFn: () => getRecentEvents({ data: { siteId, limit: 50 } }),
   });
 
-const heatmapQueryOptions = (siteId: string, range: "24h" | "7d" | "30d") =>
+const heatmapQueryOptions = (siteId: string, range: Range) =>
   queryOptions({
     queryKey: ["heatmap", siteId, range],
     queryFn: () => getClickHeatmap({ data: { siteId, range } }),
   });
 
-const errorsQueryOptions = (siteId: string, range: "24h" | "7d" | "30d") =>
+const errorsQueryOptions = (siteId: string, range: Range) =>
   queryOptions({
     queryKey: ["errors", siteId, range],
     queryFn: () => getErrorFeed({ data: { siteId, range } }),
   });
 
-const networkQueryOptions = (siteId: string, range: "24h" | "7d" | "30d") =>
+const networkQueryOptions = (siteId: string, range: Range) =>
   queryOptions({
     queryKey: ["network", siteId, range],
     queryFn: () => getNetworkLog({ data: { siteId, range } }),
@@ -63,13 +78,16 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
     meta: [
       { title: "Dashboard — Observe.js" },
-      { name: "description", content: "View real-time user interaction data for your sites." },
+      {
+        name: "description",
+        content: "Engineering intelligence platform with live telemetry across your projects.",
+      },
     ],
   }),
   loader: async ({ context }) => {
     await context.queryClient.ensureQueryData(teamsQueryOptions());
   },
-  pendingComponent: DashboardSkeleton,
+  pendingComponent: ChromeSkeleton,
   component: DashboardPage,
   errorComponent: ({ error, reset }) => (
     <div className="p-10 text-center">
@@ -82,284 +100,168 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
   notFoundComponent: () => <div className="p-10 text-center">Dashboard not found.</div>,
 });
 
+/* ============================== Page ============================== */
+
+const WS_KEY = "observe.activeWorkspaceId";
+
 function DashboardPage() {
   return (
-    <div className="relative min-h-screen bg-background text-foreground overflow-x-hidden">
-      <div className="pointer-events-none fixed inset-0 -z-10">
-        <div className="absolute inset-0 grid-lines grid-fade opacity-60" />
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[420px] rounded-full bg-primary/[0.08] blur-[120px]" />
-      </div>
-      <DashboardNav />
-      <main className="px-4 sm:px-6 py-6 sm:py-10">
-        <div className="max-w-7xl mx-auto">
-          <Suspense fallback={<DashboardSkeleton />}>
-            <DashboardShell />
-          </Suspense>
-        </div>
-      </main>
-    </div>
-  );
-}
-
-function DashboardSkeleton() {
-  return (
-    <div className="space-y-8 animate-pulse">
-      <div className="h-8 w-48 bg-border rounded" />
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {[...Array(4)].map((_, i) => (
-          <div key={i} className="h-24 bg-border rounded-xl" />
-        ))}
-      </div>
-      <div className="h-96 bg-border rounded-xl" />
-    </div>
+    <Suspense fallback={<ChromeSkeleton />}>
+      <DashboardShell />
+    </Suspense>
   );
 }
 
 function DashboardShell() {
   const { data: teams } = useSuspenseQuery(teamsQueryOptions());
-  const [activeTeam, setActiveTeam] = useState(teams[0]?.id || "");
-  const [activeSite, setActiveSite] = useState<string | null>(null);
-  const [activeTrackingKey, setActiveTrackingKey] = useState<string | null>(null);
-  const [range, setRange] = useState<"24h" | "7d" | "30d">("24h");
-
-  if (teams.length === 0) {
-    return <EmptyState message="You are not a member of any team yet." />;
-  }
-
-  return (
-    <div className="space-y-8">
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:flex md:items-center md:justify-between">
-        <div className="min-w-0">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Dashboard</h1>
-          <p className="text-muted text-sm mt-1">Real-time telemetry across your sites.</p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          <select
-            value={activeTeam}
-            onChange={(e) => {
-              setActiveTeam(e.target.value);
-              setActiveSite(null);
-              setActiveTrackingKey(null);
-            }}
-            className="rounded-lg border border-input bg-surface px-3 py-2 text-sm min-w-0 max-w-[50vw] truncate"
-          >
-            {teams.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.name}
-              </option>
-            ))}
-          </select>
-          <RangePicker value={range} onChange={setRange} />
-        </div>
-      </div>
-
-      <Suspense fallback={<DashboardSkeleton />}>
-        <SiteManager
-          teamId={activeTeam}
-          activeSite={activeSite}
-          setActiveSite={setActiveSite}
-          setActiveTrackingKey={setActiveTrackingKey}
-        />
-      </Suspense>
-
-      {activeSite ? (
-        <Suspense fallback={<DashboardSkeleton />}>
-          <SiteDashboard
-            siteId={activeSite}
-            trackingKey={activeTrackingKey}
-            range={range}
-          />
-        </Suspense>
-      ) : (
-        <EmptyState message="Select or add a site to start tracking." />
-      )}
-    </div>
-  );
-}
-
-function DashboardNav() {
   const navigate = useNavigate();
-  const queryClient = useQueryClient();
-  const [open, setOpen] = useState(false);
-  const [email, setEmail] = useState<string>("");
-  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
-
-  useEffect(() => {
-    (async () => {
-      const { data } = await supabase.auth.getUser();
-      const user = data.user;
-      if (!user) return;
-      setEmail(user.email ?? "");
-      const { data: profile } = await supabase
-        .from("profiles")
-        .select("avatar_url")
-        .eq("id", user.id)
-        .maybeSingle();
-      if (profile?.avatar_url) setAvatarUrl(profile.avatar_url);
-    })();
-  }, []);
-
-  useEffect(() => {
-    function onClick(e: MouseEvent) {
-      const target = e.target as HTMLElement;
-      if (!target.closest("[data-user-menu]")) setOpen(false);
+  const [activeTeam, setActiveTeam] = useState(() => {
+    if (typeof window !== "undefined") {
+      const stored = window.localStorage.getItem(WS_KEY);
+      if (stored && teams.find((t) => t.id === stored)) return stored;
     }
-    document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
-  }, []);
+    return teams[0]?.id || "";
+  });
 
-  async function handleSignOut() {
-    await queryClient.cancelQueries();
-    queryClient.clear();
-    await supabase.auth.signOut();
-    navigate({ to: "/auth", replace: true });
-  }
+  useEffect(() => {
+    if (teams.length === 0) navigate({ to: "/onboarding" });
+  }, [teams, navigate]);
 
-  const initial = (email[0] ?? "?").toUpperCase();
+  useEffect(() => {
+    if (activeTeam && typeof window !== "undefined")
+      window.localStorage.setItem(WS_KEY, activeTeam);
+  }, [activeTeam]);
+
+  const [range, setRange] = useState<Range>("24h");
+  const [env, setEnv] = useState<Env>("production");
+  const [activeSite, setActiveSite] = useState<string | null>(null);
+  const createPanelRef = useRef<HTMLDivElement | null>(null);
+
+  if (teams.length === 0) return <ChromeSkeleton />;
+
+  const activeWorkspace = teams.find((t) => t.id === activeTeam) ?? teams[0];
 
   return (
-    <nav className="border-b border-white/10 bg-black/60 backdrop-blur-xl sticky top-0 z-40">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-        <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight shrink-0 min-w-0">
-          <span className="grid place-items-center size-5 rounded-[5px] bg-primary shadow-[0_0_15px_rgba(99,102,241,0.55)] shrink-0">
-            <svg viewBox="0 0 24 24" className="size-3 text-white" fill="none" stroke="currentColor" strokeWidth="3">
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-          </span>
-          <span className="text-[14px] truncate">Observe<span className="text-muted">.js</span></span>
-        </Link>
-        <div className="flex items-center gap-2 sm:gap-4 shrink-0">
-          <Link to="/" className="hidden sm:inline text-sm text-muted hover:text-foreground">
-            Marketing
-          </Link>
-          <Link
-            to="/workspace"
-            className="text-sm font-medium text-muted hover:text-foreground"
-          >
-            Workspace
-          </Link>
-          <Link
-            to="/dashboard"
-            className="text-sm font-medium text-foreground"
-            activeProps={{ className: "text-foreground" }}
-          >
-            Analytics
-          </Link>
-          <div className="relative" data-user-menu>
-            <button
-              onClick={() => setOpen((v) => !v)}
-              className="flex items-center gap-2 rounded-full border border-border hover:border-primary/50 transition-colors p-0.5 pr-2 sm:pr-3"
-              aria-label="Account menu"
-            >
-              {avatarUrl ? (
-                <img src={avatarUrl} alt="" className="h-8 w-8 rounded-full object-cover" />
-              ) : (
-                <span className="h-8 w-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-bold">
-                  {initial}
-                </span>
-              )}
-              <svg className="h-3 w-3 text-muted" viewBox="0 0 12 12" fill="currentColor">
-                <path d="M3 4.5L6 7.5L9 4.5H3Z" />
-              </svg>
-            </button>
-            {open && (
-              <div className="absolute right-0 mt-2 w-60 rounded-lg border border-border bg-card shadow-lg overflow-hidden z-50">
-                <div className="px-4 py-3 border-b border-border">
-                  <p className="text-xs text-muted">Signed in as</p>
-                  <p className="text-sm font-medium text-foreground truncate">{email}</p>
-                </div>
-                <Link
-                  to="/settings"
-                  onClick={() => setOpen(false)}
-                  className="block px-4 py-2.5 text-sm text-foreground hover:bg-accent"
-                >
-                  Account settings
-                </Link>
-                <Link
-                  to="/"
-                  onClick={() => setOpen(false)}
-                  className="block sm:hidden px-4 py-2.5 text-sm text-foreground hover:bg-accent"
-                >
-                  Marketing site
-                </Link>
-                <button
-                  onClick={handleSignOut}
-                  className="block w-full text-left px-4 py-2.5 text-sm text-foreground hover:bg-accent border-t border-border"
-                >
-                  Sign out
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-    </nav>
+    <Suspense fallback={<ChromeSkeleton workspace={activeWorkspace} />}>
+      <ShellWithProjects
+        workspaces={teams}
+        activeWorkspace={activeWorkspace}
+        setActiveTeam={(id) => {
+          setActiveTeam(id);
+          setActiveSite(null);
+        }}
+        range={range}
+        setRange={setRange}
+        env={env}
+        setEnv={setEnv}
+        activeSite={activeSite}
+        setActiveSite={setActiveSite}
+        focusCreate={() => {
+          createPanelRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+        }}
+        createPanelRef={createPanelRef}
+      />
+    </Suspense>
   );
 }
 
-function RangePicker({ value, onChange }: { value: string; onChange: (v: "24h" | "7d" | "30d") => void }) {
-  return (
-    <div className="flex p-1 bg-card border border-border rounded-lg">
-      {(["24h", "7d", "30d"] as const).map((r) => (
-        <button
-          key={r}
-          onClick={() => onChange(r)}
-          className={`px-3 py-1.5 text-xs font-medium rounded-md ${
-            value === r ? "bg-border text-foreground" : "text-muted"
-          }`}
-        >
-          {r === "24h" ? "24 hours" : r === "7d" ? "7 days" : "30 days"}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-function SiteManager({
-  teamId,
+function ShellWithProjects({
+  workspaces,
+  activeWorkspace,
+  setActiveTeam,
+  range,
+  setRange,
+  env,
+  setEnv,
   activeSite,
   setActiveSite,
-  setActiveTrackingKey,
+  focusCreate,
+  createPanelRef,
 }: {
-  teamId: string;
+  workspaces: Array<{ id: string; name: string; role: string; plan: string | null }>;
+  activeWorkspace: { id: string; name: string; role: string; plan: string | null };
+  setActiveTeam: (id: string) => void;
+  range: Range;
+  setRange: (r: Range) => void;
+  env: Env;
+  setEnv: (e: Env) => void;
   activeSite: string | null;
   setActiveSite: (id: string | null) => void;
-  setActiveTrackingKey: (key: string | null) => void;
+  focusCreate: () => void;
+  createPanelRef: React.RefObject<HTMLDivElement | null>;
 }) {
-  const { data: sites } = useSuspenseQuery(sitesQueryOptions(teamId));
-  const [name, setName] = useState("");
-  const [domain, setDomain] = useState("");
+  const { data: sites } = useSuspenseQuery(sitesQueryOptions(activeWorkspace.id));
+  const projects: Project[] = (sites ?? []).map((s: any) => ({
+    id: s.id,
+    name: s.name,
+    domain: s.domain,
+    tracking_key: s.tracking_key,
+  }));
+
+  useEffect(() => {
+    if (!activeSite && projects[0]) setActiveSite(projects[0].id);
+    if (activeSite && !projects.find((p) => p.id === activeSite))
+      setActiveSite(projects[0]?.id ?? null);
+  }, [projects, activeSite, setActiveSite]);
+
+  const activeProject = projects.find((p) => p.id === activeSite) ?? null;
+
+  return (
+    <DashboardChrome
+      workspaces={workspaces}
+      activeWorkspace={activeWorkspace}
+      onSelectWorkspace={setActiveTeam}
+      projects={projects}
+      activeProject={activeProject}
+      onSelectProject={(id) => setActiveSite(id)}
+      onCreateProject={focusCreate}
+      env={env}
+      onEnvChange={setEnv}
+      range={range}
+      onRangeChange={setRange}
+    >
+      <PageBody
+        teamId={activeWorkspace.id}
+        projects={projects}
+        activeProject={activeProject}
+        setActiveSite={setActiveSite}
+        range={range}
+        env={env}
+        createPanelRef={createPanelRef}
+      />
+    </DashboardChrome>
+  );
+}
+
+/* ============================== Body ============================== */
+
+function PageBody({
+  teamId,
+  projects,
+  activeProject,
+  setActiveSite,
+  range,
+  env,
+  createPanelRef,
+}: {
+  teamId: string;
+  projects: Project[];
+  activeProject: Project | null;
+  setActiveSite: (id: string | null) => void;
+  range: Range;
+  env: Env;
+  createPanelRef: React.RefObject<HTMLDivElement | null>;
+}) {
+  const queryClient = useQueryClient();
   const create = useServerFn(createSite);
   const remove = useServerFn(deleteSite);
-  const queryClient = useQueryClient();
 
-  async function handleCreate(e: React.FormEvent) {
-    e.preventDefault();
-    if (!name || !domain) return;
-    const site = await create({ data: { teamId, name, domain } });
-    await queryClient.invalidateQueries({ queryKey: ["sites", teamId] });
-    setActiveSite(site.id);
-    setActiveTrackingKey(site.tracking_key);
-    setName("");
-    setDomain("");
-  }
-
-  async function handleDelete(id: string) {
-    await remove({ data: { siteId: id } });
-    await queryClient.invalidateQueries({ queryKey: ["sites", teamId] });
-    if (activeSite === id) {
-      setActiveSite(null);
-      setActiveTrackingKey(null);
-    }
-  }
-
-  if ((sites || []).length === 0) {
+  if (projects.length === 0) {
     return (
       <OnboardingWizard
         teamId={teamId}
-        onComplete={async (id, key) => {
+        onComplete={async (id) => {
           setActiveSite(id);
-          setActiveTrackingKey(key);
           await queryClient.invalidateQueries({ queryKey: ["sites", teamId] });
         }}
       />
@@ -367,64 +269,81 @@ function SiteManager({
   }
 
   return (
-    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      {(sites || []).map((site) => (
-        <div
-          key={site.id}
-          onClick={() => {
-            setActiveSite(site.id);
-            setActiveTrackingKey(site.tracking_key);
-          }}
-          className={`p-4 rounded-xl border cursor-pointer transition-colors ${
-            activeSite === site.id
-              ? "border-primary bg-primary/5"
-              : "border-border bg-card/40 hover:bg-accent"
-          }`}
-        >
-          <div className="flex items-start justify-between">
-            <div>
-              <div className="font-semibold">{site.name}</div>
-              <div className="text-sm text-muted">{site.domain}</div>
-            </div>
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                handleDelete(site.id);
-              }}
-              className="text-xs text-muted hover:text-destructive"
-            >
-              Delete
-            </button>
-          </div>
+    <div className="space-y-8">
+      <PageHeader project={activeProject} env={env} range={range} />
+
+      {activeProject ? (
+        <Suspense fallback={<MetricsSkeleton />}>
+          <SiteDashboard
+            siteId={activeProject.id}
+            trackingKey={activeProject.tracking_key ?? null}
+            range={range}
+          />
+        </Suspense>
+      ) : (
+        <div className="rounded-xl border border-dashed border-white/10 p-12 text-center text-muted">
+          Select a project from the topbar.
         </div>
-      ))}
-      <form
-        onSubmit={handleCreate}
-        className="p-4 rounded-xl border border-dashed border-border bg-card/20 space-y-3"
-      >
-        <div className="text-sm font-medium text-muted">Add site</div>
-        <input
-          placeholder="Site name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-        />
-        <input
-          placeholder="example.com"
-          value={domain}
-          onChange={(e) => setDomain(e.target.value)}
-          className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-        />
-        <button
-          type="submit"
-          className="w-full rounded-md bg-primary px-3 py-2 text-sm font-bold text-primary-foreground hover:bg-primary/90"
-        >
-          Create
-        </button>
-      </form>
+      )}
+
+      <ProjectsPanel
+        ref={createPanelRef}
+        projects={projects}
+        teamId={teamId}
+        onPick={(id) => setActiveSite(id)}
+        onCreate={async (name, domain) => {
+          const site = await create({ data: { teamId, name, domain } });
+          await queryClient.invalidateQueries({ queryKey: ["sites", teamId] });
+          setActiveSite(site.id);
+        }}
+        onRemove={async (id) => {
+          await remove({ data: { siteId: id } });
+          await queryClient.invalidateQueries({ queryKey: ["sites", teamId] });
+        }}
+        active={activeProject?.id ?? null}
+      />
     </div>
   );
 }
+
+function PageHeader({
+  project,
+  env,
+  range,
+}: {
+  project: Project | null;
+  env: Env;
+  range: Range;
+}) {
+  return (
+    <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="min-w-0">
+        <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-muted">
+          <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          Live · {env} · {range}
+        </div>
+        <h1 className="mt-2 text-[26px] sm:text-[30px] font-semibold tracking-tight leading-tight">
+          {project ? project.name : "Overview"}
+        </h1>
+        {project && (
+          <p className="mt-1 text-[13px] text-muted font-mono">{project.domain}</p>
+        )}
+      </div>
+      {project?.tracking_key && (
+        <button
+          onClick={() => navigator.clipboard.writeText(project.tracking_key!)}
+          className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-white/[0.025] hover:bg-white/[0.05] px-3 py-1.5 text-[12px] font-mono text-foreground/85"
+          title="Copy tracking key"
+        >
+          <Copy className="size-3.5 text-primary" />
+          {project.tracking_key.slice(0, 12)}…
+        </button>
+      )}
+    </div>
+  );
+}
+
+/* ============================== Site dashboard ============================== */
 
 function SiteDashboard({
   siteId,
@@ -433,7 +352,7 @@ function SiteDashboard({
 }: {
   siteId: string;
   trackingKey: string | null;
-  range: "24h" | "7d" | "30d";
+  range: Range;
 }) {
   const { data: stats } = useSuspenseQuery(statsQueryOptions(siteId, range));
   const { data: events } = useSuspenseQuery(eventsQueryOptions(siteId));
@@ -443,35 +362,48 @@ function SiteDashboard({
 
   return (
     <div className="space-y-8">
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <StatCard label="Pageviews" value={stats?.pageviews ?? 0} />
-        <StatCard label="Sessions" value={stats?.sessions ?? 0} />
-        <StatCard label="Errors" value={stats?.errors ?? 0} />
-        <StatCard label="Avg duration" value={`${stats?.avgDuration ?? 0}s`} />
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <Metric label="Pageviews" value={stats?.pageviews ?? 0} icon={Activity} tone="primary" />
+        <Metric label="Sessions" value={stats?.sessions ?? 0} icon={TrendingUp} tone="emerald" />
+        <Metric label="Errors" value={stats?.errors ?? 0} icon={AlertTriangle} tone="rose" />
+        <Metric
+          label="Avg duration"
+          value={`${stats?.avgDuration ?? 0}s`}
+          icon={Sparkles}
+          tone="amber"
+        />
       </div>
 
-      <div className="grid lg:grid-cols-2 gap-6">
-        <div className="p-6 rounded-xl border border-border bg-card/40">
-          <h3 className="font-semibold mb-4">Live event stream</h3>
-          <div className="space-y-2 max-h-96 overflow-auto">
+      <div className="grid lg:grid-cols-3 gap-5">
+        <Panel
+          className="lg:col-span-2"
+          title="Live event stream"
+          icon={Activity}
+          right={<LiveDot />}
+        >
+          <div className="space-y-px max-h-[420px] overflow-auto -mx-5 px-5">
             {(events || []).length === 0 ? (
-              <div className="text-sm text-muted">No events yet. Install the snippet to start tracking.</div>
+              <EmptyRow text="No events yet. Install the snippet to start tracking." />
             ) : (
               (events || []).map((event: any) => (
-                <div key={event.id} className="flex items-center justify-between py-2 border-b border-border/50 text-sm">
-                  <div className="flex items-center gap-3">
-                    <span className="text-xs font-mono uppercase text-primary">{event.type}</span>
-                    <span className="text-muted">{event.path || "/"}</span>
-                  </div>
-                  <span className="text-xs text-muted">{new Date(event.timestamp).toLocaleTimeString()}</span>
+                <div
+                  key={event.id}
+                  className="grid grid-cols-[auto_1fr_auto] items-center gap-3 py-2 border-b border-white/5 text-[12.5px]"
+                >
+                  <span className="inline-flex items-center rounded border border-primary/30 bg-primary/10 px-1.5 py-0.5 text-[10px] font-mono uppercase tracking-wider text-primary">
+                    {event.type}
+                  </span>
+                  <span className="font-mono text-muted truncate">{event.path || "/"}</span>
+                  <span className="text-[10.5px] text-muted font-mono">
+                    {new Date(event.timestamp).toLocaleTimeString()}
+                  </span>
                 </div>
               ))
             )}
           </div>
-        </div>
+        </Panel>
 
-        <div className="p-6 rounded-xl border border-border bg-card/40">
-          <h3 className="font-semibold mb-4">Install snippet</h3>
+        <Panel title="Install snippet" icon={Copy}>
           <CodeSnippet filename="index.html">
             <span className="text-muted">{"<script>"}</span>
             {"\n  "}
@@ -485,85 +417,327 @@ function SiteDashboard({
             {")\n"}
             <span className="text-muted">{"</script>"}</span>
           </CodeSnippet>
-        </div>
+        </Panel>
       </div>
 
-      <div className="grid lg:grid-cols-2 gap-6">
-        <div className="p-6 rounded-xl border border-border bg-card/40">
-          <h3 className="font-semibold mb-4">Click heatmap</h3>
-          <div className="space-y-2 max-h-80 overflow-auto">
+      <div className="grid lg:grid-cols-2 gap-5">
+        <Panel title="Click heatmap" icon={MousePointerClick}>
+          <div className="space-y-1 max-h-80 overflow-auto">
             {(heatmap || []).length === 0 ? (
-              <div className="text-sm text-muted">No clicks recorded yet.</div>
+              <EmptyRow text="No clicks recorded yet." />
             ) : (
-              (heatmap || []).map((row: any) => (
-                <div key={row.element} className="flex justify-between text-sm py-1">
-                  <span className="font-mono text-xs truncate max-w-[70%]">{row.element}</span>
-                  <span className="text-primary font-semibold">{row.count}</span>
-                </div>
-              ))
+              (heatmap || []).map((row: any) => {
+                const max = Math.max(...heatmap.map((r: any) => r.count), 1);
+                const pct = Math.round((row.count / max) * 100);
+                return (
+                  <div key={row.element} className="py-1.5">
+                    <div className="flex justify-between text-[12.5px]">
+                      <span className="font-mono text-xs truncate max-w-[70%] text-foreground/85">
+                        {row.element}
+                      </span>
+                      <span className="text-primary font-mono">{row.count}</span>
+                    </div>
+                    <div className="mt-1 h-1 rounded-full bg-white/5 overflow-hidden">
+                      <div
+                        className="h-full bg-gradient-to-r from-primary to-fuchsia-500"
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })
             )}
           </div>
-        </div>
+        </Panel>
 
-        <div className="p-6 rounded-xl border border-border bg-card/40">
-          <h3 className="font-semibold mb-4">JS errors</h3>
+        <Panel title="JavaScript errors" icon={AlertTriangle}>
           <div className="space-y-3 max-h-80 overflow-auto">
             {(errors || []).length === 0 ? (
-              <div className="text-sm text-muted">No errors recorded. Good job.</div>
+              <EmptyRow text="No errors recorded. Good job." />
             ) : (
               (errors || []).map((row: any) => (
-                <div key={row.message} className="border-l-2 border-destructive pl-3 text-sm">
-                  <div className="font-medium text-destructive">{row.message}</div>
-                  <div className="text-xs text-muted mt-1">
-                    {row.count}× · {new Date(row.lastSeen).toLocaleDateString()}
+                <div
+                  key={row.message}
+                  className="rounded-md border border-rose-500/20 bg-rose-500/[0.04] px-3 py-2"
+                >
+                  <div className="text-[13px] font-medium text-rose-300 truncate">
+                    {row.message}
+                  </div>
+                  <div className="text-[10.5px] text-muted font-mono mt-1">
+                    {row.count}× · last {new Date(row.lastSeen).toLocaleDateString()}
                   </div>
                 </div>
               ))
             )}
           </div>
-        </div>
+        </Panel>
       </div>
 
-      <div className="p-6 rounded-xl border border-border bg-card/40">
-        <h3 className="font-semibold mb-4">Network requests</h3>
-        <div className="space-y-2 max-h-80 overflow-auto">
+      <Panel title="Network requests" icon={Network}>
+        <div className="space-y-px max-h-96 overflow-auto -mx-5 px-5">
           {(network || []).length === 0 ? (
-            <div className="text-sm text-muted">No network events captured yet.</div>
+            <EmptyRow text="No network events captured yet." />
           ) : (
             (network || []).map((row: any, i: number) => (
-              <div key={i} className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 items-center text-sm py-2 border-b border-border/50">
-                <div className="flex items-center gap-3 min-w-0">
-                  <span className={`text-xs font-mono shrink-0 ${row.failed ? "text-destructive" : "text-primary"}`}>
-                    {row.method}
-                  </span>
-                  <span className="font-mono text-xs truncate">{row.url}</span>
-                </div>
-                <div className="text-xs text-muted">
+              <div
+                key={i}
+                className="grid grid-cols-[64px_1fr_auto] items-center gap-3 py-2 border-b border-white/5 text-[12.5px]"
+              >
+                <span
+                  className={
+                    "inline-flex justify-center text-[10px] font-mono font-semibold rounded border px-1 py-0.5 " +
+                    (row.failed
+                      ? "border-rose-500/30 bg-rose-500/10 text-rose-300"
+                      : "border-emerald-500/30 bg-emerald-500/10 text-emerald-300")
+                  }
+                >
+                  {row.method}
+                </span>
+                <span className="font-mono text-muted truncate">{row.url}</span>
+                <span className="text-[10.5px] text-muted font-mono">
                   {row.status || "—"} · {row.duration}ms
-                </div>
+                </span>
               </div>
             ))
           )}
         </div>
+      </Panel>
+    </div>
+  );
+}
+
+/* ============================== Primitives ============================== */
+
+function Metric({
+  label,
+  value,
+  icon: Icon,
+  tone,
+}: {
+  label: string;
+  value: number | string;
+  icon: typeof Activity;
+  tone: "primary" | "emerald" | "rose" | "amber";
+}) {
+  const tones = {
+    primary: "text-primary bg-primary/10 border-primary/20",
+    emerald: "text-emerald-300 bg-emerald-500/10 border-emerald-500/20",
+    rose: "text-rose-300 bg-rose-500/10 border-rose-500/20",
+    amber: "text-amber-300 bg-amber-500/10 border-amber-500/20",
+  } as const;
+  return (
+    <div className="relative overflow-hidden rounded-xl border border-white/8 bg-white/[0.018] p-4 sm:p-5">
+      <div className="flex items-start justify-between">
+        <div className="text-[11px] font-mono uppercase tracking-widest text-muted">
+          {label}
+        </div>
+        <div className={"grid place-items-center size-7 rounded-md border " + tones[tone]}>
+          <Icon className="size-3.5" />
+        </div>
+      </div>
+      <div className="mt-3 text-[28px] font-semibold tracking-tight tabular-nums">{value}</div>
+    </div>
+  );
+}
+
+function Panel({
+  title,
+  icon: Icon,
+  right,
+  children,
+  className = "",
+}: {
+  title: string;
+  icon?: typeof Activity;
+  right?: React.ReactNode;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <section
+      className={
+        "rounded-xl border border-white/8 bg-white/[0.018] backdrop-blur-sm overflow-hidden " +
+        className
+      }
+    >
+      <header className="flex items-center justify-between gap-3 px-5 py-3 border-b border-white/8">
+        <div className="flex items-center gap-2">
+          {Icon && <Icon className="size-3.5 text-primary" />}
+          <h2 className="text-[13px] font-semibold tracking-tight">{title}</h2>
+        </div>
+        {right}
+      </header>
+      <div className="p-5">{children}</div>
+    </section>
+  );
+}
+
+function LiveDot() {
+  return (
+    <span className="inline-flex items-center gap-1.5 text-[10.5px] font-mono uppercase tracking-widest text-muted">
+      <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
+      streaming
+    </span>
+  );
+}
+
+function EmptyRow({ text }: { text: string }) {
+  return <div className="text-[12.5px] text-muted py-6 text-center">{text}</div>;
+}
+
+/* ============================== Projects panel ============================== */
+
+const ProjectsPanel = (() => {
+  function Inner(
+    {
+      projects,
+      teamId: _teamId,
+      onPick,
+      onCreate,
+      onRemove,
+      active,
+    }: {
+      projects: Project[];
+      teamId: string;
+      onPick: (id: string) => void;
+      onCreate: (name: string, domain: string) => Promise<void>;
+      onRemove: (id: string) => Promise<void>;
+      active: string | null;
+    },
+    ref: React.ForwardedRef<HTMLDivElement>
+  ) {
+    const [name, setName] = useState("");
+    const [domain, setDomain] = useState("");
+    const [busy, setBusy] = useState(false);
+
+    async function submit(e: React.FormEvent) {
+      e.preventDefault();
+      if (!name || !domain) return;
+      setBusy(true);
+      try {
+        await onCreate(name, domain);
+        setName("");
+        setDomain("");
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    return (
+      <section
+        ref={ref}
+        className="rounded-xl border border-white/8 bg-white/[0.018] backdrop-blur-sm overflow-hidden"
+      >
+        <header className="flex items-center justify-between px-5 py-3 border-b border-white/8">
+          <h2 className="text-[13px] font-semibold tracking-tight">Projects</h2>
+          <span className="text-[10.5px] font-mono uppercase tracking-widest text-muted">
+            {projects.length} total
+          </span>
+        </header>
+        <div className="p-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {projects.map((p) => (
+            <button
+              key={p.id}
+              onClick={() => onPick(p.id)}
+              className={
+                "text-left rounded-lg border p-3.5 transition-colors group " +
+                (active === p.id
+                  ? "border-primary/50 bg-primary/[0.06]"
+                  : "border-white/8 bg-white/[0.02] hover:bg-white/[0.04]")
+              }
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="text-[13.5px] font-semibold truncate">{p.name}</div>
+                  <div className="text-[11.5px] text-muted font-mono truncate">{p.domain}</div>
+                </div>
+                <ArrowUpRight className="size-3.5 text-muted group-hover:text-primary" />
+              </div>
+              <div className="mt-3 flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-muted">
+                  <span className="size-1.5 rounded-full bg-emerald-400" /> active
+                </span>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onRemove(p.id);
+                  }}
+                  className="text-muted hover:text-rose-400"
+                  aria-label="Delete project"
+                >
+                  <Trash2 className="size-3.5" />
+                </button>
+              </div>
+            </button>
+          ))}
+
+          <form
+            onSubmit={submit}
+            className="rounded-lg border border-dashed border-white/12 bg-white/[0.012] p-3.5 space-y-2.5"
+          >
+            <div className="text-[11px] uppercase tracking-widest text-muted font-mono">
+              New project
+            </div>
+            <input
+              placeholder="Project name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="w-full rounded-md border border-white/10 bg-black/30 px-2.5 py-1.5 text-[12.5px] outline-none focus:border-primary/50"
+            />
+            <input
+              placeholder="example.com"
+              value={domain}
+              onChange={(e) => setDomain(e.target.value)}
+              className="w-full rounded-md border border-white/10 bg-black/30 px-2.5 py-1.5 text-[12.5px] outline-none focus:border-primary/50"
+            />
+            <button
+              type="submit"
+              disabled={busy}
+              className="w-full rounded-md bg-primary text-primary-foreground px-2.5 py-1.5 text-[12.5px] font-medium disabled:opacity-60"
+            >
+              {busy ? "Creating…" : "Create"}
+            </button>
+          </form>
+        </div>
+      </section>
+    );
+  }
+  return (require("react") as typeof import("react")).forwardRef(Inner);
+})();
+
+/* ============================== Skeletons ============================== */
+
+function ChromeSkeleton({
+  workspace,
+}: {
+  workspace?: { id: string; name: string; role: string; plan: string | null };
+} = {}) {
+  void workspace;
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <div className="grid lg:grid-cols-[248px_minmax(0,1fr)] min-h-screen">
+        <div className="hidden lg:block border-r border-white/8 bg-black/40" />
+        <div>
+          <div className="h-14 border-b border-white/8 bg-black/40" />
+          <div className="p-8 max-w-[1400px] mx-auto">
+            <MetricsSkeleton />
+          </div>
+        </div>
       </div>
     </div>
   );
 }
 
-function StatCard({ label, value }: { label: string; value: number | string }) {
+function MetricsSkeleton() {
   return (
-    <div className="p-5 rounded-xl border border-border bg-card/40">
-      <div className="text-sm text-muted">{label}</div>
-      <div className="text-3xl font-bold mt-2">{value}</div>
-    </div>
-  );
-}
-
-function EmptyState({ message }: { message: string }) {
-  return (
-    <div className="p-12 rounded-xl border border-dashed border-border text-center">
-      <div className="text-4xl mb-4">📊</div>
-      <p className="text-muted">{message}</p>
+    <div className="space-y-8 animate-pulse">
+      <div className="h-8 w-64 bg-white/5 rounded" />
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {[...Array(4)].map((_, i) => (
+          <div key={i} className="h-24 bg-white/5 rounded-xl" />
+        ))}
+      </div>
+      <div className="h-96 bg-white/5 rounded-xl" />
     </div>
   );
 }
