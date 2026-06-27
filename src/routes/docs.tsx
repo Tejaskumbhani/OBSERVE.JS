@@ -94,13 +94,8 @@ function DocsPage() {
               Domain-specific moments like signups, upgrades, or checkout completion.
             </p>
             <CodeSnippet filename="checkout.ts">
-              <span className="text-primary">import</span>{" "}
-              <span className="text-foreground">{"{ track }"}</span>{" "}
-              <span className="text-primary">from</span>{" "}
-              <span className="text-amber-400">{"'@observe/sdk'"}</span>
-              {";\n\n"}
-              <span className="text-foreground">track</span>
-              {"("}
+              <span className="text-foreground">window</span>
+              {".observe.track("}
               <span className="text-amber-400">{"'checkout_completed'"}</span>
               {", {\n  "}
               <span className="text-zinc-400">orderId</span>
