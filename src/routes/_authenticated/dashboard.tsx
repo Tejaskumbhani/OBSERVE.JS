@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useState, Suspense } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useSuspenseQuery, useQueryClient, queryOptions } from "@tanstack/react-query";
 import {
   getUserTeams,
@@ -175,6 +175,33 @@ function DashboardShell() {
 function DashboardNav() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const [open, setOpen] = useState(false);
+  const [email, setEmail] = useState<string>("");
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    (async () => {
+      const { data } = await supabase.auth.getUser();
+      const user = data.user;
+      if (!user) return;
+      setEmail(user.email ?? "");
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("avatar_url")
+        .eq("id", user.id)
+        .maybeSingle();
+      if (profile?.avatar_url) setAvatarUrl(profile.avatar_url);
+    })();
+  }, []);
+
+  useEffect(() => {
+    function onClick(e: MouseEvent) {
+      const target = e.target as HTMLElement;
+      if (!target.closest("[data-user-menu]")) setOpen(false);
+    }
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   async function handleSignOut() {
     await queryClient.cancelQueries();
@@ -182,6 +209,8 @@ function DashboardNav() {
     await supabase.auth.signOut();
     navigate({ to: "/auth", replace: true });
   }
+
+  const initial = (email[0] ?? "?").toUpperCase();
 
   return (
     <nav className="border-b border-border bg-background/80 backdrop-blur-md">
@@ -196,12 +225,45 @@ function DashboardNav() {
           <Link to="/dashboard" className="text-sm font-medium text-foreground">
             Dashboard
           </Link>
-          <button
-            onClick={handleSignOut}
-            className="text-sm font-medium text-muted hover:text-foreground"
-          >
-            Sign out
-          </button>
+          <div className="relative" data-user-menu>
+            <button
+              onClick={() => setOpen((v) => !v)}
+              className="flex items-center gap-2 rounded-full border border-border hover:border-primary/50 transition-colors p-0.5 pr-3"
+              aria-label="Account menu"
+            >
+              {avatarUrl ? (
+                <img src={avatarUrl} alt="" className="h-8 w-8 rounded-full object-cover" />
+              ) : (
+                <span className="h-8 w-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-bold">
+                  {initial}
+                </span>
+              )}
+              <svg className="h-3 w-3 text-muted" viewBox="0 0 12 12" fill="currentColor">
+                <path d="M3 4.5L6 7.5L9 4.5H3Z" />
+              </svg>
+            </button>
+            {open && (
+              <div className="absolute right-0 mt-2 w-56 rounded-lg border border-border bg-[#0f0f12] shadow-lg overflow-hidden z-50">
+                <div className="px-4 py-3 border-b border-border">
+                  <p className="text-xs text-muted">Signed in as</p>
+                  <p className="text-sm font-medium text-foreground truncate">{email}</p>
+                </div>
+                <Link
+                  to="/settings"
+                  onClick={() => setOpen(false)}
+                  className="block px-4 py-2.5 text-sm text-foreground hover:bg-accent"
+                >
+                  Account settings
+                </Link>
+                <button
+                  onClick={handleSignOut}
+                  className="block w-full text-left px-4 py-2.5 text-sm text-foreground hover:bg-accent border-t border-border"
+                >
+                  Sign out
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </nav>
