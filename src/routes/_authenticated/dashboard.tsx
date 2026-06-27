@@ -1,17 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect, useRef, Suspense, forwardRef } from "react";
 import { useSuspenseQuery, useQueryClient, queryOptions } from "@tanstack/react-query";
-import {
-  Activity,
-  AlertTriangle,
-  ArrowUpRight,
-  Copy,
-  MousePointerClick,
-  Network,
-  Sparkles,
-  Trash2,
-  TrendingUp,
-} from "lucide-react";
+import { ArrowUpRight, Copy, Trash2 } from "lucide-react";
 import {
   getUserTeams,
   getTeamSites,
@@ -24,7 +14,7 @@ import {
   deleteSite,
 } from "@/lib/dashboard.functions";
 import { useServerFn } from "@tanstack/react-start";
-import { CodeSnippet } from "@/components/code-snippet";
+
 import { OnboardingWizard } from "@/components/onboarding-wizard";
 import {
   DashboardChrome,
@@ -32,6 +22,7 @@ import {
   type Project,
   type Range,
 } from "@/components/dashboard/shell";
+import { SiteAnalytics } from "@/components/dashboard/analytics";
 
 /* ============================== Queries ============================== */
 
@@ -347,243 +338,38 @@ function PageHeader({
 
 function SiteDashboard({
   siteId,
-  trackingKey,
+  trackingKey: _trackingKey,
   range,
 }: {
   siteId: string;
   trackingKey: string | null;
   range: Range;
 }) {
-  const { data: stats } = useSuspenseQuery(statsQueryOptions(siteId, range));
-  const { data: events } = useSuspenseQuery(eventsQueryOptions(siteId));
+  const { data: stats } = useSuspenseQuery({
+    ...statsQueryOptions(siteId, range),
+    refetchInterval: 30_000,
+  });
+  const { data: events } = useSuspenseQuery({
+    ...eventsQueryOptions(siteId),
+    refetchInterval: 10_000,
+  });
   const { data: heatmap } = useSuspenseQuery(heatmapQueryOptions(siteId, range));
   const { data: errors } = useSuspenseQuery(errorsQueryOptions(siteId, range));
   const { data: network } = useSuspenseQuery(networkQueryOptions(siteId, range));
 
   return (
-    <div className="space-y-8">
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <Metric label="Pageviews" value={stats?.pageviews ?? 0} icon={Activity} tone="primary" />
-        <Metric label="Sessions" value={stats?.sessions ?? 0} icon={TrendingUp} tone="emerald" />
-        <Metric label="Errors" value={stats?.errors ?? 0} icon={AlertTriangle} tone="rose" />
-        <Metric
-          label="Avg duration"
-          value={`${stats?.avgDuration ?? 0}s`}
-          icon={Sparkles}
-          tone="amber"
-        />
-      </div>
-
-      <div className="grid lg:grid-cols-3 gap-5">
-        <Panel
-          className="lg:col-span-2"
-          title="Live event stream"
-          icon={Activity}
-          right={<LiveDot />}
-        >
-          <div className="space-y-px max-h-[420px] overflow-auto -mx-5 px-5">
-            {(events || []).length === 0 ? (
-              <EmptyRow text="No events yet. Install the snippet to start tracking." />
-            ) : (
-              (events || []).map((event: any) => (
-                <div
-                  key={event.id}
-                  className="grid grid-cols-[auto_1fr_auto] items-center gap-3 py-2 border-b border-white/5 text-[12.5px]"
-                >
-                  <span className="inline-flex items-center rounded border border-primary/30 bg-primary/10 px-1.5 py-0.5 text-[10px] font-mono uppercase tracking-wider text-primary">
-                    {event.type}
-                  </span>
-                  <span className="font-mono text-muted truncate">{event.path || "/"}</span>
-                  <span className="text-[10.5px] text-muted font-mono">
-                    {new Date(event.timestamp).toLocaleTimeString()}
-                  </span>
-                </div>
-              ))
-            )}
-          </div>
-        </Panel>
-
-        <Panel title="Install snippet" icon={Copy}>
-          <CodeSnippet filename="index.html">
-            <span className="text-muted">{"<script>"}</span>
-            {"\n  "}
-            <span className="text-primary">window</span>
-            {".__OBSERVE_ID = "}
-            <span className="text-amber-400">{`'${trackingKey || siteId}'`}</span>
-            {";\n  "}
-            <span className="text-primary">import</span>
-            {"("}
-            <span className="text-amber-400">{`"/observe.js"`}</span>
-            {")\n"}
-            <span className="text-muted">{"</script>"}</span>
-          </CodeSnippet>
-        </Panel>
-      </div>
-
-      <div className="grid lg:grid-cols-2 gap-5">
-        <Panel title="Click heatmap" icon={MousePointerClick}>
-          <div className="space-y-1 max-h-80 overflow-auto">
-            {(heatmap || []).length === 0 ? (
-              <EmptyRow text="No clicks recorded yet." />
-            ) : (
-              (heatmap || []).map((row: any) => {
-                const max = Math.max(...heatmap.map((r: any) => r.count), 1);
-                const pct = Math.round((row.count / max) * 100);
-                return (
-                  <div key={row.element} className="py-1.5">
-                    <div className="flex justify-between text-[12.5px]">
-                      <span className="font-mono text-xs truncate max-w-[70%] text-foreground/85">
-                        {row.element}
-                      </span>
-                      <span className="text-primary font-mono">{row.count}</span>
-                    </div>
-                    <div className="mt-1 h-1 rounded-full bg-white/5 overflow-hidden">
-                      <div
-                        className="h-full bg-gradient-to-r from-primary to-fuchsia-500"
-                        style={{ width: `${pct}%` }}
-                      />
-                    </div>
-                  </div>
-                );
-              })
-            )}
-          </div>
-        </Panel>
-
-        <Panel title="JavaScript errors" icon={AlertTriangle}>
-          <div className="space-y-3 max-h-80 overflow-auto">
-            {(errors || []).length === 0 ? (
-              <EmptyRow text="No errors recorded. Good job." />
-            ) : (
-              (errors || []).map((row: any) => (
-                <div
-                  key={row.message}
-                  className="rounded-md border border-rose-500/20 bg-rose-500/[0.04] px-3 py-2"
-                >
-                  <div className="text-[13px] font-medium text-rose-300 truncate">
-                    {row.message}
-                  </div>
-                  <div className="text-[10.5px] text-muted font-mono mt-1">
-                    {row.count}× · last {new Date(row.lastSeen).toLocaleDateString()}
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-        </Panel>
-      </div>
-
-      <Panel title="Network requests" icon={Network}>
-        <div className="space-y-px max-h-96 overflow-auto -mx-5 px-5">
-          {(network || []).length === 0 ? (
-            <EmptyRow text="No network events captured yet." />
-          ) : (
-            (network || []).map((row: any, i: number) => (
-              <div
-                key={i}
-                className="grid grid-cols-[64px_1fr_auto] items-center gap-3 py-2 border-b border-white/5 text-[12.5px]"
-              >
-                <span
-                  className={
-                    "inline-flex justify-center text-[10px] font-mono font-semibold rounded border px-1 py-0.5 " +
-                    (row.failed
-                      ? "border-rose-500/30 bg-rose-500/10 text-rose-300"
-                      : "border-emerald-500/30 bg-emerald-500/10 text-emerald-300")
-                  }
-                >
-                  {row.method}
-                </span>
-                <span className="font-mono text-muted truncate">{row.url}</span>
-                <span className="text-[10.5px] text-muted font-mono">
-                  {row.status || "—"} · {row.duration}ms
-                </span>
-              </div>
-            ))
-          )}
-        </div>
-      </Panel>
-    </div>
+    <SiteAnalytics
+      stats={stats}
+      events={(events as any) ?? []}
+      heatmap={(heatmap as any) ?? []}
+      errors={(errors as any) ?? []}
+      network={(network as any) ?? []}
+      range={range}
+    />
   );
 }
 
-/* ============================== Primitives ============================== */
 
-function Metric({
-  label,
-  value,
-  icon: Icon,
-  tone,
-}: {
-  label: string;
-  value: number | string;
-  icon: typeof Activity;
-  tone: "primary" | "emerald" | "rose" | "amber";
-}) {
-  const tones = {
-    primary: "text-primary bg-primary/10 border-primary/20",
-    emerald: "text-emerald-300 bg-emerald-500/10 border-emerald-500/20",
-    rose: "text-rose-300 bg-rose-500/10 border-rose-500/20",
-    amber: "text-amber-300 bg-amber-500/10 border-amber-500/20",
-  } as const;
-  return (
-    <div className="relative overflow-hidden rounded-xl border border-white/8 bg-white/[0.018] p-4 sm:p-5">
-      <div className="flex items-start justify-between">
-        <div className="text-[11px] font-mono uppercase tracking-widest text-muted">
-          {label}
-        </div>
-        <div className={"grid place-items-center size-7 rounded-md border " + tones[tone]}>
-          <Icon className="size-3.5" />
-        </div>
-      </div>
-      <div className="mt-3 text-[28px] font-semibold tracking-tight tabular-nums">{value}</div>
-    </div>
-  );
-}
-
-function Panel({
-  title,
-  icon: Icon,
-  right,
-  children,
-  className = "",
-}: {
-  title: string;
-  icon?: typeof Activity;
-  right?: React.ReactNode;
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <section
-      className={
-        "rounded-xl border border-white/8 bg-white/[0.018] backdrop-blur-sm overflow-hidden " +
-        className
-      }
-    >
-      <header className="flex items-center justify-between gap-3 px-5 py-3 border-b border-white/8">
-        <div className="flex items-center gap-2">
-          {Icon && <Icon className="size-3.5 text-primary" />}
-          <h2 className="text-[13px] font-semibold tracking-tight">{title}</h2>
-        </div>
-        {right}
-      </header>
-      <div className="p-5">{children}</div>
-    </section>
-  );
-}
-
-function LiveDot() {
-  return (
-    <span className="inline-flex items-center gap-1.5 text-[10.5px] font-mono uppercase tracking-widest text-muted">
-      <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
-      streaming
-    </span>
-  );
-}
-
-function EmptyRow({ text }: { text: string }) {
-  return <div className="text-[12.5px] text-muted py-6 text-center">{text}</div>;
-}
 
 /* ============================== Projects panel ============================== */
 
