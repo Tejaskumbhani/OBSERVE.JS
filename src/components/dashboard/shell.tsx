@@ -116,28 +116,30 @@ const NAV: Array<{
   items: Array<{ label: string; to?: string; icon: typeof Users; exact?: boolean; soon?: boolean }>;
 }> = [
   {
-    group: "Telemetry",
+    group: "Product",
     items: [
-      { label: "Overview", to: "/dashboard", icon: LayoutDashboard, exact: true },
-      { label: "Live events", to: "/dashboard", icon: Activity },
+      { label: "Dashboard", to: "/dashboard", icon: LayoutDashboard, exact: true },
+      { label: "Realtime", to: "/realtime", icon: Activity },
+      { label: "Sessions", to: "/sessions", icon: Compass },
+      { label: "Funnels", to: "/funnels", icon: LineChart },
+      { label: "Heatmaps", to: "/heatmaps", icon: MousePointerClick },
       { label: "Errors", to: "/errors", icon: AlertTriangle },
-      { label: "Network", icon: Network, soon: true },
-      { label: "Clicks", icon: MousePointerClick, soon: true },
+      { label: "Feature Usage", to: "/feature-usage", icon: Zap },
+      { label: "User Journey", to: "/journey", icon: Compass },
+      { label: "SDK", to: "/sdk", icon: Layers },
     ],
   },
   {
-    group: "Intelligence",
+    group: "Coming soon",
     items: [
-      { label: "Session replay", to: "/replay", icon: Compass },
-      { label: "User journey", to: "/journey", icon: LineChart },
-      { label: "AI insights", icon: Sparkles, soon: true },
-
+      { label: "Network", to: "/network", icon: Network, soon: true },
+      { label: "Performance", to: "/performance", icon: Gauge, soon: true },
+      { label: "AI Insights", to: "/ai-insights", icon: Sparkles, soon: true },
     ],
   },
   {
     group: "Workspace",
     items: [
-      { label: "Projects", to: "/workspace/projects", icon: FolderKanban },
       { label: "Members", to: "/workspace/members", icon: Users },
       { label: "Usage", to: "/workspace/usage", icon: Gauge },
       { label: "Settings", to: "/settings", icon: Settings },
