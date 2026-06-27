@@ -84,7 +84,11 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 
 function DashboardPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="relative min-h-screen bg-background text-foreground overflow-x-hidden">
+      <div className="pointer-events-none fixed inset-0 -z-10">
+        <div className="absolute inset-0 grid-lines grid-fade opacity-60" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[420px] rounded-full bg-primary/[0.08] blur-[120px]" />
+      </div>
       <DashboardNav />
       <main className="px-4 sm:px-6 py-6 sm:py-10">
         <div className="max-w-7xl mx-auto">
