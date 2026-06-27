@@ -350,8 +350,9 @@ function Player({
   marker: Marker | null;
 }) {
   return (
-    <div className="relative flex-1 min-h-0 grid place-items-center p-5">
-      <div className="relative w-full max-w-[900px] aspect-[16/10] rounded-xl border border-white/10 bg-[#0B0B10] overflow-hidden shadow-elevated">
+    <div className="relative flex-1 min-h-0 grid place-items-center p-4">
+      <div className="relative w-auto h-full max-h-full aspect-[16/10] max-w-full rounded-xl border border-white/10 bg-[#0B0B10] overflow-hidden shadow-elevated">
+
         {/* fake browser chrome */}
         <div className="absolute inset-x-0 top-0 h-8 border-b border-white/8 bg-black/60 flex items-center gap-2 px-3 z-20">
           <span className="size-2 rounded-full bg-rose-500/70" />
