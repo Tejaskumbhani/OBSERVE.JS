@@ -219,8 +219,9 @@ function ReplayPage() {
   }
 
   return (
-    <div className="relative h-screen w-full overflow-hidden bg-background text-foreground flex flex-col">
-      <BackdropFx />
+    <AdminShell>
+      <div className="relative h-[calc(100vh-7rem)] w-full overflow-hidden rounded-xl border border-white/8 bg-black/40 text-foreground flex flex-col">
+
 
       <TopBar
         session={SESSION}
