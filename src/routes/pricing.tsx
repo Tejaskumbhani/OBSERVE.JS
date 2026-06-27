@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/page-shell";
+import { Faq, FinalCta } from "@/components/landing/sections";
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({
