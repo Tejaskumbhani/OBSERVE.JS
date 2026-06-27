@@ -75,19 +75,17 @@ function IntegrationsPage() {
             </ul>
           </div>
           <CodeSnippet filename="index.html">
-            <span className="text-muted">{"<!-- paste before </body> -->"}</span>
-            {"\n"}
-            <span className="text-muted">{"<script "}</span>
-            <span className="text-primary">async</span>{" "}
-            <span className="text-muted">{"src="}</span>
-            <span className="text-amber-400">{'"https://cdn.observe.js/v1/sdk.js"'}</span>
-            {"\n        "}
-            <span className="text-muted">{"data-project-id="}</span>
-            <span className="text-amber-400">{'"prj_829x"'}</span>
-            {"\n        "}
-            <span className="text-muted">{"data-autotrack="}</span>
-            <span className="text-amber-400">{'"true"'}</span>
-            <span className="text-muted">{"></script>"}</span>
+            <span className="text-muted">{"<script>"}</span>
+            {"\n  "}
+            <span className="text-primary">window</span>
+            {".__OBSERVE_ID = "}
+            <span className="text-amber-400">{'"your-tracking-key"'}</span>
+            {";\n  "}
+            <span className="text-primary">import</span>
+            {"("}
+            <span className="text-amber-400">{'"/observe.js"'}</span>
+            {")\n"}
+            <span className="text-muted">{"</script>"}</span>
           </CodeSnippet>
         </div>
       </section>
