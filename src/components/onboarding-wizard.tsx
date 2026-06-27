@@ -22,7 +22,7 @@ export function OnboardingWizard({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const create = useServerFn(createSite);
-  const queryClient = useQueryClient();
+  void useQueryClient();
 
   async function handleCreate(e: React.FormEvent) {
     e.preventDefault();
