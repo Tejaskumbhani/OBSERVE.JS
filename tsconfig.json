@@ -21,7 +21,12 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@observejs/types": ["./packages/types/src/index.ts"],
+      "@observejs/shared": ["./packages/shared/src/index.ts"],
+      "@observejs/shared/*": ["./packages/shared/src/*"],
+      "@observejs/browser": ["./packages/browser-sdk/src/index.ts"],
+      "@observejs/browser/*": ["./packages/browser-sdk/src/*"]
     }
   }
 }
