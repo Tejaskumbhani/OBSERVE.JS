@@ -196,16 +196,16 @@ function AreaChart({ data }: { data: number[] }) {
     <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-[120px]">
       <defs>
         <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor="#00D9FF" stopOpacity="0.4" />
-          <stop offset="100%" stopColor="#00D9FF" stopOpacity="0" />
+          <stop offset="0%" stopColor="#6366F1" stopOpacity="0.4" />
+          <stop offset="100%" stopColor="#6366F1" stopOpacity="0" />
         </linearGradient>
       </defs>
       {[0.25, 0.5, 0.75].map((p) => (
         <line key={p} x1="0" x2={w} y1={h * p} y2={h * p} stroke="rgba(255,255,255,0.05)" />
       ))}
       <polygon points={`0,${h} ${pts.join(" ")} ${w},${h}`} fill="url(#area)" />
-      <polyline points={pts.join(" ")} fill="none" stroke="#00D9FF" strokeWidth="1.5" />
-      <circle cx={(data.length - 1) * step} cy={h - ((data[data.length - 1] - min) / range) * (h - 10) - 5} r="3" fill="#00D9FF" />
+      <polyline points={pts.join(" ")} fill="none" stroke="#6366F1" strokeWidth="1.5" />
+      <circle cx={(data.length - 1) * step} cy={h - ((data[data.length - 1] - min) / range) * (h - 10) - 5} r="3" fill="#6366F1" />
     </svg>
   );
 }
