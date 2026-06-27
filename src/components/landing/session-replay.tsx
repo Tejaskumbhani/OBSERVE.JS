@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Play, Pause, MousePointer2, AlertTriangle, Eye, Lock } from "lucide-react";
+import { Play, Pause, MousePointer2, AlertTriangle, Eye, Lock, Search, Bell, ShoppingCart, CreditCard, ChevronRight, TrendingUp } from "lucide-react";
 
 /**
  * Animated session-replay mockup.
