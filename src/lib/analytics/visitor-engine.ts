@@ -19,7 +19,11 @@ interface VisitorDelta {
   os?: string;
 }
 
-export async function upsertVisitors(siteId: string, events: EnrichedEvent[]): Promise<void> {
+export async function upsertVisitors(
+  siteId: string,
+  events: EnrichedEvent[],
+  knownSessionIds?: Set<string>,
+): Promise<void> {
   const deltas = new Map<string, VisitorDelta>();
   for (const e of events) {
     if (!e.visitorId) continue;
