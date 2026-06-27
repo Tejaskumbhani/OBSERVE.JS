@@ -46,6 +46,9 @@ function IntegrationsPage() {
         subtitle="Whether you're on a modern framework, a legacy CMS, or a low-code builder — Observe.js installs in under a minute."
       />
 
+      <SocialProof />
+
+
       <section className="py-24 px-6">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-start">
           <div>
