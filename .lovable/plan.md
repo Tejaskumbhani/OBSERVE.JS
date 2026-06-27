@@ -1,76 +1,112 @@
 ## What we're building
 
-A polished marketing site for **Observe.js** — a SaaS that drops a tracking SDK into any website (React, Vue, Shopify, Webflow, vanilla, etc.) and surfaces clicks, page views, form submits, network requests, JS errors, funnels, and a feature-usage heatmap in a team dashboard. **No app/dashboard or auth in this phase — marketing site only.**
+Phase 2 of **Observe.js**: the actual product. We go from a static marketing site to a working SaaS with a tracking SDK, event ingestion, team auth, and a real dashboard that shows live data.
 
-## Design system (locked from chosen direction "Observability grade dark")
+## High-level architecture
 
-In `src/styles.css`:
-- Tokens: `--color-background #09090b`, `--color-foreground #fafafa`, `--color-muted #71717a`, `--color-primary #06b6d4` (cyan), `--color-border #27272a`
-- Fonts: Inter (sans), JetBrains Mono (mono) — loaded via `<link>` in `__root.tsx`
-- Utilities: `.animate-slide-up`, `.dot-grid` background, `blink` keyframe
-
-## Routes (TanStack Start, file-based)
-
-Each route gets its own `head()` with unique title + description + og tags.
-
-```
-src/routes/
-  __root.tsx           shell: fonts <link>, dark <body>, shared Nav + Footer, <Outlet/>
-  index.tsx            home (hero, dashboard preview, what-we-track grid, integrations logo wall, pricing CTA)
-  features.tsx         deep dive on every captured signal (8 cards: pageviews, clicks, forms, network, JS errors, funnels, feature heatmap, session timeline)
-  integrations.tsx     platforms & frameworks grid (React, Next, Vue, Svelte, Angular, Shopify, WordPress, Webflow, Wix, vanilla JS, Node, etc.) + per-platform snippet
-  pricing.tsx          3 tiers (Free / Pro / Team) with team-collaboration callout
-  docs.tsx             quick-start: install snippet, init options, framework recipes (teaser)
-  about.tsx            mission, team-focused positioning
-  contact.tsx          contact form (UI only, no backend) + email/links
+```text
+Client websites  →  Tracking SDK (vanilla JS snippet)
+                         ↓
+              Ingestion API  (/api/public/ingest)
+                         ↓
+              Lovable Cloud (PostgreSQL + Auth)
+                         ↓
+              Dashboard app (React, replaces marketing mockup)
 ```
 
-## Shared components
+## 1. Backend foundation — Lovable Cloud
+
+Enable Lovable Cloud to get PostgreSQL, Auth, and Storage.
+
+## 2. Database schema
+
+Tables created via migration (with RLS + GRANTs):
+
+- `sites` — each tracked website (id, name, domain, tracking_key, team_id, created_at)
+- `events` — raw telemetry (id, site_id, session_id, type, path, data, timestamp, metadata JSONB)
+- `sessions` — grouped sessions (id, site_id, session_id, started_at, ended_at, pageviews, country, ua)
+- `teams` — billing/ownership unit (id, name, slug, owner_user_id, plan, created_at)
+- `team_members` — many-to-many users ↔ teams (id, team_id, user_id, role, joined_at)
+
+RLS policies: users see only sites/events/sessions belonging to their teams.
+
+## 3. Tracking SDK (`packages/sdk` or `public/observe.js`)
+
+A single `<script>` tag users paste into their `<head>`. It:
+
+- Auto-captures: pageviews, clicks, form submits, JS errors, fetch/XHR network requests
+- Sends batched events to `/api/public/ingest?key=SITE_KEY`
+- Throttles + retries with `navigator.sendBeacon` on unload
+- Exposes `window.observe.track('custom_event', {...})` API
+- ~3 KB gzipped, zero dependencies
+
+## 4. Ingestion endpoint (`src/routes/api/public/ingest.ts`)
+
+Public POST endpoint (no auth required — keyed by `tracking_key`). Validates key, batches events into `events` table, returns 204.
+
+## 5. Auth & teams
+
+- Supabase Auth with email/password + Google OAuth
+- Sign-up flow creates a personal `team` automatically
+- Team switcher in nav
+- Invite members by email (team_members with role: owner/admin/viewer)
+
+## 6. Real dashboard (`src/routes/_authenticated/dashboard.tsx`)
+
+Replaces the marketing mockup. Authenticated route with:
+
+- Site selector (dropdown of user's teams → sites)
+- Time-range picker (24h / 7d / 30d)
+- Cards: total pageviews, unique sessions, avg session duration, error rate
+- Live event stream (last 50 events, auto-refresh)
+- Funnel builder (define steps, see drop-off %)
+- Feature heatmap (aggregate clicks by DOM element / page section)
+- Error feed (JS errors with stack trace, frequency, affected pages)
+- Network log (slow/failed fetch/XHR calls)
+
+Data fetched via `createServerFn` with `requireSupabaseAuth` middleware.
+
+## 7. Routing changes
+
+- New layout route `src/routes/_authenticated.tsx` — auth gate, redirects to `/auth` if not logged in
+- Move dashboard under `_authenticated/dashboard.tsx`
+- Add `src/routes/auth.tsx` — login / signup UI (Supabase Auth UI or custom)
+- Marketing pages (`/`, `/features`, `/pricing`, etc.) remain public
+
+## 8. Shared components (new)
 
 ```
 src/components/
-  site-nav.tsx         sticky nav with OBSERVE.JS logo, links, Get Started CTA
-  site-footer.tsx      dark footer, 3 columns
-  code-snippet.tsx     macOS-style window with syntax-tinted snippet (used on home, integrations, docs)
-  dashboard-mockup.tsx generated hero image + overlaid "Uncaught TypeError" callout card
-  track-grid.tsx       4 or 8-up signal grid with hairline borders
-  logo-wall.tsx        framework wordmarks, grayscale/opacity-40
-  feature-card.tsx     numbered card with mono index + title + muted body
-  pricing-card.tsx     tier card with feature list
-  cta-section.tsx      "Ready to stop guessing?" centered band
+  auth-gate.tsx          — redirect wrapper
+  team-switcher.tsx      — dropdown in nav for active team
+  time-range-picker.tsx  — 24h / 7d / 30d / custom
+  stat-card.tsx          — big number + delta
+  event-stream.tsx       — live table of recent events
+  funnel-builder.tsx     — step definition + conversion chart
+  heatmap-view.tsx       — click density by element
+  error-feed.tsx         — grouped JS errors
+  network-log.tsx        — slow/failed request list
 ```
-
-## Home page composition (matches prototype exactly)
-
-1. Hero: live-dot badge, "Every click. / Every error." (cyan accent on line 2), 50-ch sub, 2 CTAs (primary cyan + outline), code snippet card on right with macOS dots
-2. Dashboard Preview: title + Heatmap/Funnels/Network pill toggle (visual only), generated dashboard image with absolute error-callout card overlay
-3. The Track grid: 4 numbered cards (01–04) in hairline grid (Page Views, Clicks & Input, Network Fetch, JS Errors)
-4. Integrations logo wall: 6 framework wordmarks, grayscale opacity-40
-5. Pricing CTA band: "Ready to stop guessing?" + single primary CTA
-6. Footer
-
-## Images to generate
-
-- `src/assets/dashboard-preview.jpg` — dark dashboard with heatmap overlay on a website wireframe, error charts, session list (1440×800, standard quality for legibility)
 
 ## Technical notes
 
-- Pure presentation, no `createServerFn`, no Lovable Cloud, no auth — marketing only as requested
-- All routes static; loaders not needed
-- Add `defaultNotFoundComponent` + `defaultErrorComponent` on the router
-- Use `<Link to="...">` everywhere; nav highlights active route via `activeProps`
-- Replace placeholder `src/routes/index.tsx` content
-- Keep dot-grid hero bg via custom utility in styles.css
+- SDK built as a standalone IIFE script, served from `/public/observe.js`
+- Ingestion endpoint uses Zod validation, rate-limits by IP + key
+- Dashboard queries use PostgreSQL `time_bucket` or date_trunc for rollups
+- All server functions under `_authenticated` use `requireSupabaseAuth`
+- Global `attachSupabaseAuth` middleware registered in `src/start.ts`
 
 ## Scope guardrails
 
-- No dashboard/app UI beyond the marketing mockup image
-- No signup/login flows wired up — buttons are visual CTAs only
-- No payment integration in pricing page — tier cards are presentational
+- No payment/billing integration yet (plan column is enum: free/pro/team)
+- No email notifications or alerts yet
+- No session replay video (event stream + heatmap only)
+- SDK supports web only (no React Native / mobile native yet)
 
-## Out of scope (next phases, ask later)
+## Out of scope (Phase 3)
 
-- Real auth + teams
-- Tracking SDK package
-- Ingestion endpoint + database
-- Real dashboard with heatmap/funnel/error views
+- Alerting / webhooks
+- Session replay (video-style)
+- Public API for querying data
+- Admin panel
+- Billing with Stripe/Paddle
