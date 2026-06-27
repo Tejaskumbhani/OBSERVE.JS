@@ -123,6 +123,14 @@ export async function runIngestion(request: Request): Promise<PipelineResult> {
     try {
       await persistWorker.handle(msg.payload, { attempt: msg.attempts, enqueuedAt: msg.enqueuedAt });
       queue.ack(msg.id);
+      // Fan out to the internal event bus. Subscribers (Analytics
+      // Worker today; Replay/Errors/Network workers later) run
+      // independently and must not block ingestion.
+      void eventBus.publishProcessed({
+        siteId: msg.payload.siteId,
+        teamId: msg.payload.teamId,
+        events: msg.payload.events,
+      });
     } catch (e) {
       workerError = (e as Error).message;
       await queue.nack(msg.id, { requeue: false, reason: workerError });
