@@ -86,7 +86,7 @@ function DashboardPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <DashboardNav />
-      <main className="p-6">
+      <main className="px-4 sm:px-6 py-6 sm:py-10">
         <div className="max-w-7xl mx-auto">
           <Suspense fallback={<DashboardSkeleton />}>
             <DashboardShell />
