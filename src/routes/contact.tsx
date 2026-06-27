@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageShell, PageHero } from "@/components/page-shell";
+import { FinalCta } from "@/components/landing/sections";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -131,6 +132,7 @@ function ContactPage() {
           </form>
         </div>
       </section>
+      <FinalCta />
     </PageShell>
   );
 }

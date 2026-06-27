@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/page-shell";
-import { CtaSection } from "@/components/cta-section";
+import { SocialProof, FinalCta } from "@/components/landing/sections";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -70,7 +70,8 @@ function AboutPage() {
         </div>
       </section>
 
-      <CtaSection />
+      <SocialProof />
+      <FinalCta />
     </PageShell>
   );
 }

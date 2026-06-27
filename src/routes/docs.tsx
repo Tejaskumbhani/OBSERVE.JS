@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/page-shell";
 import { CodeSnippet } from "@/components/code-snippet";
-import { CtaSection } from "@/components/cta-section";
+import { FinalCta } from "@/components/landing/sections";
 
 export const Route = createFileRoute("/docs")({
   head: () => ({
@@ -111,10 +111,7 @@ function DocsPage() {
         </div>
       </section>
 
-      <CtaSection
-        title="Need a deeper guide?"
-        subtitle="Full docs cover framework recipes, custom event taxonomies, identity stitching, and self-hosting."
-      />
+      <FinalCta />
     </PageShell>
   );
 }
