@@ -62,19 +62,23 @@ export async function upsertVisitors(
     existingMap.set(row.visitor_id as string, row);
   }
 
-  // For accurate total_sessions we count how many of this delta's sessions
-  // are *new* to this visitor by checking analytics_sessions.
-  const allSessionIds = [...new Set([...deltas.values()].flatMap((d) => [...d.sessionIds]))];
-  const { data: knownSessions } = await supabaseAdmin
-    .from("analytics_sessions" as never)
-    .select("session_id, visitor_id")
-    .eq("site_id", siteId as never)
-    .in("session_id", allSessionIds as never);
-  const knownByVisitor = new Map<string, Set<string>>();
-  for (const row of (knownSessions as Array<{ session_id: string; visitor_id: string }> | null) ?? []) {
-    if (!knownByVisitor.has(row.visitor_id)) knownByVisitor.set(row.visitor_id, new Set());
-    knownByVisitor.get(row.visitor_id)!.add(row.session_id);
+  // For accurate total_sessions we count how many of this batch's sessions
+  // didn't already exist in analytics_sessions BEFORE the analytics worker
+  // ran. The caller passes a pre-batch snapshot; without one we read from
+  // the table (works if visitor-engine runs first, races otherwise).
+  let known = knownSessionIds;
+  if (!known) {
+    const allSessionIds = [...new Set([...deltas.values()].flatMap((d) => [...d.sessionIds]))];
+    const { data: knownSessions } = await supabaseAdmin
+      .from("analytics_sessions" as never)
+      .select("session_id")
+      .eq("site_id", siteId as never)
+      .in("session_id", allSessionIds as never);
+    known = new Set(
+      ((knownSessions as Array<{ session_id: string }> | null) ?? []).map((r) => r.session_id),
+    );
   }
+  const knownSessions = known;
 
   const rows = [...deltas.values()].map((d) => {
     const prev = existingMap.get(d.visitorId);
