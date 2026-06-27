@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
+import { AdminShell } from "@/components/dashboard/admin-shell";
 import {
   AlertTriangle,
   ArrowUpRight,
