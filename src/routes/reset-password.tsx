@@ -1,6 +1,9 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { CheckCircle2, Loader2, ShieldAlert, ShieldCheck } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { AuthShell } from "@/components/auth/auth-shell";
+import { Field, PrimaryButton, Alert } from "@/components/auth/primitives";
 
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
@@ -24,8 +27,6 @@ function ResetPasswordPage() {
   const [done, setDone] = useState(false);
 
   useEffect(() => {
-    // Supabase auto-detects the recovery token in the URL hash on load and
-    // sets a session. Wait for that, then confirm we have a user to act on.
     const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === "PASSWORD_RECOVERY" || (event === "SIGNED_IN" && session)) {
         setValidRecovery(true);
@@ -64,88 +65,148 @@ function ResetPasswordPage() {
     setTimeout(() => navigate({ to: "/dashboard" }), 1200);
   }
 
-  return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col">
-      <nav className="border-b border-border bg-background/80 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link to="/" className="font-mono font-bold tracking-tighter text-xl text-primary">
-            OBSERVE.JS
-          </Link>
-        </div>
-      </nav>
-      <main className="flex-1 flex items-center justify-center px-6 py-24">
-        <div className="w-full max-w-md">
-          <div className="text-center mb-10">
-            <h1 className="text-3xl font-bold tracking-tight">Set a new password</h1>
-            <p className="mt-2 text-sm text-muted">Choose something you'll remember.</p>
-          </div>
+  // Strength meter
+  const strength = useMemo(() => scorePassword(password), [password]);
 
-          {!ready ? (
-            <p className="text-center text-sm text-muted">Verifying your reset link…</p>
-          ) : !validRecovery ? (
-            <div className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-6 text-center">
-              <p className="text-sm text-foreground">
-                This reset link is invalid or has expired.
+  const stateTitle = !ready
+    ? "Verifying your link…"
+    : !validRecovery
+    ? "Link expired"
+    : done
+    ? "Password updated"
+    : "Set a new password";
+
+  const stateSubtitle = !ready
+    ? "Hang tight while we confirm the recovery token."
+    : !validRecovery
+    ? "This reset link is invalid or has already been used."
+    : done
+    ? "Redirecting you to your dashboard…"
+    : "Choose a strong password you'll remember. Minimum 8 characters.";
+
+  return (
+    <AuthShell
+      eyebrow="Account recovery"
+      title={stateTitle}
+      subtitle={stateSubtitle}
+      footer={
+        !validRecovery && ready ? (
+          <div className="text-center">
+            <Link
+              to="/forgot-password"
+              className="text-[13px] text-muted hover:text-foreground transition-colors"
+            >
+              Request a new link →
+            </Link>
+          </div>
+        ) : null
+      }
+    >
+      <div className="space-y-3.5">
+        {!ready ? (
+          <div className="flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.025] py-8 text-[13px] text-muted">
+            <Loader2 className="size-4 animate-spin" /> Verifying recovery token…
+          </div>
+        ) : !validRecovery ? (
+          <div className="rounded-xl border border-destructive/30 bg-destructive/[0.08] p-5">
+            <div className="flex items-start gap-3">
+              <div className="grid place-items-center size-9 rounded-lg bg-destructive/15 text-destructive shrink-0">
+                <ShieldAlert className="size-4" />
+              </div>
+              <p className="text-[13.5px] text-foreground">
+                Reset links expire after 60 minutes and can only be used once for your safety.
               </p>
-              <Link
-                to="/forgot-password"
-                className="mt-4 inline-block text-sm font-medium text-primary hover:underline"
-              >
-                Request a new link
-              </Link>
             </div>
-          ) : done ? (
-            <div className="rounded-lg border border-primary/30 bg-primary/10 px-4 py-6 text-center">
-              <p className="text-sm text-foreground">Password updated. Redirecting…</p>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              {error && (
-                <div className="rounded-md border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm text-destructive">
-                  {error}
-                </div>
-              )}
-              <div>
-                <label htmlFor="password" className="block text-sm font-medium text-muted mb-1">
-                  New password
-                </label>
-                <input
-                  id="password"
-                  type="password"
-                  required
-                  minLength={8}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-                  placeholder="••••••••"
-                />
+          </div>
+        ) : done ? (
+          <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/[0.08] p-5">
+            <div className="flex items-start gap-3">
+              <div className="grid place-items-center size-9 rounded-lg bg-emerald-500/15 text-emerald-400 shrink-0">
+                <CheckCircle2 className="size-4" />
               </div>
               <div>
-                <label htmlFor="confirm" className="block text-sm font-medium text-muted mb-1">
-                  Confirm password
-                </label>
-                <input
-                  id="confirm"
-                  type="password"
-                  required
-                  minLength={8}
-                  value={confirm}
-                  onChange={(e) => setConfirm(e.target.value)}
-                  className="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-                  placeholder="••••••••"
-                />
+                <p className="text-[13.5px] text-foreground font-medium">
+                  Password updated successfully
+                </p>
+                <p className="mt-1 text-[12px] text-muted">
+                  Taking you to your dashboard…
+                </p>
               </div>
-              <button
-                type="submit"
+            </div>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-3.5">
+            {error && <Alert tone="error">{error}</Alert>}
+            <div className="space-y-2">
+              <Field
+                id="password"
+                label="New password"
+                type="password"
+                required
+                minLength={8}
+                autoComplete="new-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="At least 8 characters"
                 disabled={loading}
-                className="w-full rounded-lg bg-primary px-4 py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-50"
-              >
-                {loading ? "Updating…" : "Update password"}
-              </button>
-            </form>
-          )}
-        </div>
-      </main>
+              />
+              <StrengthMeter score={strength} />
+            </div>
+            <Field
+              id="confirm"
+              label="Confirm new password"
+              type="password"
+              required
+              minLength={8}
+              autoComplete="new-password"
+              value={confirm}
+              onChange={(e) => setConfirm(e.target.value)}
+              placeholder="Re-type your password"
+              disabled={loading}
+            />
+            <PrimaryButton type="submit" loading={loading}>
+              <ShieldCheck className="size-4" />
+              {loading ? "Updating…" : "Update password"}
+            </PrimaryButton>
+          </form>
+        )}
+      </div>
+    </AuthShell>
+  );
+}
+
+function scorePassword(pw: string): 0 | 1 | 2 | 3 | 4 {
+  if (!pw) return 0;
+  let s = 0;
+  if (pw.length >= 8) s++;
+  if (pw.length >= 12) s++;
+  if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) s++;
+  if (/\d/.test(pw) && /[^A-Za-z0-9]/.test(pw)) s++;
+  return Math.min(s, 4) as 0 | 1 | 2 | 3 | 4;
+}
+
+function StrengthMeter({ score }: { score: 0 | 1 | 2 | 3 | 4 }) {
+  const labels = ["Too short", "Weak", "Fair", "Good", "Strong"];
+  const colors = [
+    "bg-white/10",
+    "bg-rose-500/70",
+    "bg-amber-500/70",
+    "bg-emerald-500/70",
+    "bg-emerald-400",
+  ];
+  return (
+    <div>
+      <div className="flex gap-1">
+        {[1, 2, 3, 4].map((i) => (
+          <span
+            key={i}
+            className={`h-1 flex-1 rounded-full transition-colors ${
+              i <= score ? colors[score] : "bg-white/8"
+            }`}
+          />
+        ))}
+      </div>
+      <div className="mt-1.5 text-[11px] text-muted">{labels[score]}</div>
     </div>
   );
 }
