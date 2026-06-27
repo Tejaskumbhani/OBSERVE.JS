@@ -224,8 +224,8 @@ function feedItems(tick: number) {
   const out: { t: string; type: string; body: string }[] = [];
   for (let i = 0; i < 6; i++) {
     const item = base[(tick + i) % base.length];
-    const sec = (Date.now() / 1000 - i) % 60;
-    out.push({ t: `${String(Math.floor(sec)).padStart(2, "0")}s`, ...item });
+    const sec = (tick * 3 + i * 7) % 60;
+    out.push({ t: `${String(sec).padStart(2, "0")}s`, ...item });
   }
   return out;
 }
