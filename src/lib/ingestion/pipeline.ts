@@ -15,6 +15,9 @@ import { authenticateRequest } from "./auth";
 import { enrichEvent, readEdgeContext } from "./enrich";
 import { persistWorker, recordMetrics, writeDeadLetter, type PersistJob } from "./storage";
 import { InMemoryQueue } from "./queue";
+import { eventBus } from "../analytics/event-bus";
+// Side-effect import: registers the analytics worker as a bus subscriber.
+import "../analytics";
 
 const queue = new InMemoryQueue<PersistJob>({
   maxAttempts: 5,
