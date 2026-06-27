@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Boxes, Plus } from "lucide-react";
+import { Boxes, Plus, Code2, Sparkles } from "lucide-react";
 
 export function NoProjectSelected() {
   return (
@@ -13,7 +13,7 @@ export function NoProjectSelected() {
           Analytics, sessions, and errors all live inside a project. Pick one from the project
           switcher above or create a new project to get started.
         </p>
-        <div className="mt-6 flex items-center justify-center gap-2">
+        <div className="mt-6 flex items-center justify-center gap-2 flex-wrap">
           <Link
             to="/workspace/projects"
             className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] px-3 py-1.5 text-[12.5px] font-medium"
@@ -26,6 +26,16 @@ export function NoProjectSelected() {
           >
             <Plus className="size-3.5" /> Create project
           </Link>
+          <Link
+            to="/workspace/sdk"
+            className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.02] hover:bg-white/[0.06] px-3 py-1.5 text-[12.5px] font-medium text-muted hover:text-foreground"
+          >
+            <Code2 className="size-3.5" /> Install SDK
+          </Link>
+        </div>
+        <div className="mt-5 text-[11px] text-muted/70 inline-flex items-center gap-1.5">
+          <Sparkles className="size-3 text-primary/70" />
+          Tip: every analytics page requires an active project.
         </div>
       </div>
     </div>

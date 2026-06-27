@@ -1,61 +1,73 @@
-# Observe.js — Next Phases
+# Observe.js — Full User Flow (Phases 1–4 complete)
 
-Six small phases, shippable in order. Each phase ends in a working, testable state.
-
----
-
-## Phase 1 — Forgot password flow
-
-- "Forgot password?" link on the sign-in form.
-- New public route `/forgot-password` — email input, calls password reset, shows "check your email" confirmation.
-- New public route `/reset-password` — detects the recovery token in the URL, lets the user set a new password, then redirects to the dashboard.
-- Email branding stays on the Lovable default sender for now (custom domain comes in Phase 5).
-
-## Phase 2 — Account settings page
-
-New protected route `/settings` with three sections:
-- **Profile** — display name, avatar URL.
-- **Security** — change email, change password.
-- **Session** — sign out from this device.
-
-Add a user menu (avatar + dropdown) in the dashboard header linking to Settings and Sign out, replacing the bare "Sign out" button.
-
-## Phase 3 — First-run onboarding ✅
-
-When a brand-new user lands on `/dashboard` with no sites yet, show a 3-step wizard instead of the empty state:
-1. Name your site → creates the site row, surfaces the tracking key.
-2. Copy & paste the snippet (with one-click copy).
-3. "Waiting for your first event…" — polls the events table and auto-advances to the live dashboard the moment the first pageview arrives.
-
-## Phase 4 — Team invites ✅
-
-- Settings → Team tab: list members, roles, pending invites.
-- "Invite by email" form — creates an `invitations` row with a token, sends an invite email.
-- Public `/invite/:token` route — if signed out, prompts sign-in/sign-up; on accept, adds the user to `team_members` with the invited role.
-- Owner/admin can revoke invites and remove members.
-
-## Phase 5 — Custom email branding
-
-- Set up a sender domain (e.g. `notify.yourdomain.com`) via the email setup dialog.
-- Once DNS verifies, scaffold branded auth email templates (signup confirm, password reset, magic link, invite) styled to match Observe.js.
-- Invite emails from Phase 4 automatically pick up the branded sender.
-
-## Phase 6 — Publish
-
-Final website-metadata pass (titles, OG tags, favicon), then publish to the live URL.
+## Phase status
+- ✅ Phase 1 — Navigation & architecture (sidebar groups, route stubs, project enforcement)
+- ✅ Phase 2 — Dashboard polish, onboarding wizard, empty states (NoProjectSelected + ComingSoon)
+- ✅ Phase 3 — Settings reorganization (GitHub/Vercel-style categories), Sessions, Errors, Replay redesign
+- ✅ Phase 4 — SDK page (under /workspace/sdk), Coming Soon pages (network, performance, ai-insights)
 
 ---
 
-## Technical notes
+## End-to-end user flow
 
-- **Phase 1**: `supabase.auth.resetPasswordForEmail(email, { redirectTo: \`${origin}/reset-password\` })` and `supabase.auth.updateUser({ password })`. Both routes are public (top-level, not under `_authenticated/`), `ssr: false` to match `/auth`.
-- **Phase 2**: Protected routes under `src/routes/_authenticated/settings.*.tsx`. Profile updates go through a `createServerFn` with `requireSupabaseAuth` writing to `profiles`.
-- **Phase 3**: Reuses the existing `sites` table and `/api/public/ingest` endpoint. Polling uses TanStack Query with a short `refetchInterval` until the first event arrives, then stops.
-- **Phase 4**: New `invitations` table (team_id, email, role, token, expires_at, accepted_at) with RLS — only team admins/owners can read/insert; invitee reads via token only. Accept flow runs in a `requireSupabaseAuth` server fn that validates token + adds to `team_members`.
-- **Phase 5**: `email_domain--setup_email_infra` + `scaffold_auth_email_templates` after the user completes the setup dialog.
+### 1. Discovery (public)
+`/` → `/features` → `/integrations` → `/pricing` → `/docs` → `/about` → `/contact`
+Every CTA ("Start Free", "Get Started") routes to `/auth`.
+
+### 2. Authentication
+- Route: `/auth` (Google, GitHub, Email/Password via Lovable Cloud).
+- On success, `_authenticated/route.tsx` gate confirms `supabase.auth.getUser()`.
+- Redirect target: `sessionStorage.post_auth_redirect` or default `/dashboard`.
+
+### 3. First-time setup (auto-detected by AdminShell)
+1. `getUserTeams()` → if 0 workspaces → push to `/onboarding`.
+2. `getTeamSites(activeWorkspace)` → if 0 projects → show **NoProjectSelected** empty state with [Select project] · [Create project] · [Install SDK].
+3. If ≥1 project → render the requested page.
+
+### 4. Onboarding wizard (`/onboarding`, 6 steps)
+Workspace → Invite team → Project → Install SDK → Verify → Live events → `/dashboard`.
+Persists `User → Workspace → Project → (Production env)` hierarchy.
+
+### 5. Authenticated shell
+- **Topbar**: Workspace / Project / Environment selectors, ⌘K search, notifications, profile menu.
+- **Sidebar (Product)**: Dashboard, Realtime, Sessions, Funnels, Heatmaps, Errors, Feature Usage, User Journey, SDK.
+- **Sidebar (Coming Soon)**: Network, Performance, AI Insights.
+- **Sidebar (Workspace)**: Members, Usage, Settings.
+- Workspace + Project + Environment persisted to `localStorage`.
+
+### 6. Hierarchy invariant (enforced by AdminShell)
+```
+User → Workspace → Project → Environment → Analytics page
+```
+Any analytics route without an active Project renders `NoProjectSelected` instead of empty charts. Pages that don't need a project (`/workspace/*`, Coming Soon teasers) opt out with `requireProject={false}`.
+
+### 7. Daily usage paths
+- `/dashboard` — KPIs, recent events, project switcher panel.
+- `/realtime` — live metrics (refresh every 10s).
+- `/sessions` → click a row → `/replay` (rrweb player).
+- `/errors` — grouped stack traces, severity, affected users.
+- `/funnels`, `/heatmaps`, `/feature-usage`, `/journey` — segment-level analytics.
+- `/network`, `/performance`, `/ai-insights` — Coming Soon teasers.
+
+### 8. Settings (split by scope)
+**Project Settings** (`/settings`): Workspace · Projects · Tracking Keys · Domains · SDK · API Keys · Members · Roles · Billing · Usage · Alerts · Integrations · Security · Audit Logs · Danger Zone (GitHub-org style).
+**Workspace pages** (`/workspace/*`): members, projects, tracking-keys, domains, sdk, api-keys, usage, billing, audit-logs, notifications.
+
+### 9. Cross-cutting
+- ⌘K global search across projects, sessions, errors.
+- Invite link flow: `/invite/$token` → auto-join → `/dashboard`.
+- Notifications drawer; profile menu (account, theme, sign out).
+
+### 10. Logout
+`supabase.auth.signOut()` → clear `observe.activeWorkspaceId` / project IDs → `/auth`.
 
 ---
 
-## Recommended start
-
-Phase 1 is the smallest and unblocks real users who forget their password. Reply "go" to start there, or name a different phase to jump to.
+## Files of record
+- `src/routes/_authenticated/route.tsx` — auth gate.
+- `src/components/dashboard/admin-shell.tsx` — workspace/project enforcement + `requireProject` opt-out.
+- `src/components/dashboard/shell.tsx` — sidebar groups + topbar selectors.
+- `src/components/dashboard/empty-project.tsx` — `NoProjectSelected` + `ComingSoon`.
+- `src/routes/_authenticated/onboarding.tsx` — 6-step wizard.
+- `src/routes/_authenticated/{dashboard,realtime,sessions,replay,errors,funnels,heatmaps,feature-usage,journey,sdk,network,performance,ai-insights,settings}.tsx`
+- `src/routes/_authenticated/workspace.*.tsx` — workspace-scoped settings pages.
