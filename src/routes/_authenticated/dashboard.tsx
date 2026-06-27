@@ -114,6 +114,7 @@ function DashboardShell() {
   const { data: teams } = useSuspenseQuery(teamsQueryOptions());
   const [activeTeam, setActiveTeam] = useState(teams[0]?.id || "");
   const [activeSite, setActiveSite] = useState<string | null>(null);
+  const [activeTrackingKey, setActiveTrackingKey] = useState<string | null>(null);
   const [range, setRange] = useState<"24h" | "7d" | "30d">("24h");
 
   if (teams.length === 0) {
@@ -133,6 +134,7 @@ function DashboardShell() {
             onChange={(e) => {
               setActiveTeam(e.target.value);
               setActiveSite(null);
+              setActiveTrackingKey(null);
             }}
             className="rounded-lg border border-input bg-background px-3 py-2 text-sm"
           >
@@ -151,12 +153,17 @@ function DashboardShell() {
           teamId={activeTeam}
           activeSite={activeSite}
           setActiveSite={setActiveSite}
+          setActiveTrackingKey={setActiveTrackingKey}
         />
       </Suspense>
 
       {activeSite ? (
         <Suspense fallback={<DashboardSkeleton />}>
-          <SiteDashboard siteId={activeSite} range={range} />
+          <SiteDashboard
+            siteId={activeSite}
+            trackingKey={activeTrackingKey}
+            range={range}
+          />
         </Suspense>
       ) : (
         <EmptyState message="Select or add a site to start tracking." />
