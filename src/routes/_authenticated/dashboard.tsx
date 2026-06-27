@@ -327,6 +327,18 @@ function SiteManager({
     }
   }
 
+  if ((sites || []).length === 0) {
+    return (
+      <OnboardingWizard
+        teamId={teamId}
+        onComplete={(id, key) => {
+          setActiveSite(id);
+          setActiveTrackingKey(key);
+        }}
+      />
+    );
+  }
+
   return (
     <div className="grid md:grid-cols-3 gap-4">
       {(sites || []).map((site) => (
