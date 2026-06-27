@@ -85,8 +85,7 @@ export async function upsertVisitors(
     const firstSeen = (prev?.first_seen as string | undefined) ?? d.firstTs;
     const lastSeen = prev && (prev.last_seen as string) > d.lastTs
       ? (prev.last_seen as string) : d.lastTs;
-    const known = knownByVisitor.get(d.visitorId) ?? new Set();
-    const newSessions = [...d.sessionIds].filter((s) => !known.has(s)).length;
+    const newSessions = [...d.sessionIds].filter((s) => !knownSessions.has(s)).length;
     return {
       site_id: siteId,
       visitor_id: d.visitorId,
