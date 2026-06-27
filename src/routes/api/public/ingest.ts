@@ -87,12 +87,12 @@ export const Route = createFileRoute("/api/public/ingest")({
           type: event.type,
           path: event.path?.slice(0, 2048) || null,
           element: event.element?.slice(0, 512) || null,
-          data: event.data,
-          metadata: event.metadata,
+          data: event.data as any,
+          metadata: event.metadata as any,
           timestamp: event.timestamp || new Date().toISOString(),
         }));
 
-        const { error: insertError } = await supabaseAdmin.from("events").insert(rows);
+        const { error: insertError } = await supabaseAdmin.from("events").insert(rows as any);
         if (insertError) {
           console.error("[ingest] insert error:", insertError);
           return new Response("Failed to store events", { status: 500 });
