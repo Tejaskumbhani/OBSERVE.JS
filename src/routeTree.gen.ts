@@ -25,6 +25,7 @@ import { Route as AuthenticatedWorkspaceRouteImport } from './routes/_authentica
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedReplayRouteImport } from './routes/_authenticated/replay'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
+import { Route as AuthenticatedJourneyRouteImport } from './routes/_authenticated/journey'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedWorkspaceIndexRouteImport } from './routes/_authenticated/workspace.index'
 import { Route as ApiPublicIngestRouteImport } from './routes/api/public/ingest'
@@ -118,6 +119,11 @@ const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
   path: '/onboarding',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedJourneyRoute = AuthenticatedJourneyRouteImport.update({
+  id: '/journey',
+  path: '/journey',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -207,6 +213,7 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/journey': typeof AuthenticatedJourneyRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/replay': typeof AuthenticatedReplayRoute
   '/settings': typeof AuthenticatedSettingsRoute
@@ -237,6 +244,7 @@ export interface FileRoutesByTo {
   '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/journey': typeof AuthenticatedJourneyRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/replay': typeof AuthenticatedReplayRoute
   '/settings': typeof AuthenticatedSettingsRoute
@@ -268,6 +276,7 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/journey': typeof AuthenticatedJourneyRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/_authenticated/replay': typeof AuthenticatedReplayRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
@@ -300,6 +309,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/reset-password'
     | '/dashboard'
+    | '/journey'
     | '/onboarding'
     | '/replay'
     | '/settings'
@@ -330,6 +340,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/reset-password'
     | '/dashboard'
+    | '/journey'
     | '/onboarding'
     | '/replay'
     | '/settings'
@@ -360,6 +371,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/reset-password'
     | '/_authenticated/dashboard'
+    | '/_authenticated/journey'
     | '/_authenticated/onboarding'
     | '/_authenticated/replay'
     | '/_authenticated/settings'
@@ -509,6 +521,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOnboardingRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/journey': {
+      id: '/_authenticated/journey'
+      path: '/journey'
+      fullPath: '/journey'
+      preLoaderRoute: typeof AuthenticatedJourneyRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/dashboard': {
       id: '/_authenticated/dashboard'
       path: '/dashboard'
@@ -641,6 +660,7 @@ const AuthenticatedWorkspaceRouteWithChildren =
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedJourneyRoute: typeof AuthenticatedJourneyRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
   AuthenticatedReplayRoute: typeof AuthenticatedReplayRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
@@ -649,6 +669,7 @@ interface AuthenticatedRouteRouteChildren {
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedJourneyRoute: AuthenticatedJourneyRoute,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
   AuthenticatedReplayRoute: AuthenticatedReplayRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
