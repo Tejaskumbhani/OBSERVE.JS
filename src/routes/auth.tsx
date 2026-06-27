@@ -2,7 +2,6 @@ import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
-import { PageShell } from "@/components/page-shell";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -78,11 +77,20 @@ function AuthPage() {
   }
 
   return (
-    <PageShell>
-      <div className="min-h-[70vh] flex items-center justify-center px-6 py-24">
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
+      <nav className="border-b border-border bg-background/80 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+          <Link to="/" className="font-mono font-bold tracking-tighter text-xl text-primary">
+            OBSERVE.JS
+          </Link>
+        </div>
+      </nav>
+      <main className="flex-1 flex items-center justify-center px-6 py-24">
         <div className="w-full max-w-md">
           <div className="text-center mb-10">
-            <h1 className="text-3xl font-bold tracking-tight">{mode === "signin" ? "Welcome back" : "Create your account"}</h1>
+            <h1 className="text-3xl font-bold tracking-tight">
+              {mode === "signin" ? "Welcome back" : "Create your account"}
+            </h1>
             <p className="mt-2 text-sm text-muted">
               {mode === "signin" ? "Sign in to view your dashboards." : "Start tracking every click and error."}
             </p>
@@ -203,7 +211,7 @@ function AuthPage() {
             .
           </p>
         </div>
-      </div>
-    </PageShell>
+      </main>
+    </div>
   );
 }
