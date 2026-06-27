@@ -19,10 +19,16 @@ const sitesQ = (teamId: string) =>
     queryFn: () => getTeamSites({ data: { teamId } }),
   });
 
-export function AdminShell({ children }: { children: ReactNode }) {
+export function AdminShell({
+  children,
+  requireProject = true,
+}: {
+  children: ReactNode;
+  requireProject?: boolean;
+}) {
   return (
     <Suspense fallback={<ShellFallback />}>
-      <Inner>{children}</Inner>
+      <Inner requireProject={requireProject}>{children}</Inner>
     </Suspense>
   );
 }
