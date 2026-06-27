@@ -23,11 +23,20 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as InviteTokenRouteImport } from './routes/invite.$token'
 import { Route as AuthenticatedWorkspaceRouteImport } from './routes/_authenticated/workspace'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
+import { Route as AuthenticatedSessionsRouteImport } from './routes/_authenticated/sessions'
+import { Route as AuthenticatedSdkRouteImport } from './routes/_authenticated/sdk'
 import { Route as AuthenticatedReplayRouteImport } from './routes/_authenticated/replay'
+import { Route as AuthenticatedRealtimeRouteImport } from './routes/_authenticated/realtime'
+import { Route as AuthenticatedPerformanceRouteImport } from './routes/_authenticated/performance'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
+import { Route as AuthenticatedNetworkRouteImport } from './routes/_authenticated/network'
 import { Route as AuthenticatedJourneyRouteImport } from './routes/_authenticated/journey'
+import { Route as AuthenticatedHeatmapsRouteImport } from './routes/_authenticated/heatmaps'
+import { Route as AuthenticatedFunnelsRouteImport } from './routes/_authenticated/funnels'
+import { Route as AuthenticatedFeatureUsageRouteImport } from './routes/_authenticated/feature-usage'
 import { Route as AuthenticatedErrorsRouteImport } from './routes/_authenticated/errors'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedAiInsightsRouteImport } from './routes/_authenticated/ai-insights'
 import { Route as AuthenticatedWorkspaceIndexRouteImport } from './routes/_authenticated/workspace.index'
 import { Route as ApiPublicIngestRouteImport } from './routes/api/public/ingest'
 import { Route as AuthenticatedWorkspaceUsageRouteImport } from './routes/_authenticated/workspace.usage'
@@ -110,14 +119,40 @@ const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedSessionsRoute = AuthenticatedSessionsRouteImport.update({
+  id: '/sessions',
+  path: '/sessions',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSdkRoute = AuthenticatedSdkRouteImport.update({
+  id: '/sdk',
+  path: '/sdk',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedReplayRoute = AuthenticatedReplayRouteImport.update({
   id: '/replay',
   path: '/replay',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedRealtimeRoute = AuthenticatedRealtimeRouteImport.update({
+  id: '/realtime',
+  path: '/realtime',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPerformanceRoute =
+  AuthenticatedPerformanceRouteImport.update({
+    id: '/performance',
+    path: '/performance',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
   id: '/onboarding',
   path: '/onboarding',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedNetworkRoute = AuthenticatedNetworkRouteImport.update({
+  id: '/network',
+  path: '/network',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedJourneyRoute = AuthenticatedJourneyRouteImport.update({
@@ -125,6 +160,22 @@ const AuthenticatedJourneyRoute = AuthenticatedJourneyRouteImport.update({
   path: '/journey',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedHeatmapsRoute = AuthenticatedHeatmapsRouteImport.update({
+  id: '/heatmaps',
+  path: '/heatmaps',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedFunnelsRoute = AuthenticatedFunnelsRouteImport.update({
+  id: '/funnels',
+  path: '/funnels',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedFeatureUsageRoute =
+  AuthenticatedFeatureUsageRouteImport.update({
+    id: '/feature-usage',
+    path: '/feature-usage',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedErrorsRoute = AuthenticatedErrorsRouteImport.update({
   id: '/errors',
   path: '/errors',
@@ -133,6 +184,11 @@ const AuthenticatedErrorsRoute = AuthenticatedErrorsRouteImport.update({
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAiInsightsRoute = AuthenticatedAiInsightsRouteImport.update({
+  id: '/ai-insights',
+  path: '/ai-insights',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedWorkspaceIndexRoute =
@@ -218,11 +274,20 @@ export interface FileRoutesByFullPath {
   '/integrations': typeof IntegrationsRoute
   '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/ai-insights': typeof AuthenticatedAiInsightsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/errors': typeof AuthenticatedErrorsRoute
+  '/feature-usage': typeof AuthenticatedFeatureUsageRoute
+  '/funnels': typeof AuthenticatedFunnelsRoute
+  '/heatmaps': typeof AuthenticatedHeatmapsRoute
   '/journey': typeof AuthenticatedJourneyRoute
+  '/network': typeof AuthenticatedNetworkRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/performance': typeof AuthenticatedPerformanceRoute
+  '/realtime': typeof AuthenticatedRealtimeRoute
   '/replay': typeof AuthenticatedReplayRoute
+  '/sdk': typeof AuthenticatedSdkRoute
+  '/sessions': typeof AuthenticatedSessionsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/workspace': typeof AuthenticatedWorkspaceRouteWithChildren
   '/invite/$token': typeof InviteTokenRoute
@@ -250,11 +315,20 @@ export interface FileRoutesByTo {
   '/integrations': typeof IntegrationsRoute
   '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/ai-insights': typeof AuthenticatedAiInsightsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/errors': typeof AuthenticatedErrorsRoute
+  '/feature-usage': typeof AuthenticatedFeatureUsageRoute
+  '/funnels': typeof AuthenticatedFunnelsRoute
+  '/heatmaps': typeof AuthenticatedHeatmapsRoute
   '/journey': typeof AuthenticatedJourneyRoute
+  '/network': typeof AuthenticatedNetworkRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/performance': typeof AuthenticatedPerformanceRoute
+  '/realtime': typeof AuthenticatedRealtimeRoute
   '/replay': typeof AuthenticatedReplayRoute
+  '/sdk': typeof AuthenticatedSdkRoute
+  '/sessions': typeof AuthenticatedSessionsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/invite/$token': typeof InviteTokenRoute
   '/workspace/api-keys': typeof AuthenticatedWorkspaceApiKeysRoute
@@ -283,11 +357,20 @@ export interface FileRoutesById {
   '/integrations': typeof IntegrationsRoute
   '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/ai-insights': typeof AuthenticatedAiInsightsRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/errors': typeof AuthenticatedErrorsRoute
+  '/_authenticated/feature-usage': typeof AuthenticatedFeatureUsageRoute
+  '/_authenticated/funnels': typeof AuthenticatedFunnelsRoute
+  '/_authenticated/heatmaps': typeof AuthenticatedHeatmapsRoute
   '/_authenticated/journey': typeof AuthenticatedJourneyRoute
+  '/_authenticated/network': typeof AuthenticatedNetworkRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
+  '/_authenticated/performance': typeof AuthenticatedPerformanceRoute
+  '/_authenticated/realtime': typeof AuthenticatedRealtimeRoute
   '/_authenticated/replay': typeof AuthenticatedReplayRoute
+  '/_authenticated/sdk': typeof AuthenticatedSdkRoute
+  '/_authenticated/sessions': typeof AuthenticatedSessionsRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/workspace': typeof AuthenticatedWorkspaceRouteWithChildren
   '/invite/$token': typeof InviteTokenRoute
@@ -317,11 +400,20 @@ export interface FileRouteTypes {
     | '/integrations'
     | '/pricing'
     | '/reset-password'
+    | '/ai-insights'
     | '/dashboard'
     | '/errors'
+    | '/feature-usage'
+    | '/funnels'
+    | '/heatmaps'
     | '/journey'
+    | '/network'
     | '/onboarding'
+    | '/performance'
+    | '/realtime'
     | '/replay'
+    | '/sdk'
+    | '/sessions'
     | '/settings'
     | '/workspace'
     | '/invite/$token'
@@ -349,11 +441,20 @@ export interface FileRouteTypes {
     | '/integrations'
     | '/pricing'
     | '/reset-password'
+    | '/ai-insights'
     | '/dashboard'
     | '/errors'
+    | '/feature-usage'
+    | '/funnels'
+    | '/heatmaps'
     | '/journey'
+    | '/network'
     | '/onboarding'
+    | '/performance'
+    | '/realtime'
     | '/replay'
+    | '/sdk'
+    | '/sessions'
     | '/settings'
     | '/invite/$token'
     | '/workspace/api-keys'
@@ -381,11 +482,20 @@ export interface FileRouteTypes {
     | '/integrations'
     | '/pricing'
     | '/reset-password'
+    | '/_authenticated/ai-insights'
     | '/_authenticated/dashboard'
     | '/_authenticated/errors'
+    | '/_authenticated/feature-usage'
+    | '/_authenticated/funnels'
+    | '/_authenticated/heatmaps'
     | '/_authenticated/journey'
+    | '/_authenticated/network'
     | '/_authenticated/onboarding'
+    | '/_authenticated/performance'
+    | '/_authenticated/realtime'
     | '/_authenticated/replay'
+    | '/_authenticated/sdk'
+    | '/_authenticated/sessions'
     | '/_authenticated/settings'
     | '/_authenticated/workspace'
     | '/invite/$token'
@@ -519,11 +629,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSettingsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/sessions': {
+      id: '/_authenticated/sessions'
+      path: '/sessions'
+      fullPath: '/sessions'
+      preLoaderRoute: typeof AuthenticatedSessionsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/sdk': {
+      id: '/_authenticated/sdk'
+      path: '/sdk'
+      fullPath: '/sdk'
+      preLoaderRoute: typeof AuthenticatedSdkRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/replay': {
       id: '/_authenticated/replay'
       path: '/replay'
       fullPath: '/replay'
       preLoaderRoute: typeof AuthenticatedReplayRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/realtime': {
+      id: '/_authenticated/realtime'
+      path: '/realtime'
+      fullPath: '/realtime'
+      preLoaderRoute: typeof AuthenticatedRealtimeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/performance': {
+      id: '/_authenticated/performance'
+      path: '/performance'
+      fullPath: '/performance'
+      preLoaderRoute: typeof AuthenticatedPerformanceRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/onboarding': {
@@ -533,11 +671,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOnboardingRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/network': {
+      id: '/_authenticated/network'
+      path: '/network'
+      fullPath: '/network'
+      preLoaderRoute: typeof AuthenticatedNetworkRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/journey': {
       id: '/_authenticated/journey'
       path: '/journey'
       fullPath: '/journey'
       preLoaderRoute: typeof AuthenticatedJourneyRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/heatmaps': {
+      id: '/_authenticated/heatmaps'
+      path: '/heatmaps'
+      fullPath: '/heatmaps'
+      preLoaderRoute: typeof AuthenticatedHeatmapsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/funnels': {
+      id: '/_authenticated/funnels'
+      path: '/funnels'
+      fullPath: '/funnels'
+      preLoaderRoute: typeof AuthenticatedFunnelsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/feature-usage': {
+      id: '/_authenticated/feature-usage'
+      path: '/feature-usage'
+      fullPath: '/feature-usage'
+      preLoaderRoute: typeof AuthenticatedFeatureUsageRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/errors': {
@@ -552,6 +718,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/ai-insights': {
+      id: '/_authenticated/ai-insights'
+      path: '/ai-insights'
+      fullPath: '/ai-insights'
+      preLoaderRoute: typeof AuthenticatedAiInsightsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/workspace/': {
@@ -678,21 +851,39 @@ const AuthenticatedWorkspaceRouteWithChildren =
   )
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAiInsightsRoute: typeof AuthenticatedAiInsightsRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedErrorsRoute: typeof AuthenticatedErrorsRoute
+  AuthenticatedFeatureUsageRoute: typeof AuthenticatedFeatureUsageRoute
+  AuthenticatedFunnelsRoute: typeof AuthenticatedFunnelsRoute
+  AuthenticatedHeatmapsRoute: typeof AuthenticatedHeatmapsRoute
   AuthenticatedJourneyRoute: typeof AuthenticatedJourneyRoute
+  AuthenticatedNetworkRoute: typeof AuthenticatedNetworkRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
+  AuthenticatedPerformanceRoute: typeof AuthenticatedPerformanceRoute
+  AuthenticatedRealtimeRoute: typeof AuthenticatedRealtimeRoute
   AuthenticatedReplayRoute: typeof AuthenticatedReplayRoute
+  AuthenticatedSdkRoute: typeof AuthenticatedSdkRoute
+  AuthenticatedSessionsRoute: typeof AuthenticatedSessionsRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedWorkspaceRoute: typeof AuthenticatedWorkspaceRouteWithChildren
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAiInsightsRoute: AuthenticatedAiInsightsRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedErrorsRoute: AuthenticatedErrorsRoute,
+  AuthenticatedFeatureUsageRoute: AuthenticatedFeatureUsageRoute,
+  AuthenticatedFunnelsRoute: AuthenticatedFunnelsRoute,
+  AuthenticatedHeatmapsRoute: AuthenticatedHeatmapsRoute,
   AuthenticatedJourneyRoute: AuthenticatedJourneyRoute,
+  AuthenticatedNetworkRoute: AuthenticatedNetworkRoute,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
+  AuthenticatedPerformanceRoute: AuthenticatedPerformanceRoute,
+  AuthenticatedRealtimeRoute: AuthenticatedRealtimeRoute,
   AuthenticatedReplayRoute: AuthenticatedReplayRoute,
+  AuthenticatedSdkRoute: AuthenticatedSdkRoute,
+  AuthenticatedSessionsRoute: AuthenticatedSessionsRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
   AuthenticatedWorkspaceRoute: AuthenticatedWorkspaceRouteWithChildren,
 }
