@@ -43,14 +43,17 @@ function DocsPage() {
               Drop this into the <code className="font-mono text-foreground text-sm">&lt;head&gt;</code> of every page you want to track.
             </p>
             <CodeSnippet filename="index.html">
-              <span className="text-muted">{"<script "}</span>
-              <span className="text-primary">async</span>{" "}
-              <span className="text-muted">src=</span>
-              <span className="text-amber-400">{'"https://cdn.observe.js/v1/sdk.js"'}</span>
-              {"\n        "}
-              <span className="text-muted">data-project-id=</span>
-              <span className="text-amber-400">{'"prj_YOUR_ID"'}</span>
-              <span className="text-muted">{"></script>"}</span>
+              <span className="text-muted">{"<script>"}</span>
+              {"\n  "}
+              <span className="text-primary">window</span>
+              {".__OBSERVE_ID = "}
+              <span className="text-amber-400">{'"your-tracking-key"'}</span>
+              {";\n  "}
+              <span className="text-primary">import</span>
+              {"("}
+              <span className="text-amber-400">{'"/observe.js"'}</span>
+              {")\n"}
+              <span className="text-muted">{"</script>"}</span>
             </CodeSnippet>
           </div>
 
@@ -64,29 +67,20 @@ function DocsPage() {
               For frameworks like React, Next.js, and Vue — use the typed SDK.
             </p>
             <CodeSnippet filename="app.tsx">
-              <span className="text-primary">import</span>{" "}
-              <span className="text-foreground">{"{ init }"}</span>{" "}
-              <span className="text-primary">from</span>{" "}
-              <span className="text-amber-400">{"'@observe/sdk'"}</span>
-              {";\n\n"}
-              <span className="text-foreground">init</span>
-              {"({\n  "}
-              <span className="text-zinc-400">projectId</span>
-              {": "}
-              <span className="text-amber-400">{"'prj_YOUR_ID'"}</span>
-              {",\n  "}
-              <span className="text-zinc-400">heatmaps</span>
-              {": "}
-              <span className="text-cyan-400">true</span>
-              {",\n  "}
-              <span className="text-zinc-400">errors</span>
-              {": "}
-              <span className="text-cyan-400">true</span>
-              {",\n  "}
-              <span className="text-zinc-400">network</span>
-              {": "}
-              <span className="text-cyan-400">true</span>
-              {",\n});\n"}
+              <span className="text-primary">window</span>
+              {".__OBSERVE_ID = "}
+              <span className="text-amber-400">{"'your-tracking-key'"}</span>
+              {";\n"}
+              <span className="text-primary">await import</span>
+              {"("}
+              <span className="text-amber-400">{"'/observe.js'"}</span>
+              {")\n\n// Or after init:\n"}
+              <span className="text-foreground">window</span>
+              {".observe.track("}
+              <span className="text-amber-400">{"'signup_completed'"}</span>
+              {", { plan: "}
+              <span className="text-amber-400">{"'pro'"}</span>
+              {" });\n"}
             </CodeSnippet>
           </div>
 
@@ -100,13 +94,8 @@ function DocsPage() {
               Domain-specific moments like signups, upgrades, or checkout completion.
             </p>
             <CodeSnippet filename="checkout.ts">
-              <span className="text-primary">import</span>{" "}
-              <span className="text-foreground">{"{ track }"}</span>{" "}
-              <span className="text-primary">from</span>{" "}
-              <span className="text-amber-400">{"'@observe/sdk'"}</span>
-              {";\n\n"}
-              <span className="text-foreground">track</span>
-              {"("}
+              <span className="text-foreground">window</span>
+              {".observe.track("}
               <span className="text-amber-400">{"'checkout_completed'"}</span>
               {", {\n  "}
               <span className="text-zinc-400">orderId</span>
