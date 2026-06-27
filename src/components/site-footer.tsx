@@ -37,7 +37,7 @@ const cols = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-[#040611]">
+    <footer className="border-t border-border bg-background">
       <div className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-2 md:grid-cols-5 gap-10">
         <div className="col-span-2">
           <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight">
