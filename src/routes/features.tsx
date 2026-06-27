@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/page-shell";
-import { CtaSection } from "@/components/cta-section";
+import { SocialProof, FinalCta, Faq } from "@/components/landing/sections";
 
 export const Route = createFileRoute("/features")({
   head: () => ({
