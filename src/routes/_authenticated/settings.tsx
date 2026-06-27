@@ -64,11 +64,16 @@ function SettingsPage() {
               <TabButton active={tab === "security"} onClick={() => setTab("security")}>
                 Security
               </TabButton>
+              <TabButton active={tab === "team"} onClick={() => setTab("team")}>
+                Team
+              </TabButton>
             </nav>
           </aside>
 
           <section>
-            {tab === "profile" ? <ProfileSection /> : <SecuritySection />}
+            {tab === "profile" && <ProfileSection />}
+            {tab === "security" && <SecuritySection />}
+            {tab === "team" && <TeamSection />}
           </section>
         </div>
       </main>
