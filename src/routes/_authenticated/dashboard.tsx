@@ -331,9 +331,10 @@ function SiteManager({
     return (
       <OnboardingWizard
         teamId={teamId}
-        onComplete={(id, key) => {
+        onComplete={async (id, key) => {
           setActiveSite(id);
           setActiveTrackingKey(key);
+          await queryClient.invalidateQueries({ queryKey: ["sites", teamId] });
         }}
       />
     );
