@@ -54,7 +54,7 @@ export function ProblemSolution() {
     <section className="py-32 px-6 border-b border-border">
       <div className="max-w-7xl mx-auto">
         <SectionHeader
-          eyebrow="The gap"
+          eyebrow="Problems we solve"
           title={<>Your dashboard says conversion dropped.<br /><span className="text-muted">Nothing tells you why.</span></>}
         />
         <div className="mt-16 grid lg:grid-cols-2 gap-6">
@@ -143,7 +143,7 @@ export function FeatureBento() {
           <BentoCard className="col-span-6 md:col-span-4" icon={<MousePointer2 />} title="Heatmaps" desc="Click, scroll, and rage-tap heatmaps on every route.">
             <div className="mt-3 grid grid-cols-12 gap-0.5">
               {Array.from({ length: 36 }).map((_, i) => (
-                <div key={i} className="aspect-square rounded-[2px]" style={{ background: `rgba(0,217,255,${(Math.sin(i) * 0.5 + 0.5).toFixed(2)})` }} />
+                <div key={i} className="aspect-square rounded-[2px]" style={{ background: `rgba(99,102,241,${(Math.sin(i) * 0.5 + 0.5).toFixed(2)})` }} />
               ))}
             </div>
           </BentoCard>
@@ -180,7 +180,7 @@ function BentoCard({ icon, title, desc, children, className = "", accent }: {
   return (
     <div className={`group relative overflow-hidden rounded-2xl border border-border bg-card p-6 transition-colors hover:border-white/15 ${className} ${accent ? "bg-[linear-gradient(135deg,rgba(99,102,241,0.10),rgba(139,92,246,0.06))]" : ""}`}>
       {accent && (
-        <div className="pointer-events-none absolute inset-0 opacity-50 [background:radial-gradient(circle_at_top_right,rgba(0,217,255,0.2),transparent_60%)]" />
+        <div className="pointer-events-none absolute inset-0 opacity-50 [background:radial-gradient(circle_at_top_right,rgba(99,102,241,0.2),transparent_60%)]" />
       )}
       <div className="relative">
         <span className="inline-grid place-items-center size-9 rounded-lg bg-white/5 text-primary mb-4 [&>svg]:size-4">
@@ -305,8 +305,8 @@ export function JourneySection() {
             </ol>
           </div>
 
-          <aside className="lg:col-span-2 rounded-2xl border border-border bg-[linear-gradient(135deg,rgba(0,217,255,0.06),rgba(91,140,255,0.04))] p-6 md:p-8 relative overflow-hidden">
-            <div className="absolute inset-0 pointer-events-none [background:radial-gradient(circle_at_top_right,rgba(0,217,255,0.18),transparent_60%)]" />
+          <aside className="lg:col-span-2 rounded-2xl border border-border bg-[linear-gradient(135deg,rgba(99,102,241,0.06),rgba(139,92,246,0.04))] p-6 md:p-8 relative overflow-hidden">
+            <div className="absolute inset-0 pointer-events-none [background:radial-gradient(circle_at_top_right,rgba(99,102,241,0.18),transparent_60%)]" />
             <div className="relative">
               <div className="flex items-center gap-2 text-[11px] uppercase tracking-widest text-primary font-medium">
                 <Sparkles className="size-3.5" /> Observe AI · root cause
@@ -386,7 +386,7 @@ export function AiSection() {
   return (
     <section className="py-32 px-6 border-b border-border relative overflow-hidden">
       <div className="absolute inset-0 -z-10 opacity-60 radial-fade">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(91,140,255,0.18),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(139,92,246,0.18),transparent_60%)]" />
       </div>
       <div className="max-w-5xl mx-auto text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-[11px] font-mono mb-6">
@@ -491,7 +491,7 @@ export function Pricing() {
               key={t.name}
               className={`relative rounded-2xl border bg-card p-8 flex flex-col ${
                 t.featured
-                  ? "border-primary/40 lg:scale-[1.03] shadow-glow bg-[linear-gradient(180deg,rgba(0,217,255,0.05),transparent)]"
+                  ? "border-primary/40 lg:scale-[1.03] shadow-glow bg-[linear-gradient(180deg,rgba(99,102,241,0.05),transparent)]"
                   : "border-border"
               }`}
             >
@@ -620,7 +620,7 @@ export function FinalCta() {
     <section className="relative py-32 px-6 overflow-hidden">
       <div className="absolute inset-0 -z-10 dot-grid opacity-50" />
       <div className="absolute inset-0 -z-10 radial-fade">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,217,255,0.15),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.15),transparent_60%)]" />
       </div>
       <div className="max-w-3xl mx-auto text-center">
         <h2 className="text-5xl md:text-6xl font-bold tracking-tight text-balance">
