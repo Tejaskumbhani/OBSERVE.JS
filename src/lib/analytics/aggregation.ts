@@ -150,9 +150,9 @@ export async function aggregatePageviews(siteId: string, events: EnrichedEvent[]
   });
   await bulkMerge("agg_daily_pageviews", ["site_id", "day", "path"], pageRows, ["views", "visitors"]);
 
-  const mkRows = <T extends Record<string, unknown>>(
-    map: Map<string, T & { visits: number; visitors: Set<string> }>,
-    extract: (k: string, v: T & { visits: number; visitors: Set<string> }) => Record<string, unknown>,
+  const mkRows = <V extends { visits: number; visitors: Set<string> }>(
+    map: Map<string, V>,
+    extract: (k: string, v: V) => Record<string, unknown>,
   ) => [...map.entries()].map(([k, v]) => ({
     ...extract(k, v), visits: v.visits, visitors: v.visitors.size,
   }));
