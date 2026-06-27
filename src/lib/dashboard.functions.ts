@@ -79,38 +79,30 @@ export const getSiteStats = createServerFn({ method: "GET" })
     const hours = data.range === "24h" ? 24 : data.range === "7d" ? 24 * 7 : 24 * 30;
     const since = new Date(Date.now() - hours * 60 * 60 * 1000).toISOString();
 
-    const { data: rows, error } = await context.supabase.rpc("get_site_stats", {
-      _site_id: data.siteId,
-      _since: since,
-    });
+    const { count: pageviews } = await context.supabase
+      .from("events")
+      .select("*", { count: "exact", head: true })
+      .eq("site_id", data.siteId)
+      .gte("timestamp", since)
+      .eq("type", "pageview");
+    const { count: sessions } = await context.supabase
+      .from("sessions")
+      .select("*", { count: "exact", head: true })
+      .eq("site_id", data.siteId)
+      .gte("started_at", since);
+    const { count: errors } = await context.supabase
+      .from("events")
+      .select("*", { count: "exact", head: true })
+      .eq("site_id", data.siteId)
+      .gte("timestamp", since)
+      .eq("type", "error");
 
-    if (error) {
-      // Fallback if RPC not yet defined
-      const { count: pageviews } = await context.supabase
-        .from("events")
-        .select("*", { count: "exact", head: true })
-        .eq("site_id", data.siteId)
-        .gte("timestamp", since)
-        .eq("type", "pageview");
-      const { count: sessions } = await context.supabase
-        .from("sessions")
-        .select("*", { count: "exact", head: true })
-        .eq("site_id", data.siteId)
-        .gte("started_at", since);
-      const { count: errors } = await context.supabase
-        .from("events")
-        .select("*", { count: "exact", head: true })
-        .eq("site_id", data.siteId)
-        .gte("timestamp", since)
-        .eq("type", "error");
-      return {
-        pageviews: pageviews || 0,
-        sessions: sessions || 0,
-        errors: errors || 0,
-        avgDuration: 0,
-      };
-    }
-    return rows;
+    return {
+      pageviews: pageviews || 0,
+      sessions: sessions || 0,
+      errors: errors || 0,
+      avgDuration: 0,
+    };
   });
 
 export const getRecentEvents = createServerFn({ method: "GET" })
