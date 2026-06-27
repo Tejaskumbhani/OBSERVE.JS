@@ -111,10 +111,7 @@ function DocsPage() {
         </div>
       </section>
 
-      <CtaSection
-        title="Need a deeper guide?"
-        subtitle="Full docs cover framework recipes, custom event taxonomies, identity stitching, and self-hosting."
-      />
+      <FinalCta />
     </PageShell>
   );
 }
