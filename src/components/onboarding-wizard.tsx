@@ -55,7 +55,7 @@ export function OnboardingWizard({
   }
 
   return (
-    <div className="rounded-2xl border border-border bg-[#0f0f12]/40 p-8 md:p-12">
+    <div className="rounded-2xl border border-border bg-card/40 p-8 md:p-12">
       <Stepper step={step} />
 
       {step === 1 && (

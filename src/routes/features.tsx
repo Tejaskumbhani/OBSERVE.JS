@@ -84,7 +84,7 @@ function FeaturesPage() {
         <div className="max-w-7xl mx-auto">
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border rounded-xl overflow-hidden">
             {FEATURES.map((f, i) => (
-              <div key={f.title} className="bg-background p-8 hover:bg-[#0f0f12] transition-colors">
+              <div key={f.title} className="bg-background p-8 hover:bg-card transition-colors">
                 <div className="size-10 rounded bg-primary/10 flex items-center justify-center mb-6">
                   <span className="text-primary font-mono text-sm">
                     {String(i + 1).padStart(2, "0")}

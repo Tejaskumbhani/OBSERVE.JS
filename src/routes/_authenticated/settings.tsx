@@ -106,7 +106,7 @@ function TabButton({
 
 function Card({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-xl border border-border bg-[#0f0f12] p-6 mb-6">
+    <div className="rounded-xl border border-border bg-card p-6 mb-6">
       <h2 className="text-lg font-semibold">{title}</h2>
       {description && <p className="mt-1 text-sm text-muted">{description}</p>}
       <div className="mt-5">{children}</div>

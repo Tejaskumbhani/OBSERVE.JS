@@ -87,7 +87,7 @@ function PricingPage() {
               className={`p-8 rounded-2xl flex flex-col border ${
                 tier.highlight
                   ? "border-primary bg-primary/5 relative"
-                  : "border-border bg-[#0f0f12]/40"
+                  : "border-border bg-card/40"
               }`}
             >
               {tier.highlight && (
@@ -114,7 +114,7 @@ function PricingPage() {
                 className={`w-full text-center py-3 rounded-lg font-bold transition-colors ${
                   tier.highlight
                     ? "bg-primary text-background hover:shadow-[0_0_24px_rgba(6,182,212,0.45)]"
-                    : "border border-border hover:bg-[#18181b] text-foreground"
+                    : "border border-border hover:bg-accent text-foreground"
                 }`}
               >
                 {tier.cta}
@@ -124,7 +124,7 @@ function PricingPage() {
         </div>
       </section>
 
-      <section className="py-24 px-6 border-t border-border bg-[#050507]">
+      <section className="py-24 px-6 border-t border-border bg-surface">
         <div className="max-w-4xl mx-auto text-center">
           <div className="text-xs font-mono uppercase tracking-[0.2em] text-primary mb-4">
             For Teams

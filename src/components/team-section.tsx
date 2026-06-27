@@ -37,7 +37,7 @@ export function TeamSection() {
 
   if (teamsLoading) {
     return (
-      <div className="rounded-xl border border-border bg-[#0f0f12] p-6">
+      <div className="rounded-xl border border-border bg-card p-6">
         <p className="text-sm text-muted">Loading…</p>
       </div>
     );
@@ -45,7 +45,7 @@ export function TeamSection() {
 
   if (!teams || teams.length === 0) {
     return (
-      <div className="rounded-xl border border-border bg-[#0f0f12] p-6">
+      <div className="rounded-xl border border-border bg-card p-6">
         <p className="text-sm text-muted">You aren't a member of any team yet.</p>
       </div>
     );
@@ -111,7 +111,7 @@ function InviteForm({ teamId }: { teamId: string }) {
   }
 
   return (
-    <div className="rounded-xl border border-border bg-[#0f0f12] p-6">
+    <div className="rounded-xl border border-border bg-card p-6">
       <h2 className="text-lg font-semibold">Invite a teammate</h2>
       <p className="mt-1 text-sm text-muted">They'll receive a link to join this team.</p>
       <form onSubmit={handleSubmit} className="mt-4 flex flex-col sm:flex-row gap-3">
@@ -173,7 +173,7 @@ function PendingInvites({ teamId }: { teamId: string }) {
   }
 
   return (
-    <div className="rounded-xl border border-border bg-[#0f0f12] p-6">
+    <div className="rounded-xl border border-border bg-card p-6">
       <h2 className="text-lg font-semibold">Pending invites</h2>
       <ul className="mt-4 divide-y divide-border">
         {invites.map((inv: any) => (
@@ -220,7 +220,7 @@ function MembersList({ teamId, canManage }: { teamId: string; canManage: boolean
   }
 
   return (
-    <div className="rounded-xl border border-border bg-[#0f0f12] p-6">
+    <div className="rounded-xl border border-border bg-card p-6">
       <h2 className="text-lg font-semibold">Members</h2>
       <ul className="mt-4 divide-y divide-border">
         {(members ?? []).map((m) => (

@@ -76,7 +76,7 @@ function ContactPage() {
               e.preventDefault();
               setSubmitted(true);
             }}
-            className="bg-[#0f0f12] border border-border rounded-2xl p-8 space-y-5"
+            className="bg-card border border-border rounded-2xl p-8 space-y-5"
           >
             {submitted ? (
               <div className="py-12 text-center">

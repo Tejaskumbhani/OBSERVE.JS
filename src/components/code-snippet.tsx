@@ -8,8 +8,8 @@ export function CodeSnippet({
   children: ReactNode;
 }) {
   return (
-    <div className="bg-[#0f0f12] border border-border rounded-xl overflow-hidden shadow-2xl">
-      <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-[#0a0a0d]">
+    <div className="bg-card border border-border rounded-xl overflow-hidden shadow-2xl">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-surface">
         <div className="flex gap-1.5">
           <div className="size-3 rounded-full bg-zinc-700"></div>
           <div className="size-3 rounded-full bg-zinc-700"></div>

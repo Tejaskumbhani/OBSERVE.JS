@@ -8,7 +8,7 @@ export function DashboardMockup() {
         alt="Observe.js dashboard showing heatmap, error trends, and funnel"
         width={1440}
         height={800}
-        className="w-full aspect-[16/9] object-cover bg-[#0f0f12] border border-border rounded-2xl"
+        className="w-full aspect-[16/9] object-cover bg-card border border-border rounded-2xl"
       />
       <div className="absolute top-12 left-12 p-4 bg-background/90 border border-border rounded-lg shadow-xl backdrop-blur-sm max-w-xs animate-slide-up">
         <div className="flex items-center gap-2 mb-2">
