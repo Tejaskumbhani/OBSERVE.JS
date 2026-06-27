@@ -178,7 +178,7 @@ function BentoCard({ icon, title, desc, children, className = "", accent }: {
   icon: React.ReactNode; title: string; desc: string; children?: React.ReactNode; className?: string; accent?: boolean;
 }) {
   return (
-    <div className={`group relative overflow-hidden rounded-2xl border border-border bg-card p-6 transition-colors hover:border-white/15 ${className} ${accent ? "bg-[linear-gradient(135deg,rgba(0,217,255,0.08),rgba(91,140,255,0.06))]" : ""}`}>
+    <div className={`group relative overflow-hidden rounded-2xl border border-border bg-card p-6 transition-colors hover:border-white/15 ${className} ${accent ? "bg-[linear-gradient(135deg,rgba(99,102,241,0.10),rgba(139,92,246,0.06))]" : ""}`}>
       {accent && (
         <div className="pointer-events-none absolute inset-0 opacity-50 [background:radial-gradient(circle_at_top_right,rgba(0,217,255,0.2),transparent_60%)]" />
       )}
@@ -400,7 +400,7 @@ export function AiSection() {
         </p>
       </div>
 
-      <div className="mt-14 max-w-5xl mx-auto rounded-2xl border border-border bg-card overflow-hidden shadow-[0_30px_80px_-30px_rgba(0,217,255,0.25)]">
+      <div className="mt-14 max-w-5xl mx-auto rounded-2xl border border-border bg-card overflow-hidden shadow-[0_30px_80px_-30px_rgba(99,102,241,0.30)]">
         <div className="border-b border-border px-5 py-3 flex items-center gap-2">
           <span className="grid place-items-center size-6 rounded-md bg-gradient-to-br from-primary to-secondary">
             <Sparkles className="size-3.5 text-primary-foreground" />

@@ -23,12 +23,12 @@ export function HeroDashboard() {
     <div className="relative">
       {/* Glow */}
       <div className="absolute -inset-x-12 -top-20 -bottom-20 -z-10 opacity-50 radial-fade">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,217,255,0.18),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.18),transparent_60%)]" />
       </div>
 
       <div className="rounded-2xl border border-border bg-card overflow-hidden shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]">
         {/* Window chrome */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-[#0a1020]">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-[#0A0A0A]">
           <div className="flex items-center gap-1.5">
             <span className="size-2.5 rounded-full bg-white/10" />
             <span className="size-2.5 rounded-full bg-white/10" />
@@ -126,7 +126,7 @@ export function HeroDashboard() {
                   {Array.from({ length: 64 }).map((_, i) => {
                     const heat = Math.sin(i * 1.3) * 0.5 + Math.random() * 0.5;
                     const a = Math.max(0.05, heat);
-                    return <div key={i} className="aspect-square rounded-[2px]" style={{ background: `rgba(0,217,255,${a.toFixed(2)})` }} />;
+                    return <div key={i} className="aspect-square rounded-[2px]" style={{ background: `rgba(99,102,241,${a.toFixed(2)})` }} />;
                   })}
                 </div>
                 <div className="mt-2 flex items-center gap-2 text-[10px] text-muted">

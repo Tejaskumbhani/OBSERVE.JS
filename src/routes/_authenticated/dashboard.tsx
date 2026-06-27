@@ -84,7 +84,11 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 
 function DashboardPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="relative min-h-screen bg-background text-foreground overflow-x-hidden">
+      <div className="pointer-events-none fixed inset-0 -z-10">
+        <div className="absolute inset-0 grid-lines grid-fade opacity-60" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[420px] rounded-full bg-primary/[0.08] blur-[120px]" />
+      </div>
       <DashboardNav />
       <main className="px-4 sm:px-6 py-6 sm:py-10">
         <div className="max-w-7xl mx-auto">
@@ -214,16 +218,15 @@ function DashboardNav() {
   const initial = (email[0] ?? "?").toUpperCase();
 
   return (
-    <nav className="border-b border-border bg-background/80 backdrop-blur-md sticky top-0 z-40">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <nav className="border-b border-white/10 bg-black/60 backdrop-blur-xl sticky top-0 z-40">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
         <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight shrink-0 min-w-0">
-          <span className="grid place-items-center size-7 rounded-md bg-gradient-to-br from-primary to-secondary text-primary-foreground shrink-0">
-            <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.5">
+          <span className="grid place-items-center size-5 rounded-[5px] bg-primary shadow-[0_0_15px_rgba(99,102,241,0.55)] shrink-0">
+            <svg viewBox="0 0 24 24" className="size-3 text-white" fill="none" stroke="currentColor" strokeWidth="3">
               <circle cx="12" cy="12" r="3" />
-              <path d="M12 2v3M12 19v3M2 12h3M19 12h3" strokeLinecap="round" />
             </svg>
           </span>
-          <span className="text-[15px] truncate">Observe<span className="text-muted">.js</span></span>
+          <span className="text-[14px] truncate">Observe<span className="text-muted">.js</span></span>
         </Link>
         <div className="flex items-center gap-2 sm:gap-4 shrink-0">
           <Link to="/" className="hidden sm:inline text-sm text-muted hover:text-foreground">
