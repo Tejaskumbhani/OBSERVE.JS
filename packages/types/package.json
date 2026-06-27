@@ -1,0 +1,13 @@
+{
+  "name": "@observejs/types",
+  "version": "0.1.0",
+  "description": "Pure TypeScript contracts shared across every Observe.js package — events, enums, plugin contracts, transport, queue, worker, analytics.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "module": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": { ".": "./src/index.ts" },
+  "sideEffects": false,
+  "files": ["src", "README.md"],
+  "license": "MIT"
+}

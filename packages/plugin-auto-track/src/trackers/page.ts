@@ -1,6 +1,6 @@
 import type { PluginContext } from "@observejs/browser";
-import type { ResolvedAutoTrackOptions } from "./options";
-import { shouldIgnoreUrl } from "./options";
+import type { ResolvedAutoTrackOptions } from "../options";
+import { shouldIgnoreUrl } from "../options";
 
 /** Emits page events on initial load and any SPA route change. */
 export function setupPageTracker(ctx: PluginContext, opts: ResolvedAutoTrackOptions): () => void {
