@@ -1,17 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect, useRef, Suspense, forwardRef } from "react";
 import { useSuspenseQuery, useQueryClient, queryOptions } from "@tanstack/react-query";
-import {
-  Activity,
-  AlertTriangle,
-  ArrowUpRight,
-  Copy,
-  MousePointerClick,
-  Network,
-  Sparkles,
-  Trash2,
-  TrendingUp,
-} from "lucide-react";
+import { ArrowUpRight, Copy, Trash2 } from "lucide-react";
 import {
   getUserTeams,
   getTeamSites,
