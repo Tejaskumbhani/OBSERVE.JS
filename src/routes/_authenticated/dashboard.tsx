@@ -86,7 +86,7 @@ function DashboardPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <DashboardNav />
-      <main className="p-6">
+      <main className="px-4 sm:px-6 py-6 sm:py-10">
         <div className="max-w-7xl mx-auto">
           <Suspense fallback={<DashboardSkeleton />}>
             <DashboardShell />
@@ -124,12 +124,12 @@ function DashboardShell() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:flex md:items-center md:justify-between">
+        <div className="min-w-0">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Dashboard</h1>
           <p className="text-muted text-sm mt-1">Real-time telemetry across your sites.</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <select
             value={activeTeam}
             onChange={(e) => {
@@ -137,7 +137,7 @@ function DashboardShell() {
               setActiveSite(null);
               setActiveTrackingKey(null);
             }}
-            className="rounded-lg border border-input bg-background px-3 py-2 text-sm"
+            className="rounded-lg border border-input bg-surface px-3 py-2 text-sm min-w-0 max-w-[50vw] truncate"
           >
             {teams.map((t) => (
               <option key={t.id} value={t.id}>
@@ -214,22 +214,32 @@ function DashboardNav() {
   const initial = (email[0] ?? "?").toUpperCase();
 
   return (
-    <nav className="border-b border-border bg-background/80 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        <Link to="/" className="font-mono font-bold tracking-tighter text-xl text-primary">
-          OBSERVE.JS
+    <nav className="border-b border-border bg-background/80 backdrop-blur-md sticky top-0 z-40">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight shrink-0 min-w-0">
+          <span className="grid place-items-center size-7 rounded-md bg-gradient-to-br from-primary to-secondary text-primary-foreground shrink-0">
+            <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3" strokeLinecap="round" />
+            </svg>
+          </span>
+          <span className="text-[15px] truncate">Observe<span className="text-muted">.js</span></span>
         </Link>
-        <div className="flex items-center gap-4">
-          <Link to="/" className="text-sm text-muted hover:text-foreground">
+        <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+          <Link to="/" className="hidden sm:inline text-sm text-muted hover:text-foreground">
             Marketing
           </Link>
-          <Link to="/dashboard" className="text-sm font-medium text-foreground">
+          <Link
+            to="/dashboard"
+            className="text-sm font-medium text-foreground"
+            activeProps={{ className: "text-foreground" }}
+          >
             Dashboard
           </Link>
           <div className="relative" data-user-menu>
             <button
               onClick={() => setOpen((v) => !v)}
-              className="flex items-center gap-2 rounded-full border border-border hover:border-primary/50 transition-colors p-0.5 pr-3"
+              className="flex items-center gap-2 rounded-full border border-border hover:border-primary/50 transition-colors p-0.5 pr-2 sm:pr-3"
               aria-label="Account menu"
             >
               {avatarUrl ? (
@@ -244,7 +254,7 @@ function DashboardNav() {
               </svg>
             </button>
             {open && (
-              <div className="absolute right-0 mt-2 w-56 rounded-lg border border-border bg-card shadow-lg overflow-hidden z-50">
+              <div className="absolute right-0 mt-2 w-60 rounded-lg border border-border bg-card shadow-lg overflow-hidden z-50">
                 <div className="px-4 py-3 border-b border-border">
                   <p className="text-xs text-muted">Signed in as</p>
                   <p className="text-sm font-medium text-foreground truncate">{email}</p>
@@ -255,6 +265,13 @@ function DashboardNav() {
                   className="block px-4 py-2.5 text-sm text-foreground hover:bg-accent"
                 >
                   Account settings
+                </Link>
+                <Link
+                  to="/"
+                  onClick={() => setOpen(false)}
+                  className="block sm:hidden px-4 py-2.5 text-sm text-foreground hover:bg-accent"
+                >
+                  Marketing site
                 </Link>
                 <button
                   onClick={handleSignOut}
@@ -341,7 +358,7 @@ function SiteManager({
   }
 
   return (
-    <div className="grid md:grid-cols-3 gap-4">
+    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
       {(sites || []).map((site) => (
         <div
           key={site.id}
@@ -505,12 +522,12 @@ function SiteDashboard({
             <div className="text-sm text-muted">No network events captured yet.</div>
           ) : (
             (network || []).map((row: any, i: number) => (
-              <div key={i} className="flex justify-between text-sm py-2 border-b border-border/50">
-                <div className="flex items-center gap-3">
-                  <span className={`text-xs font-mono ${row.failed ? "text-destructive" : "text-primary"}`}>
+              <div key={i} className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 items-center text-sm py-2 border-b border-border/50">
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className={`text-xs font-mono shrink-0 ${row.failed ? "text-destructive" : "text-primary"}`}>
                     {row.method}
                   </span>
-                  <span className="font-mono text-xs truncate max-w-[300px]">{row.url}</span>
+                  <span className="font-mono text-xs truncate">{row.url}</span>
                 </div>
                 <div className="text-xs text-muted">
                   {row.status || "—"} · {row.duration}ms
