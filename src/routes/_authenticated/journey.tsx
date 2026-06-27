@@ -178,8 +178,8 @@ function Header({
 }) {
   const [segOpen, setSegOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-20 border-b border-white/8 bg-black/60 backdrop-blur-xl">
-      <div className="mx-auto max-w-[1500px] px-6 h-14 flex items-center gap-3">
+    <header className="rounded-xl border border-white/8 bg-black/40 backdrop-blur-xl">
+      <div className="px-4 h-14 flex items-center gap-3">
         <span className="grid place-items-center size-7 rounded-md border border-white/10 bg-white/[0.03]">
           <Compass className="size-3.5 text-primary" />
         </span>
