@@ -14,6 +14,70 @@ export type Database = {
   }
   public: {
     Tables: {
+      agg_daily_pageviews: {
+        Row: {
+          day: string
+          path: string
+          site_id: string
+          views: number
+          visitors: number
+        }
+        Insert: {
+          day: string
+          path: string
+          site_id: string
+          views?: number
+          visitors?: number
+        }
+        Update: {
+          day?: string
+          path?: string
+          site_id?: string
+          views?: number
+          visitors?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agg_daily_pageviews_site_id_fkey"
+            columns: ["site_id"]
+            isOneToOne: false
+            referencedRelation: "sites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      agg_daily_visitors: {
+        Row: {
+          day: string
+          pageviews: number
+          sessions: number
+          site_id: string
+          visitors: number
+        }
+        Insert: {
+          day: string
+          pageviews?: number
+          sessions?: number
+          site_id: string
+          visitors?: number
+        }
+        Update: {
+          day?: string
+          pageviews?: number
+          sessions?: number
+          site_id?: string
+          visitors?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agg_daily_visitors_site_id_fkey"
+            columns: ["site_id"]
+            isOneToOne: false
+            referencedRelation: "sites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       events: {
         Row: {
           created_at: string
@@ -64,6 +128,83 @@ export type Database = {
           },
           {
             foreignKeyName: "events_site_id_fkey"
+            columns: ["site_id"]
+            isOneToOne: false
+            referencedRelation: "sites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ingestion_dlq: {
+        Row: {
+          created_at: string
+          error: Json | null
+          id: string
+          payload: Json
+          reason: string
+          site_id: string | null
+          stage: string
+        }
+        Insert: {
+          created_at?: string
+          error?: Json | null
+          id?: string
+          payload: Json
+          reason: string
+          site_id?: string | null
+          stage: string
+        }
+        Update: {
+          created_at?: string
+          error?: Json | null
+          id?: string
+          payload?: Json
+          reason?: string
+          site_id?: string | null
+          stage?: string
+        }
+        Relationships: []
+      }
+      ingestion_metrics: {
+        Row: {
+          accepted: number
+          avg_latency_ms: number | null
+          bucket_ts: string
+          created_at: string
+          duplicates: number
+          id: string
+          received: number
+          rejected: number
+          site_id: string | null
+          validation_errors: number
+        }
+        Insert: {
+          accepted?: number
+          avg_latency_ms?: number | null
+          bucket_ts: string
+          created_at?: string
+          duplicates?: number
+          id?: string
+          received?: number
+          rejected?: number
+          site_id?: string | null
+          validation_errors?: number
+        }
+        Update: {
+          accepted?: number
+          avg_latency_ms?: number | null
+          bucket_ts?: string
+          created_at?: string
+          duplicates?: number
+          id?: string
+          received?: number
+          rejected?: number
+          site_id?: string | null
+          validation_errors?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ingestion_metrics_site_id_fkey"
             columns: ["site_id"]
             isOneToOne: false
             referencedRelation: "sites"
@@ -138,6 +279,138 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      raw_events: {
+        Row: {
+          api_version: string
+          browser: string | null
+          browser_version: string | null
+          country: string | null
+          device: string | null
+          device_id: string
+          environment: string
+          event_category: Database["public"]["Enums"]["event_category"]
+          event_id: string
+          event_name: string
+          event_ts: string
+          event_type: string
+          id: string
+          ip_hash: string | null
+          language: string | null
+          level: string | null
+          metadata: Json
+          os: string | null
+          os_version: string | null
+          page_title: string | null
+          path: string | null
+          properties: Json
+          received_at: string
+          referrer: string | null
+          region: string | null
+          schema_version: number
+          sdk_name: string | null
+          sdk_version: string | null
+          session_id: string
+          site_id: string
+          team_id: string
+          timezone: string | null
+          url: string | null
+          user_agent: string | null
+          user_id: string | null
+          visitor_id: string
+        }
+        Insert: {
+          api_version?: string
+          browser?: string | null
+          browser_version?: string | null
+          country?: string | null
+          device?: string | null
+          device_id: string
+          environment?: string
+          event_category?: Database["public"]["Enums"]["event_category"]
+          event_id: string
+          event_name: string
+          event_ts: string
+          event_type: string
+          id?: string
+          ip_hash?: string | null
+          language?: string | null
+          level?: string | null
+          metadata?: Json
+          os?: string | null
+          os_version?: string | null
+          page_title?: string | null
+          path?: string | null
+          properties?: Json
+          received_at?: string
+          referrer?: string | null
+          region?: string | null
+          schema_version?: number
+          sdk_name?: string | null
+          sdk_version?: string | null
+          session_id: string
+          site_id: string
+          team_id: string
+          timezone?: string | null
+          url?: string | null
+          user_agent?: string | null
+          user_id?: string | null
+          visitor_id: string
+        }
+        Update: {
+          api_version?: string
+          browser?: string | null
+          browser_version?: string | null
+          country?: string | null
+          device?: string | null
+          device_id?: string
+          environment?: string
+          event_category?: Database["public"]["Enums"]["event_category"]
+          event_id?: string
+          event_name?: string
+          event_ts?: string
+          event_type?: string
+          id?: string
+          ip_hash?: string | null
+          language?: string | null
+          level?: string | null
+          metadata?: Json
+          os?: string | null
+          os_version?: string | null
+          page_title?: string | null
+          path?: string | null
+          properties?: Json
+          received_at?: string
+          referrer?: string | null
+          region?: string | null
+          schema_version?: number
+          sdk_name?: string | null
+          sdk_version?: string | null
+          session_id?: string
+          site_id?: string
+          team_id?: string
+          timezone?: string | null
+          url?: string | null
+          user_agent?: string | null
+          user_id?: string | null
+          visitor_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "raw_events_site_id_fkey"
+            columns: ["site_id"]
+            isOneToOne: false
+            referencedRelation: "sites"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "raw_events_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       sessions: {
         Row: {
@@ -309,6 +582,18 @@ export type Database = {
       }
     }
     Enums: {
+      event_category:
+        | "interaction"
+        | "navigation"
+        | "performance"
+        | "network"
+        | "error"
+        | "replay"
+        | "heatmap"
+        | "session"
+        | "feature"
+        | "system"
+        | "custom"
       event_type:
         | "pageview"
         | "click"
@@ -446,6 +731,19 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      event_category: [
+        "interaction",
+        "navigation",
+        "performance",
+        "network",
+        "error",
+        "replay",
+        "heatmap",
+        "session",
+        "feature",
+        "system",
+        "custom",
+      ],
       event_type: [
         "pageview",
         "click",
