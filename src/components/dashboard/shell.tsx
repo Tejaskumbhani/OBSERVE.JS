@@ -216,12 +216,10 @@ function DashSidebar({
                   "group flex items-center gap-2.5 rounded-md px-2 py-1.5 text-[13px] transition-colors " +
                   (isActive
                     ? "bg-white/[0.06] text-foreground"
-                    : item.soon
-                    ? "text-muted/70 cursor-default"
                     : "text-muted hover:text-foreground hover:bg-white/[0.03]");
                 return (
                   <li key={item.label + idx}>
-                    {item.to && !item.soon ? (
+                    {item.to ? (
                       <Link to={item.to} className={cls}>
                         {inner}
                       </Link>
