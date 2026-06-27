@@ -91,6 +91,7 @@ function WithSites({
   setRange,
   activeSite,
   setActiveSite,
+  requireProject,
   children,
 }: {
   workspaces: Array<{ id: string; name: string; role: string; plan: string | null }>;
@@ -102,6 +103,7 @@ function WithSites({
   setRange: (r: Range) => void;
   activeSite: string | null;
   setActiveSite: (id: string | null) => void;
+  requireProject: boolean;
   children: ReactNode;
 }) {
   const navigate = useNavigate();
@@ -127,13 +129,13 @@ function WithSites({
       projects={projects}
       activeProject={activeProject}
       onSelectProject={(id) => setActiveSite(id)}
-      onCreateProject={() => navigate({ to: "/dashboard" })}
+      onCreateProject={() => navigate({ to: "/workspace/projects" })}
       env={env}
       onEnvChange={setEnv}
       range={range}
       onRangeChange={setRange}
     >
-      {children}
+      {requireProject && !activeProject ? <NoProjectSelected /> : children}
     </DashboardChrome>
   );
 }
