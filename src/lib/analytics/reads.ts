@@ -110,11 +110,21 @@ export async function getTrafficSources(siteId: string, range: DayRange) {
 
 /* ---------- Sessions / Visitors ---------- */
 
-export async function getRecentSessions(siteId: string, limit = 50) {
+export interface RecentSessionRow {
+  session_id: string; visitor_id: string;
+  started_at: string; last_event_at: string;
+  duration_sec: number; pageviews: number;
+  entry_path: string | null; exit_path: string | null;
+  country: string | null; device: string | null; browser: string | null;
+  source_type: string | null; referrer_host: string | null;
+  is_bounce: boolean; is_returning: boolean;
+}
+
+export async function getRecentSessions(siteId: string, limit = 50): Promise<RecentSessionRow[]> {
   const { data } = await supabaseAdmin.from("analytics_sessions" as never)
     .select("session_id, visitor_id, started_at, last_event_at, duration_sec, pageviews, entry_path, exit_path, country, device, browser, source_type, referrer_host, is_bounce, is_returning")
     .eq("site_id", siteId).order("last_event_at", { ascending: false }).limit(limit);
-  return (data as Array<Record<string, unknown>> | null) ?? [];
+  return (data as RecentSessionRow[] | null) ?? [];
 }
 
 export async function getActiveSessions(siteId: string, withinMin = 5) {
