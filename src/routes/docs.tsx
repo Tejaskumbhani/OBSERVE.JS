@@ -43,14 +43,17 @@ function DocsPage() {
               Drop this into the <code className="font-mono text-foreground text-sm">&lt;head&gt;</code> of every page you want to track.
             </p>
             <CodeSnippet filename="index.html">
-              <span className="text-muted">{"<script "}</span>
-              <span className="text-primary">async</span>{" "}
-              <span className="text-muted">src=</span>
-              <span className="text-amber-400">{'"https://cdn.observe.js/v1/sdk.js"'}</span>
-              {"\n        "}
-              <span className="text-muted">data-project-id=</span>
-              <span className="text-amber-400">{'"prj_YOUR_ID"'}</span>
-              <span className="text-muted">{"></script>"}</span>
+              <span className="text-muted">{"<script>"}</span>
+              {"\n  "}
+              <span className="text-primary">window</span>
+              {".__OBSERVE_ID = "}
+              <span className="text-amber-400">{'"your-tracking-key"'}</span>
+              {";\n  "}
+              <span className="text-primary">import</span>
+              {"("}
+              <span className="text-amber-400">{'"/observe.js"'}</span>
+              {")\n"}
+              <span className="text-muted">{"</script>"}</span>
             </CodeSnippet>
           </div>
 
