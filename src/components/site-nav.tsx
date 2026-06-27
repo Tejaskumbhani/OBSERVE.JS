@@ -33,6 +33,12 @@ export function SiteNav() {
             Contact
           </Link>
           <Link
+            to="/dashboard"
+            className="text-sm font-medium text-muted hover:text-foreground hidden sm:inline"
+          >
+            Dashboard
+          </Link>
+          <Link
             to="/pricing"
             className="bg-foreground text-background px-4 py-2 rounded-md text-sm font-semibold hover:bg-primary transition-colors"
           >
