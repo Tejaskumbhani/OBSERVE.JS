@@ -21,9 +21,22 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as InviteTokenRouteImport } from './routes/invite.$token'
+import { Route as AuthenticatedWorkspaceRouteImport } from './routes/_authenticated/workspace'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
+import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedWorkspaceIndexRouteImport } from './routes/_authenticated/workspace.index'
 import { Route as ApiPublicIngestRouteImport } from './routes/api/public/ingest'
+import { Route as AuthenticatedWorkspaceUsageRouteImport } from './routes/_authenticated/workspace.usage'
+import { Route as AuthenticatedWorkspaceTrackingKeysRouteImport } from './routes/_authenticated/workspace.tracking-keys'
+import { Route as AuthenticatedWorkspaceSdkRouteImport } from './routes/_authenticated/workspace.sdk'
+import { Route as AuthenticatedWorkspaceProjectsRouteImport } from './routes/_authenticated/workspace.projects'
+import { Route as AuthenticatedWorkspaceNotificationsRouteImport } from './routes/_authenticated/workspace.notifications'
+import { Route as AuthenticatedWorkspaceMembersRouteImport } from './routes/_authenticated/workspace.members'
+import { Route as AuthenticatedWorkspaceDomainsRouteImport } from './routes/_authenticated/workspace.domains'
+import { Route as AuthenticatedWorkspaceBillingRouteImport } from './routes/_authenticated/workspace.billing'
+import { Route as AuthenticatedWorkspaceAuditLogsRouteImport } from './routes/_authenticated/workspace.audit-logs'
+import { Route as AuthenticatedWorkspaceApiKeysRouteImport } from './routes/_authenticated/workspace.api-keys'
 
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
@@ -84,9 +97,19 @@ const InviteTokenRoute = InviteTokenRouteImport.update({
   path: '/invite/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedWorkspaceRoute = AuthenticatedWorkspaceRouteImport.update({
+  id: '/workspace',
+  path: '/workspace',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
@@ -94,11 +117,77 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedWorkspaceIndexRoute =
+  AuthenticatedWorkspaceIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedWorkspaceRoute,
+  } as any)
 const ApiPublicIngestRoute = ApiPublicIngestRouteImport.update({
   id: '/api/public/ingest',
   path: '/api/public/ingest',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedWorkspaceUsageRoute =
+  AuthenticatedWorkspaceUsageRouteImport.update({
+    id: '/usage',
+    path: '/usage',
+    getParentRoute: () => AuthenticatedWorkspaceRoute,
+  } as any)
+const AuthenticatedWorkspaceTrackingKeysRoute =
+  AuthenticatedWorkspaceTrackingKeysRouteImport.update({
+    id: '/tracking-keys',
+    path: '/tracking-keys',
+    getParentRoute: () => AuthenticatedWorkspaceRoute,
+  } as any)
+const AuthenticatedWorkspaceSdkRoute =
+  AuthenticatedWorkspaceSdkRouteImport.update({
+    id: '/sdk',
+    path: '/sdk',
+    getParentRoute: () => AuthenticatedWorkspaceRoute,
+  } as any)
+const AuthenticatedWorkspaceProjectsRoute =
+  AuthenticatedWorkspaceProjectsRouteImport.update({
+    id: '/projects',
+    path: '/projects',
+    getParentRoute: () => AuthenticatedWorkspaceRoute,
+  } as any)
+const AuthenticatedWorkspaceNotificationsRoute =
+  AuthenticatedWorkspaceNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => AuthenticatedWorkspaceRoute,
+  } as any)
+const AuthenticatedWorkspaceMembersRoute =
+  AuthenticatedWorkspaceMembersRouteImport.update({
+    id: '/members',
+    path: '/members',
+    getParentRoute: () => AuthenticatedWorkspaceRoute,
+  } as any)
+const AuthenticatedWorkspaceDomainsRoute =
+  AuthenticatedWorkspaceDomainsRouteImport.update({
+    id: '/domains',
+    path: '/domains',
+    getParentRoute: () => AuthenticatedWorkspaceRoute,
+  } as any)
+const AuthenticatedWorkspaceBillingRoute =
+  AuthenticatedWorkspaceBillingRouteImport.update({
+    id: '/billing',
+    path: '/billing',
+    getParentRoute: () => AuthenticatedWorkspaceRoute,
+  } as any)
+const AuthenticatedWorkspaceAuditLogsRoute =
+  AuthenticatedWorkspaceAuditLogsRouteImport.update({
+    id: '/audit-logs',
+    path: '/audit-logs',
+    getParentRoute: () => AuthenticatedWorkspaceRoute,
+  } as any)
+const AuthenticatedWorkspaceApiKeysRoute =
+  AuthenticatedWorkspaceApiKeysRouteImport.update({
+    id: '/api-keys',
+    path: '/api-keys',
+    getParentRoute: () => AuthenticatedWorkspaceRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -112,9 +201,22 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/onboarding': typeof AuthenticatedOnboardingRoute
   '/settings': typeof AuthenticatedSettingsRoute
+  '/workspace': typeof AuthenticatedWorkspaceRouteWithChildren
   '/invite/$token': typeof InviteTokenRoute
+  '/workspace/api-keys': typeof AuthenticatedWorkspaceApiKeysRoute
+  '/workspace/audit-logs': typeof AuthenticatedWorkspaceAuditLogsRoute
+  '/workspace/billing': typeof AuthenticatedWorkspaceBillingRoute
+  '/workspace/domains': typeof AuthenticatedWorkspaceDomainsRoute
+  '/workspace/members': typeof AuthenticatedWorkspaceMembersRoute
+  '/workspace/notifications': typeof AuthenticatedWorkspaceNotificationsRoute
+  '/workspace/projects': typeof AuthenticatedWorkspaceProjectsRoute
+  '/workspace/sdk': typeof AuthenticatedWorkspaceSdkRoute
+  '/workspace/tracking-keys': typeof AuthenticatedWorkspaceTrackingKeysRoute
+  '/workspace/usage': typeof AuthenticatedWorkspaceUsageRoute
   '/api/public/ingest': typeof ApiPublicIngestRoute
+  '/workspace/': typeof AuthenticatedWorkspaceIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -128,9 +230,21 @@ export interface FileRoutesByTo {
   '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/onboarding': typeof AuthenticatedOnboardingRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/invite/$token': typeof InviteTokenRoute
+  '/workspace/api-keys': typeof AuthenticatedWorkspaceApiKeysRoute
+  '/workspace/audit-logs': typeof AuthenticatedWorkspaceAuditLogsRoute
+  '/workspace/billing': typeof AuthenticatedWorkspaceBillingRoute
+  '/workspace/domains': typeof AuthenticatedWorkspaceDomainsRoute
+  '/workspace/members': typeof AuthenticatedWorkspaceMembersRoute
+  '/workspace/notifications': typeof AuthenticatedWorkspaceNotificationsRoute
+  '/workspace/projects': typeof AuthenticatedWorkspaceProjectsRoute
+  '/workspace/sdk': typeof AuthenticatedWorkspaceSdkRoute
+  '/workspace/tracking-keys': typeof AuthenticatedWorkspaceTrackingKeysRoute
+  '/workspace/usage': typeof AuthenticatedWorkspaceUsageRoute
   '/api/public/ingest': typeof ApiPublicIngestRoute
+  '/workspace': typeof AuthenticatedWorkspaceIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -146,9 +260,22 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
+  '/_authenticated/workspace': typeof AuthenticatedWorkspaceRouteWithChildren
   '/invite/$token': typeof InviteTokenRoute
+  '/_authenticated/workspace/api-keys': typeof AuthenticatedWorkspaceApiKeysRoute
+  '/_authenticated/workspace/audit-logs': typeof AuthenticatedWorkspaceAuditLogsRoute
+  '/_authenticated/workspace/billing': typeof AuthenticatedWorkspaceBillingRoute
+  '/_authenticated/workspace/domains': typeof AuthenticatedWorkspaceDomainsRoute
+  '/_authenticated/workspace/members': typeof AuthenticatedWorkspaceMembersRoute
+  '/_authenticated/workspace/notifications': typeof AuthenticatedWorkspaceNotificationsRoute
+  '/_authenticated/workspace/projects': typeof AuthenticatedWorkspaceProjectsRoute
+  '/_authenticated/workspace/sdk': typeof AuthenticatedWorkspaceSdkRoute
+  '/_authenticated/workspace/tracking-keys': typeof AuthenticatedWorkspaceTrackingKeysRoute
+  '/_authenticated/workspace/usage': typeof AuthenticatedWorkspaceUsageRoute
   '/api/public/ingest': typeof ApiPublicIngestRoute
+  '/_authenticated/workspace/': typeof AuthenticatedWorkspaceIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -164,9 +291,22 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/reset-password'
     | '/dashboard'
+    | '/onboarding'
     | '/settings'
+    | '/workspace'
     | '/invite/$token'
+    | '/workspace/api-keys'
+    | '/workspace/audit-logs'
+    | '/workspace/billing'
+    | '/workspace/domains'
+    | '/workspace/members'
+    | '/workspace/notifications'
+    | '/workspace/projects'
+    | '/workspace/sdk'
+    | '/workspace/tracking-keys'
+    | '/workspace/usage'
     | '/api/public/ingest'
+    | '/workspace/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -180,9 +320,21 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/reset-password'
     | '/dashboard'
+    | '/onboarding'
     | '/settings'
     | '/invite/$token'
+    | '/workspace/api-keys'
+    | '/workspace/audit-logs'
+    | '/workspace/billing'
+    | '/workspace/domains'
+    | '/workspace/members'
+    | '/workspace/notifications'
+    | '/workspace/projects'
+    | '/workspace/sdk'
+    | '/workspace/tracking-keys'
+    | '/workspace/usage'
     | '/api/public/ingest'
+    | '/workspace'
   id:
     | '__root__'
     | '/'
@@ -197,9 +349,22 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/reset-password'
     | '/_authenticated/dashboard'
+    | '/_authenticated/onboarding'
     | '/_authenticated/settings'
+    | '/_authenticated/workspace'
     | '/invite/$token'
+    | '/_authenticated/workspace/api-keys'
+    | '/_authenticated/workspace/audit-logs'
+    | '/_authenticated/workspace/billing'
+    | '/_authenticated/workspace/domains'
+    | '/_authenticated/workspace/members'
+    | '/_authenticated/workspace/notifications'
+    | '/_authenticated/workspace/projects'
+    | '/_authenticated/workspace/sdk'
+    | '/_authenticated/workspace/tracking-keys'
+    | '/_authenticated/workspace/usage'
     | '/api/public/ingest'
+    | '/_authenticated/workspace/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -304,11 +469,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InviteTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/workspace': {
+      id: '/_authenticated/workspace'
+      path: '/workspace'
+      fullPath: '/workspace'
+      preLoaderRoute: typeof AuthenticatedWorkspaceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/settings': {
       id: '/_authenticated/settings'
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof AuthenticatedSettingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/onboarding': {
+      id: '/_authenticated/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof AuthenticatedOnboardingRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/dashboard': {
@@ -318,6 +497,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/workspace/': {
+      id: '/_authenticated/workspace/'
+      path: '/'
+      fullPath: '/workspace/'
+      preLoaderRoute: typeof AuthenticatedWorkspaceIndexRouteImport
+      parentRoute: typeof AuthenticatedWorkspaceRoute
+    }
     '/api/public/ingest': {
       id: '/api/public/ingest'
       path: '/api/public/ingest'
@@ -325,17 +511,127 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicIngestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/workspace/usage': {
+      id: '/_authenticated/workspace/usage'
+      path: '/usage'
+      fullPath: '/workspace/usage'
+      preLoaderRoute: typeof AuthenticatedWorkspaceUsageRouteImport
+      parentRoute: typeof AuthenticatedWorkspaceRoute
+    }
+    '/_authenticated/workspace/tracking-keys': {
+      id: '/_authenticated/workspace/tracking-keys'
+      path: '/tracking-keys'
+      fullPath: '/workspace/tracking-keys'
+      preLoaderRoute: typeof AuthenticatedWorkspaceTrackingKeysRouteImport
+      parentRoute: typeof AuthenticatedWorkspaceRoute
+    }
+    '/_authenticated/workspace/sdk': {
+      id: '/_authenticated/workspace/sdk'
+      path: '/sdk'
+      fullPath: '/workspace/sdk'
+      preLoaderRoute: typeof AuthenticatedWorkspaceSdkRouteImport
+      parentRoute: typeof AuthenticatedWorkspaceRoute
+    }
+    '/_authenticated/workspace/projects': {
+      id: '/_authenticated/workspace/projects'
+      path: '/projects'
+      fullPath: '/workspace/projects'
+      preLoaderRoute: typeof AuthenticatedWorkspaceProjectsRouteImport
+      parentRoute: typeof AuthenticatedWorkspaceRoute
+    }
+    '/_authenticated/workspace/notifications': {
+      id: '/_authenticated/workspace/notifications'
+      path: '/notifications'
+      fullPath: '/workspace/notifications'
+      preLoaderRoute: typeof AuthenticatedWorkspaceNotificationsRouteImport
+      parentRoute: typeof AuthenticatedWorkspaceRoute
+    }
+    '/_authenticated/workspace/members': {
+      id: '/_authenticated/workspace/members'
+      path: '/members'
+      fullPath: '/workspace/members'
+      preLoaderRoute: typeof AuthenticatedWorkspaceMembersRouteImport
+      parentRoute: typeof AuthenticatedWorkspaceRoute
+    }
+    '/_authenticated/workspace/domains': {
+      id: '/_authenticated/workspace/domains'
+      path: '/domains'
+      fullPath: '/workspace/domains'
+      preLoaderRoute: typeof AuthenticatedWorkspaceDomainsRouteImport
+      parentRoute: typeof AuthenticatedWorkspaceRoute
+    }
+    '/_authenticated/workspace/billing': {
+      id: '/_authenticated/workspace/billing'
+      path: '/billing'
+      fullPath: '/workspace/billing'
+      preLoaderRoute: typeof AuthenticatedWorkspaceBillingRouteImport
+      parentRoute: typeof AuthenticatedWorkspaceRoute
+    }
+    '/_authenticated/workspace/audit-logs': {
+      id: '/_authenticated/workspace/audit-logs'
+      path: '/audit-logs'
+      fullPath: '/workspace/audit-logs'
+      preLoaderRoute: typeof AuthenticatedWorkspaceAuditLogsRouteImport
+      parentRoute: typeof AuthenticatedWorkspaceRoute
+    }
+    '/_authenticated/workspace/api-keys': {
+      id: '/_authenticated/workspace/api-keys'
+      path: '/api-keys'
+      fullPath: '/workspace/api-keys'
+      preLoaderRoute: typeof AuthenticatedWorkspaceApiKeysRouteImport
+      parentRoute: typeof AuthenticatedWorkspaceRoute
+    }
   }
 }
 
+interface AuthenticatedWorkspaceRouteChildren {
+  AuthenticatedWorkspaceApiKeysRoute: typeof AuthenticatedWorkspaceApiKeysRoute
+  AuthenticatedWorkspaceAuditLogsRoute: typeof AuthenticatedWorkspaceAuditLogsRoute
+  AuthenticatedWorkspaceBillingRoute: typeof AuthenticatedWorkspaceBillingRoute
+  AuthenticatedWorkspaceDomainsRoute: typeof AuthenticatedWorkspaceDomainsRoute
+  AuthenticatedWorkspaceMembersRoute: typeof AuthenticatedWorkspaceMembersRoute
+  AuthenticatedWorkspaceNotificationsRoute: typeof AuthenticatedWorkspaceNotificationsRoute
+  AuthenticatedWorkspaceProjectsRoute: typeof AuthenticatedWorkspaceProjectsRoute
+  AuthenticatedWorkspaceSdkRoute: typeof AuthenticatedWorkspaceSdkRoute
+  AuthenticatedWorkspaceTrackingKeysRoute: typeof AuthenticatedWorkspaceTrackingKeysRoute
+  AuthenticatedWorkspaceUsageRoute: typeof AuthenticatedWorkspaceUsageRoute
+  AuthenticatedWorkspaceIndexRoute: typeof AuthenticatedWorkspaceIndexRoute
+}
+
+const AuthenticatedWorkspaceRouteChildren: AuthenticatedWorkspaceRouteChildren =
+  {
+    AuthenticatedWorkspaceApiKeysRoute: AuthenticatedWorkspaceApiKeysRoute,
+    AuthenticatedWorkspaceAuditLogsRoute: AuthenticatedWorkspaceAuditLogsRoute,
+    AuthenticatedWorkspaceBillingRoute: AuthenticatedWorkspaceBillingRoute,
+    AuthenticatedWorkspaceDomainsRoute: AuthenticatedWorkspaceDomainsRoute,
+    AuthenticatedWorkspaceMembersRoute: AuthenticatedWorkspaceMembersRoute,
+    AuthenticatedWorkspaceNotificationsRoute:
+      AuthenticatedWorkspaceNotificationsRoute,
+    AuthenticatedWorkspaceProjectsRoute: AuthenticatedWorkspaceProjectsRoute,
+    AuthenticatedWorkspaceSdkRoute: AuthenticatedWorkspaceSdkRoute,
+    AuthenticatedWorkspaceTrackingKeysRoute:
+      AuthenticatedWorkspaceTrackingKeysRoute,
+    AuthenticatedWorkspaceUsageRoute: AuthenticatedWorkspaceUsageRoute,
+    AuthenticatedWorkspaceIndexRoute: AuthenticatedWorkspaceIndexRoute,
+  }
+
+const AuthenticatedWorkspaceRouteWithChildren =
+  AuthenticatedWorkspaceRoute._addFileChildren(
+    AuthenticatedWorkspaceRouteChildren,
+  )
+
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
+  AuthenticatedWorkspaceRoute: typeof AuthenticatedWorkspaceRouteWithChildren
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
+  AuthenticatedWorkspaceRoute: AuthenticatedWorkspaceRouteWithChildren,
 }
 
 const AuthenticatedRouteRouteWithChildren =

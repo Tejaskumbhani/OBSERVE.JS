@@ -233,11 +233,17 @@ function DashboardNav() {
             Marketing
           </Link>
           <Link
+            to="/workspace"
+            className="text-sm font-medium text-muted hover:text-foreground"
+          >
+            Workspace
+          </Link>
+          <Link
             to="/dashboard"
             className="text-sm font-medium text-foreground"
             activeProps={{ className: "text-foreground" }}
           >
-            Dashboard
+            Analytics
           </Link>
           <div className="relative" data-user-menu>
             <button
