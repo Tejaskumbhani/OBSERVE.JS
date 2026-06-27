@@ -38,15 +38,24 @@ function AuthPage() {
     setMessage(null);
 
     if (mode === "signup") {
-      const { error: signUpError } = await supabase.auth.signUp({
+      const { data, error: signUpError } = await supabase.auth.signUp({
         email,
         password,
         options: { emailRedirectTo: window.location.origin },
       });
       if (signUpError) {
         setError(signUpError.message);
+      } else if (data.session) {
+        navigate({ to: "/dashboard" });
       } else {
-        setMessage("Check your email for a confirmation link.");
+        // Try immediate sign-in (auto-confirm is enabled)
+        const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
+        if (signInError) {
+          setMessage("Account created. You can now sign in.");
+          setMode("signin");
+        } else {
+          navigate({ to: "/dashboard" });
+        }
       }
     } else {
       const { error: signInError } = await supabase.auth.signInWithPassword({
