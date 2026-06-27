@@ -522,12 +522,12 @@ function SiteDashboard({
             <div className="text-sm text-muted">No network events captured yet.</div>
           ) : (
             (network || []).map((row: any, i: number) => (
-              <div key={i} className="flex justify-between text-sm py-2 border-b border-border/50">
-                <div className="flex items-center gap-3">
-                  <span className={`text-xs font-mono ${row.failed ? "text-destructive" : "text-primary"}`}>
+              <div key={i} className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 items-center text-sm py-2 border-b border-border/50">
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className={`text-xs font-mono shrink-0 ${row.failed ? "text-destructive" : "text-primary"}`}>
                     {row.method}
                   </span>
-                  <span className="font-mono text-xs truncate max-w-[300px]">{row.url}</span>
+                  <span className="font-mono text-xs truncate">{row.url}</span>
                 </div>
                 <div className="text-xs text-muted">
                   {row.status || "—"} · {row.duration}ms
