@@ -69,8 +69,11 @@ function DashboardPage() {
 
 function DashboardNav() {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
   async function handleSignOut() {
+    await queryClient.cancelQueries();
+    queryClient.clear();
     await supabase.auth.signOut();
     navigate({ to: "/auth", replace: true });
   }
