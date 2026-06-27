@@ -1,6 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { ArrowLeft, MailCheck } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { AuthShell } from "@/components/auth/auth-shell";
+import { Field, PrimaryButton, Alert } from "@/components/auth/primitives";
 
 export const Route = createFileRoute("/forgot-password")({
   head: () => ({
@@ -32,77 +35,74 @@ function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col">
-      <nav className="border-b border-border bg-background/80 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link to="/" className="font-mono font-bold tracking-tighter text-xl text-primary">
-            OBSERVE.JS
+    <AuthShell
+      eyebrow="Account recovery"
+      title={sent ? "Check your inbox" : "Reset your password"}
+      subtitle={
+        sent
+          ? "We've sent you a secure link to choose a new password."
+          : "Enter the email associated with your account and we'll send you a reset link."
+      }
+      footer={
+        <div className="text-center">
+          <Link
+            to="/auth"
+            className="inline-flex items-center gap-1.5 text-[13px] text-muted hover:text-foreground transition-colors"
+          >
+            <ArrowLeft className="size-3.5" /> Back to sign in
           </Link>
         </div>
-      </nav>
-      <main className="flex-1 flex items-center justify-center px-6 py-24">
-        <div className="w-full max-w-md">
-          <div className="text-center mb-10">
-            <h1 className="text-3xl font-bold tracking-tight">Reset your password</h1>
-            <p className="mt-2 text-sm text-muted">
-              We'll email you a link to set a new password.
-            </p>
+      }
+    >
+      <div className="space-y-3.5">
+        {error && <Alert tone="error">{error}</Alert>}
+
+        {sent ? (
+          <div className="rounded-xl border border-white/10 bg-white/[0.025] p-5">
+            <div className="flex items-start gap-3">
+              <div className="grid place-items-center size-9 rounded-lg bg-primary/15 text-primary shrink-0">
+                <MailCheck className="size-4" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-[13.5px] text-foreground">
+                  If an account exists for{" "}
+                  <span className="font-medium break-all">{email}</span>, a reset link is on its way.
+                </p>
+                <p className="mt-2 text-[12px] text-muted leading-relaxed">
+                  The link is valid for 60 minutes. Don't see it? Check your spam folder
+                  or try again in a few minutes.
+                </p>
+                <button
+                  onClick={() => {
+                    setSent(false);
+                    setEmail("");
+                  }}
+                  className="mt-3 text-[12px] text-primary hover:underline underline-offset-4"
+                >
+                  Try a different email →
+                </button>
+              </div>
+            </div>
           </div>
-
-          {error && (
-            <div className="mb-6 rounded-md border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm text-destructive">
-              {error}
-            </div>
-          )}
-
-          {sent ? (
-            <div className="rounded-lg border border-primary/30 bg-primary/10 px-4 py-6 text-center">
-              <p className="text-sm text-foreground">
-                If an account exists for <span className="font-semibold">{email}</span>, a reset link is on its way.
-              </p>
-              <p className="mt-2 text-xs text-muted">
-                Don't see it? Check your spam folder, or try again in a few minutes.
-              </p>
-              <Link
-                to="/auth"
-                className="mt-4 inline-block text-sm font-medium text-primary hover:underline"
-              >
-                Back to sign in
-              </Link>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-muted mb-1">
-                  Email
-                </label>
-                <input
-                  id="email"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-                  placeholder="you@company.com"
-                />
-              </div>
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full rounded-lg bg-primary px-4 py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-50"
-              >
-                {loading ? "Sending…" : "Send reset link"}
-              </button>
-              <div className="text-center text-sm text-muted">
-                Remembered it?{" "}
-                <Link to="/auth" className="text-primary hover:underline">
-                  Back to sign in
-                </Link>
-              </div>
-            </form>
-          )}
-        </div>
-      </main>
-    </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-3.5">
+            <Field
+              id="email"
+              label="Email"
+              type="email"
+              required
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@company.com"
+              disabled={loading}
+            />
+            <PrimaryButton type="submit" loading={loading}>
+              {loading ? "Sending link…" : "Send reset link →"}
+            </PrimaryButton>
+          </form>
+        )}
+      </div>
+    </AuthShell>
   );
 }
