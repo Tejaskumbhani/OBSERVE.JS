@@ -147,14 +147,14 @@ export function SessionReplayDemo() {
                     <span>Customer</span><span>Amount</span><span>Status</span><span></span>
                   </div>
                   {[
-                    {n:"a.morgan@acme.io",a:"$129.00",s:"paid",c:"emerald"},
-                    {n:"l.chen@northwind.dev",a:"$84.50",s:"pending",c:"amber"},
-                    {n:"j.singh@helio.co",a:"$2,410.00",s:"failed",c:"rose"},
+                    {n:"a.morgan@acme.io",a:"$129.00",s:"paid",c:"text-emerald-400"},
+                    {n:"l.chen@northwind.dev",a:"$84.50",s:"pending",c:"text-amber-400"},
+                    {n:"j.singh@helio.co",a:"$2,410.00",s:"failed",c:"text-rose-400"},
                   ].map((r)=>(
                     <div key={r.n} className="grid grid-cols-[1fr_60px_50px_40px] gap-2 px-2 py-1 items-center border-b border-white/5 last:border-0">
                       <span className="text-[8px] font-mono text-foreground/85 truncate">{r.n}</span>
                       <span className="text-[8px] font-mono text-foreground/85">{r.a}</span>
-                      <span className={`text-[7px] font-medium uppercase text-${r.c}-400`}>{r.s}</span>
+                      <span className={`text-[7px] font-medium uppercase ${r.c}`}>{r.s}</span>
                       <ShoppingCart className="size-2.5 text-muted justify-self-end" />
                     </div>
                   ))}
