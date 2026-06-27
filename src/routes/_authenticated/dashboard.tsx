@@ -587,123 +587,116 @@ function EmptyRow({ text }: { text: string }) {
 
 /* ============================== Projects panel ============================== */
 
-const ProjectsPanel = (() => {
-  function Inner(
-    {
-      projects,
-      teamId: _teamId,
-      onPick,
-      onCreate,
-      onRemove,
-      active,
-    }: {
-      projects: Project[];
-      teamId: string;
-      onPick: (id: string) => void;
-      onCreate: (name: string, domain: string) => Promise<void>;
-      onRemove: (id: string) => Promise<void>;
-      active: string | null;
-    },
-    ref: React.ForwardedRef<HTMLDivElement>
-  ) {
-    const [name, setName] = useState("");
-    const [domain, setDomain] = useState("");
-    const [busy, setBusy] = useState(false);
-
-    async function submit(e: React.FormEvent) {
-      e.preventDefault();
-      if (!name || !domain) return;
-      setBusy(true);
-      try {
-        await onCreate(name, domain);
-        setName("");
-        setDomain("");
-      } finally {
-        setBusy(false);
-      }
-    }
-
-    return (
-      <section
-        ref={ref}
-        className="rounded-xl border border-white/8 bg-white/[0.018] backdrop-blur-sm overflow-hidden"
-      >
-        <header className="flex items-center justify-between px-5 py-3 border-b border-white/8">
-          <h2 className="text-[13px] font-semibold tracking-tight">Projects</h2>
-          <span className="text-[10.5px] font-mono uppercase tracking-widest text-muted">
-            {projects.length} total
-          </span>
-        </header>
-        <div className="p-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {projects.map((p) => (
-            <button
-              key={p.id}
-              onClick={() => onPick(p.id)}
-              className={
-                "text-left rounded-lg border p-3.5 transition-colors group " +
-                (active === p.id
-                  ? "border-primary/50 bg-primary/[0.06]"
-                  : "border-white/8 bg-white/[0.02] hover:bg-white/[0.04]")
-              }
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <div className="text-[13.5px] font-semibold truncate">{p.name}</div>
-                  <div className="text-[11.5px] text-muted font-mono truncate">{p.domain}</div>
-                </div>
-                <ArrowUpRight className="size-3.5 text-muted group-hover:text-primary" />
-              </div>
-              <div className="mt-3 flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-muted">
-                  <span className="size-1.5 rounded-full bg-emerald-400" /> active
-                </span>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onRemove(p.id);
-                  }}
-                  className="text-muted hover:text-rose-400"
-                  aria-label="Delete project"
-                >
-                  <Trash2 className="size-3.5" />
-                </button>
-              </div>
-            </button>
-          ))}
-
-          <form
-            onSubmit={submit}
-            className="rounded-lg border border-dashed border-white/12 bg-white/[0.012] p-3.5 space-y-2.5"
-          >
-            <div className="text-[11px] uppercase tracking-widest text-muted font-mono">
-              New project
-            </div>
-            <input
-              placeholder="Project name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-md border border-white/10 bg-black/30 px-2.5 py-1.5 text-[12.5px] outline-none focus:border-primary/50"
-            />
-            <input
-              placeholder="example.com"
-              value={domain}
-              onChange={(e) => setDomain(e.target.value)}
-              className="w-full rounded-md border border-white/10 bg-black/30 px-2.5 py-1.5 text-[12.5px] outline-none focus:border-primary/50"
-            />
-            <button
-              type="submit"
-              disabled={busy}
-              className="w-full rounded-md bg-primary text-primary-foreground px-2.5 py-1.5 text-[12.5px] font-medium disabled:opacity-60"
-            >
-              {busy ? "Creating…" : "Create"}
-            </button>
-          </form>
-        </div>
-      </section>
-    );
+const ProjectsPanel = forwardRef<
+  HTMLDivElement,
+  {
+    projects: Project[];
+    teamId: string;
+    onPick: (id: string) => void;
+    onCreate: (name: string, domain: string) => Promise<void>;
+    onRemove: (id: string) => Promise<void>;
+    active: string | null;
   }
-  return (require("react") as typeof import("react")).forwardRef(Inner);
-})();
+>(function ProjectsPanel(
+  { projects, onPick, onCreate, onRemove, active },
+  ref
+) {
+  const [name, setName] = useState("");
+  const [domain, setDomain] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!name || !domain) return;
+    setBusy(true);
+    try {
+      await onCreate(name, domain);
+      setName("");
+      setDomain("");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section
+      ref={ref}
+      className="rounded-xl border border-white/8 bg-white/[0.018] backdrop-blur-sm overflow-hidden"
+    >
+      <header className="flex items-center justify-between px-5 py-3 border-b border-white/8">
+        <h2 className="text-[13px] font-semibold tracking-tight">Projects</h2>
+        <span className="text-[10.5px] font-mono uppercase tracking-widest text-muted">
+          {projects.length} total
+        </span>
+      </header>
+      <div className="p-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {projects.map((p) => (
+          <button
+            key={p.id}
+            onClick={() => onPick(p.id)}
+            className={
+              "text-left rounded-lg border p-3.5 transition-colors group " +
+              (active === p.id
+                ? "border-primary/50 bg-primary/[0.06]"
+                : "border-white/8 bg-white/[0.02] hover:bg-white/[0.04]")
+            }
+          >
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <div className="text-[13.5px] font-semibold truncate">{p.name}</div>
+                <div className="text-[11.5px] text-muted font-mono truncate">{p.domain}</div>
+              </div>
+              <ArrowUpRight className="size-3.5 text-muted group-hover:text-primary" />
+            </div>
+            <div className="mt-3 flex items-center justify-between">
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-muted">
+                <span className="size-1.5 rounded-full bg-emerald-400" /> active
+              </span>
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onRemove(p.id);
+                }}
+                className="text-muted hover:text-rose-400"
+                aria-label="Delete project"
+              >
+                <Trash2 className="size-3.5" />
+              </button>
+            </div>
+          </button>
+        ))}
+
+        <form
+          onSubmit={submit}
+          className="rounded-lg border border-dashed border-white/12 bg-white/[0.012] p-3.5 space-y-2.5"
+        >
+          <div className="text-[11px] uppercase tracking-widest text-muted font-mono">
+            New project
+          </div>
+          <input
+            placeholder="Project name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className="w-full rounded-md border border-white/10 bg-black/30 px-2.5 py-1.5 text-[12.5px] outline-none focus:border-primary/50"
+          />
+          <input
+            placeholder="example.com"
+            value={domain}
+            onChange={(e) => setDomain(e.target.value)}
+            className="w-full rounded-md border border-white/10 bg-black/30 px-2.5 py-1.5 text-[12.5px] outline-none focus:border-primary/50"
+          />
+          <button
+            type="submit"
+            disabled={busy}
+            className="w-full rounded-md bg-primary text-primary-foreground px-2.5 py-1.5 text-[12.5px] font-medium disabled:opacity-60"
+          >
+            {busy ? "Creating…" : "Create"}
+          </button>
+        </form>
+      </div>
+    </section>
+  );
+});
 
 /* ============================== Skeletons ============================== */
 
