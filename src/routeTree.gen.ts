@@ -49,6 +49,8 @@ import { Route as AuthenticatedWorkspaceDomainsRouteImport } from './routes/_aut
 import { Route as AuthenticatedWorkspaceBillingRouteImport } from './routes/_authenticated/workspace.billing'
 import { Route as AuthenticatedWorkspaceAuditLogsRouteImport } from './routes/_authenticated/workspace.audit-logs'
 import { Route as AuthenticatedWorkspaceApiKeysRouteImport } from './routes/_authenticated/workspace.api-keys'
+import { Route as ApiPublicV1IngestRouteImport } from './routes/api/public/v1/ingest'
+import { Route as ApiPublicV1HealthRouteImport } from './routes/api/public/v1/health'
 
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
@@ -262,6 +264,16 @@ const AuthenticatedWorkspaceApiKeysRoute =
     path: '/api-keys',
     getParentRoute: () => AuthenticatedWorkspaceRoute,
   } as any)
+const ApiPublicV1IngestRoute = ApiPublicV1IngestRouteImport.update({
+  id: '/api/public/v1/ingest',
+  path: '/api/public/v1/ingest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicV1HealthRoute = ApiPublicV1HealthRouteImport.update({
+  id: '/api/public/v1/health',
+  path: '/api/public/v1/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -303,6 +315,8 @@ export interface FileRoutesByFullPath {
   '/workspace/usage': typeof AuthenticatedWorkspaceUsageRoute
   '/api/public/ingest': typeof ApiPublicIngestRoute
   '/workspace/': typeof AuthenticatedWorkspaceIndexRoute
+  '/api/public/v1/health': typeof ApiPublicV1HealthRoute
+  '/api/public/v1/ingest': typeof ApiPublicV1IngestRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -343,6 +357,8 @@ export interface FileRoutesByTo {
   '/workspace/usage': typeof AuthenticatedWorkspaceUsageRoute
   '/api/public/ingest': typeof ApiPublicIngestRoute
   '/workspace': typeof AuthenticatedWorkspaceIndexRoute
+  '/api/public/v1/health': typeof ApiPublicV1HealthRoute
+  '/api/public/v1/ingest': typeof ApiPublicV1IngestRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -386,6 +402,8 @@ export interface FileRoutesById {
   '/_authenticated/workspace/usage': typeof AuthenticatedWorkspaceUsageRoute
   '/api/public/ingest': typeof ApiPublicIngestRoute
   '/_authenticated/workspace/': typeof AuthenticatedWorkspaceIndexRoute
+  '/api/public/v1/health': typeof ApiPublicV1HealthRoute
+  '/api/public/v1/ingest': typeof ApiPublicV1IngestRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -429,6 +447,8 @@ export interface FileRouteTypes {
     | '/workspace/usage'
     | '/api/public/ingest'
     | '/workspace/'
+    | '/api/public/v1/health'
+    | '/api/public/v1/ingest'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -469,6 +489,8 @@ export interface FileRouteTypes {
     | '/workspace/usage'
     | '/api/public/ingest'
     | '/workspace'
+    | '/api/public/v1/health'
+    | '/api/public/v1/ingest'
   id:
     | '__root__'
     | '/'
@@ -511,6 +533,8 @@ export interface FileRouteTypes {
     | '/_authenticated/workspace/usage'
     | '/api/public/ingest'
     | '/_authenticated/workspace/'
+    | '/api/public/v1/health'
+    | '/api/public/v1/ingest'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -527,6 +551,8 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   InviteTokenRoute: typeof InviteTokenRoute
   ApiPublicIngestRoute: typeof ApiPublicIngestRoute
+  ApiPublicV1HealthRoute: typeof ApiPublicV1HealthRoute
+  ApiPublicV1IngestRoute: typeof ApiPublicV1IngestRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -811,6 +837,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedWorkspaceApiKeysRouteImport
       parentRoute: typeof AuthenticatedWorkspaceRoute
     }
+    '/api/public/v1/ingest': {
+      id: '/api/public/v1/ingest'
+      path: '/api/public/v1/ingest'
+      fullPath: '/api/public/v1/ingest'
+      preLoaderRoute: typeof ApiPublicV1IngestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v1/health': {
+      id: '/api/public/v1/health'
+      path: '/api/public/v1/health'
+      fullPath: '/api/public/v1/health'
+      preLoaderRoute: typeof ApiPublicV1HealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -905,6 +945,8 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   InviteTokenRoute: InviteTokenRoute,
   ApiPublicIngestRoute: ApiPublicIngestRoute,
+  ApiPublicV1HealthRoute: ApiPublicV1HealthRoute,
+  ApiPublicV1IngestRoute: ApiPublicV1IngestRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
