@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AdminShell } from "@/components/dashboard/admin-shell";
 import {
   AlertTriangle,
   Bookmark,
@@ -218,8 +219,9 @@ function ReplayPage() {
   }
 
   return (
-    <div className="relative h-screen w-full overflow-hidden bg-background text-foreground flex flex-col">
-      <BackdropFx />
+    <AdminShell>
+      <div className="relative h-[calc(100vh-7rem)] w-full overflow-hidden rounded-xl border border-white/8 bg-black/40 text-foreground flex flex-col">
+
 
       <TopBar
         session={SESSION}
@@ -273,6 +275,7 @@ function ReplayPage() {
         />
       </div>
     </div>
+    </AdminShell>
   );
 }
 

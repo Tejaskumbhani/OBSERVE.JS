@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
+import { AdminShell } from "@/components/dashboard/admin-shell";
 import {
   AlertTriangle,
   ArrowUpRight,
@@ -227,7 +228,8 @@ function ErrorsPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <AdminShell>
+      <div className="space-y-6">
       <Header />
 
       {/* Top trend strip */}
@@ -331,7 +333,8 @@ function ErrorsPage() {
           <EventsTable />
         </div>
       </div>
-    </div>
+      </div>
+    </AdminShell>
   );
 }
 
