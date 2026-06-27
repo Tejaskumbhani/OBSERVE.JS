@@ -40,7 +40,7 @@ export function LiveCounter({
 
 export function Sparkline({
   data,
-  color = "#00D9FF",
+  color = "#6366F1",
   height = 36,
   width = 120,
 }: {
