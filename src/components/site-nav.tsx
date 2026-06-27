@@ -49,12 +49,13 @@ export function SiteNav() {
             <span className="text-[15px]">Observe<span className="text-muted">.js</span></span>
           </Link>
           <div className="hidden lg:flex gap-6 text-[13px] font-medium text-muted">
-            {links.map((l, i) => (
+            {links.map((l) => (
               <Link
-                key={`${l.to}-${i}`}
+                key={l.to}
                 to={l.to}
                 className="hover:text-foreground transition-colors"
                 activeProps={{ className: "text-foreground" }}
+                activeOptions={{ exact: true }}
               >
                 {l.label}
               </Link>
