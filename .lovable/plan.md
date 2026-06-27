@@ -1,112 +1,61 @@
-## What we're building
+# Observe.js — Next Phases
 
-Phase 2 of **Observe.js**: the actual product. We go from a static marketing site to a working SaaS with a tracking SDK, event ingestion, team auth, and a real dashboard that shows live data.
+Six small phases, shippable in order. Each phase ends in a working, testable state.
 
-## High-level architecture
+---
 
-```text
-Client websites  →  Tracking SDK (vanilla JS snippet)
-                         ↓
-              Ingestion API  (/api/public/ingest)
-                         ↓
-              Lovable Cloud (PostgreSQL + Auth)
-                         ↓
-              Dashboard app (React, replaces marketing mockup)
-```
+## Phase 1 — Forgot password flow
 
-## 1. Backend foundation — Lovable Cloud
+- "Forgot password?" link on the sign-in form.
+- New public route `/forgot-password` — email input, calls password reset, shows "check your email" confirmation.
+- New public route `/reset-password` — detects the recovery token in the URL, lets the user set a new password, then redirects to the dashboard.
+- Email branding stays on the Lovable default sender for now (custom domain comes in Phase 5).
 
-Enable Lovable Cloud to get PostgreSQL, Auth, and Storage.
+## Phase 2 — Account settings page
 
-## 2. Database schema
+New protected route `/settings` with three sections:
+- **Profile** — display name, avatar URL.
+- **Security** — change email, change password.
+- **Session** — sign out from this device.
 
-Tables created via migration (with RLS + GRANTs):
+Add a user menu (avatar + dropdown) in the dashboard header linking to Settings and Sign out, replacing the bare "Sign out" button.
 
-- `sites` — each tracked website (id, name, domain, tracking_key, team_id, created_at)
-- `events` — raw telemetry (id, site_id, session_id, type, path, data, timestamp, metadata JSONB)
-- `sessions` — grouped sessions (id, site_id, session_id, started_at, ended_at, pageviews, country, ua)
-- `teams` — billing/ownership unit (id, name, slug, owner_user_id, plan, created_at)
-- `team_members` — many-to-many users ↔ teams (id, team_id, user_id, role, joined_at)
+## Phase 3 — First-run onboarding
 
-RLS policies: users see only sites/events/sessions belonging to their teams.
+When a brand-new user lands on `/dashboard` with no sites yet, show a 3-step wizard instead of the empty state:
+1. Name your site → creates the site row, surfaces the tracking key.
+2. Copy & paste the snippet (with one-click copy).
+3. "Waiting for your first event…" — polls the events table and auto-advances to the live dashboard the moment the first pageview arrives.
 
-## 3. Tracking SDK (`packages/sdk` or `public/observe.js`)
+## Phase 4 — Team invites
 
-A single `<script>` tag users paste into their `<head>`. It:
+- Settings → Team tab: list members, roles, pending invites.
+- "Invite by email" form — creates an `invitations` row with a token, sends an invite email.
+- Public `/invite/:token` route — if signed out, prompts sign-in/sign-up; on accept, adds the user to `team_members` with the invited role.
+- Owner/admin can revoke invites and remove members.
 
-- Auto-captures: pageviews, clicks, form submits, JS errors, fetch/XHR network requests
-- Sends batched events to `/api/public/ingest?key=SITE_KEY`
-- Throttles + retries with `navigator.sendBeacon` on unload
-- Exposes `window.observe.track('custom_event', {...})` API
-- ~3 KB gzipped, zero dependencies
+## Phase 5 — Custom email branding
 
-## 4. Ingestion endpoint (`src/routes/api/public/ingest.ts`)
+- Set up a sender domain (e.g. `notify.yourdomain.com`) via the email setup dialog.
+- Once DNS verifies, scaffold branded auth email templates (signup confirm, password reset, magic link, invite) styled to match Observe.js.
+- Invite emails from Phase 4 automatically pick up the branded sender.
 
-Public POST endpoint (no auth required — keyed by `tracking_key`). Validates key, batches events into `events` table, returns 204.
+## Phase 6 — Publish
 
-## 5. Auth & teams
+Final website-metadata pass (titles, OG tags, favicon), then publish to the live URL.
 
-- Supabase Auth with email/password + Google OAuth
-- Sign-up flow creates a personal `team` automatically
-- Team switcher in nav
-- Invite members by email (team_members with role: owner/admin/viewer)
-
-## 6. Real dashboard (`src/routes/_authenticated/dashboard.tsx`)
-
-Replaces the marketing mockup. Authenticated route with:
-
-- Site selector (dropdown of user's teams → sites)
-- Time-range picker (24h / 7d / 30d)
-- Cards: total pageviews, unique sessions, avg session duration, error rate
-- Live event stream (last 50 events, auto-refresh)
-- Funnel builder (define steps, see drop-off %)
-- Feature heatmap (aggregate clicks by DOM element / page section)
-- Error feed (JS errors with stack trace, frequency, affected pages)
-- Network log (slow/failed fetch/XHR calls)
-
-Data fetched via `createServerFn` with `requireSupabaseAuth` middleware.
-
-## 7. Routing changes
-
-- New layout route `src/routes/_authenticated.tsx` — auth gate, redirects to `/auth` if not logged in
-- Move dashboard under `_authenticated/dashboard.tsx`
-- Add `src/routes/auth.tsx` — login / signup UI (Supabase Auth UI or custom)
-- Marketing pages (`/`, `/features`, `/pricing`, etc.) remain public
-
-## 8. Shared components (new)
-
-```
-src/components/
-  auth-gate.tsx          — redirect wrapper
-  team-switcher.tsx      — dropdown in nav for active team
-  time-range-picker.tsx  — 24h / 7d / 30d / custom
-  stat-card.tsx          — big number + delta
-  event-stream.tsx       — live table of recent events
-  funnel-builder.tsx     — step definition + conversion chart
-  heatmap-view.tsx       — click density by element
-  error-feed.tsx         — grouped JS errors
-  network-log.tsx        — slow/failed request list
-```
+---
 
 ## Technical notes
 
-- SDK built as a standalone IIFE script, served from `/public/observe.js`
-- Ingestion endpoint uses Zod validation, rate-limits by IP + key
-- Dashboard queries use PostgreSQL `time_bucket` or date_trunc for rollups
-- All server functions under `_authenticated` use `requireSupabaseAuth`
-- Global `attachSupabaseAuth` middleware registered in `src/start.ts`
+- **Phase 1**: `supabase.auth.resetPasswordForEmail(email, { redirectTo: \`${origin}/reset-password\` })` and `supabase.auth.updateUser({ password })`. Both routes are public (top-level, not under `_authenticated/`), `ssr: false` to match `/auth`.
+- **Phase 2**: Protected routes under `src/routes/_authenticated/settings.*.tsx`. Profile updates go through a `createServerFn` with `requireSupabaseAuth` writing to `profiles`.
+- **Phase 3**: Reuses the existing `sites` table and `/api/public/ingest` endpoint. Polling uses TanStack Query with a short `refetchInterval` until the first event arrives, then stops.
+- **Phase 4**: New `invitations` table (team_id, email, role, token, expires_at, accepted_at) with RLS — only team admins/owners can read/insert; invitee reads via token only. Accept flow runs in a `requireSupabaseAuth` server fn that validates token + adds to `team_members`.
+- **Phase 5**: `email_domain--setup_email_infra` + `scaffold_auth_email_templates` after the user completes the setup dialog.
 
-## Scope guardrails
+---
 
-- No payment/billing integration yet (plan column is enum: free/pro/team)
-- No email notifications or alerts yet
-- No session replay video (event stream + heatmap only)
-- SDK supports web only (no React Native / mobile native yet)
+## Recommended start
 
-## Out of scope (Phase 3)
-
-- Alerting / webhooks
-- Session replay (video-style)
-- Public API for querying data
-- Admin panel
-- Billing with Stripe/Paddle
+Phase 1 is the smallest and unblocks real users who forget their password. Reply "go" to start there, or name a different phase to jump to.
