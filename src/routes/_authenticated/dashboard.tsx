@@ -68,6 +68,13 @@ function DashboardPage() {
 }
 
 function DashboardNav() {
+  const navigate = useNavigate();
+
+  async function handleSignOut() {
+    await supabase.auth.signOut();
+    navigate({ to: "/auth", replace: true });
+  }
+
   return (
     <nav className="border-b border-border bg-background/80 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
@@ -81,6 +88,12 @@ function DashboardNav() {
           <Link to="/dashboard" className="text-sm font-medium text-foreground">
             Dashboard
           </Link>
+          <button
+            onClick={handleSignOut}
+            className="text-sm font-medium text-muted hover:text-foreground"
+          >
+            Sign out
+          </button>
         </div>
       </div>
     </nav>
