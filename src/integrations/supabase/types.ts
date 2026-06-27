@@ -14,16 +14,266 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      events: {
+        Row: {
+          created_at: string
+          data: Json | null
+          element: string | null
+          external_session_id: string | null
+          id: string
+          metadata: Json | null
+          path: string | null
+          session_id: string | null
+          site_id: string
+          timestamp: string
+          type: Database["public"]["Enums"]["event_type"]
+        }
+        Insert: {
+          created_at?: string
+          data?: Json | null
+          element?: string | null
+          external_session_id?: string | null
+          id?: string
+          metadata?: Json | null
+          path?: string | null
+          session_id?: string | null
+          site_id: string
+          timestamp?: string
+          type: Database["public"]["Enums"]["event_type"]
+        }
+        Update: {
+          created_at?: string
+          data?: Json | null
+          element?: string | null
+          external_session_id?: string | null
+          id?: string
+          metadata?: Json | null
+          path?: string | null
+          session_id?: string | null
+          site_id?: string
+          timestamp?: string
+          type?: Database["public"]["Enums"]["event_type"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "events_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "sessions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "events_site_id_fkey"
+            columns: ["site_id"]
+            isOneToOne: false
+            referencedRelation: "sites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          full_name: string | null
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          full_name?: string | null
+          id: string
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          full_name?: string | null
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      sessions: {
+        Row: {
+          country: string | null
+          device_type: string | null
+          ended_at: string | null
+          id: string
+          pageviews: number
+          session_id: string
+          site_id: string
+          started_at: string
+          user_agent: string | null
+        }
+        Insert: {
+          country?: string | null
+          device_type?: string | null
+          ended_at?: string | null
+          id?: string
+          pageviews?: number
+          session_id: string
+          site_id: string
+          started_at?: string
+          user_agent?: string | null
+        }
+        Update: {
+          country?: string | null
+          device_type?: string | null
+          ended_at?: string | null
+          id?: string
+          pageviews?: number
+          session_id?: string
+          site_id?: string
+          started_at?: string
+          user_agent?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sessions_site_id_fkey"
+            columns: ["site_id"]
+            isOneToOne: false
+            referencedRelation: "sites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sites: {
+        Row: {
+          created_at: string
+          domain: string
+          id: string
+          name: string
+          settings: Json | null
+          team_id: string
+          tracking_key: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          domain: string
+          id?: string
+          name: string
+          settings?: Json | null
+          team_id: string
+          tracking_key?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          domain?: string
+          id?: string
+          name?: string
+          settings?: Json | null
+          team_id?: string
+          tracking_key?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sites_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_members: {
+        Row: {
+          id: string
+          invited_email: string | null
+          joined_at: string
+          role: Database["public"]["Enums"]["team_role"]
+          team_id: string
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          invited_email?: string | null
+          joined_at?: string
+          role?: Database["public"]["Enums"]["team_role"]
+          team_id: string
+          user_id: string
+        }
+        Update: {
+          id?: string
+          invited_email?: string | null
+          joined_at?: string
+          role?: Database["public"]["Enums"]["team_role"]
+          team_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_members_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      teams: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          owner_user_id: string
+          plan: Database["public"]["Enums"]["plan_type"]
+          slug: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          owner_user_id: string
+          plan?: Database["public"]["Enums"]["plan_type"]
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          owner_user_id?: string
+          plan?: Database["public"]["Enums"]["plan_type"]
+          slug?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_team_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["team_role"]
+          _team_id: string
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_team_member: {
+        Args: { _team_id: string; _user_id: string }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      event_type:
+        | "pageview"
+        | "click"
+        | "form_submit"
+        | "error"
+        | "network"
+        | "custom"
+        | "session_start"
+      plan_type: "free" | "pro" | "team"
+      team_role: "owner" | "admin" | "viewer"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +400,18 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      event_type: [
+        "pageview",
+        "click",
+        "form_submit",
+        "error",
+        "network",
+        "custom",
+        "session_start",
+      ],
+      plan_type: ["free", "pro", "team"],
+      team_role: ["owner", "admin", "viewer"],
+    },
   },
 } as const
