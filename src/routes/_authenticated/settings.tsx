@@ -63,7 +63,7 @@ function SettingsPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-6 md:gap-10">
           <aside>
-            <nav className="flex md:flex-col gap-1">
+            <nav className="flex md:flex-col gap-1 overflow-x-auto -mx-1 px-1 pb-1 md:pb-0 md:overflow-visible">
               <TabButton active={tab === "profile"} onClick={() => setTab("profile")}>
                 Profile
               </TabButton>
