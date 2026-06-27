@@ -29,9 +29,19 @@ function AuthPage() {
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
 
+  function nextDestination(): string {
+    if (typeof window === "undefined") return "/dashboard";
+    const stored = window.sessionStorage.getItem("post_auth_redirect");
+    if (stored && stored.startsWith("/") && !stored.startsWith("//")) {
+      window.sessionStorage.removeItem("post_auth_redirect");
+      return stored;
+    }
+    return "/dashboard";
+  }
+
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => {
-      if (data.user) navigate({ to: "/dashboard" });
+      if (data.user) navigate({ to: nextDestination() });
     });
   }, [navigate]);
 
