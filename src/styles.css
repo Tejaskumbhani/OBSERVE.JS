@@ -102,6 +102,7 @@
   font-family: ui-monospace, monospace;
   font-size: 10px;
   color: rgba(255,255,255,0.85);
+}
 @utility glass-strong {
   background: rgba(10,10,10,0.7);
   backdrop-filter: blur(24px) saturate(160%);
