@@ -124,12 +124,12 @@ function DashboardShell() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:flex md:items-center md:justify-between">
+        <div className="min-w-0">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Dashboard</h1>
           <p className="text-muted text-sm mt-1">Real-time telemetry across your sites.</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <select
             value={activeTeam}
             onChange={(e) => {
@@ -137,7 +137,7 @@ function DashboardShell() {
               setActiveSite(null);
               setActiveTrackingKey(null);
             }}
-            className="rounded-lg border border-input bg-background px-3 py-2 text-sm"
+            className="rounded-lg border border-input bg-surface px-3 py-2 text-sm min-w-0 max-w-[50vw] truncate"
           >
             {teams.map((t) => (
               <option key={t.id} value={t.id}>
