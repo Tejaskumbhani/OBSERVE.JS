@@ -104,7 +104,8 @@ function IntegrationsPage() {
         </div>
       </section>
 
-      <CtaSection />
+      <SocialProof />
+      <FinalCta />
     </PageShell>
   );
 }
