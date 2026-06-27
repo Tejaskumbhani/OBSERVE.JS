@@ -77,7 +77,11 @@ function computeDeltas(events: EnrichedEvent[]): Map<string, SessionDelta> {
   return map;
 }
 
-export async function upsertSessions(siteId: string, events: EnrichedEvent[]): Promise<void> {
+export async function upsertSessions(
+  siteId: string,
+  events: EnrichedEvent[],
+  knownVisitorIds?: Set<string>,
+): Promise<void> {
   const deltas = computeDeltas(events);
   if (deltas.size === 0) return;
 
@@ -93,16 +97,20 @@ export async function upsertSessions(siteId: string, events: EnrichedEvent[]): P
     existingMap.set(row.session_id as string, row);
   }
 
-  // Detect returning visitors in one bulk query.
-  const visitorIds = [...new Set([...deltas.values()].map((d) => d.visitorId))];
-  const { data: knownVisitors } = await supabaseAdmin
-    .from("analytics_visitors" as never)
-    .select("visitor_id")
-    .eq("site_id", siteId as never)
-    .in("visitor_id", visitorIds as never);
-  const knownSet = new Set(
-    ((knownVisitors as Array<{ visitor_id: string }> | null) ?? []).map((r) => r.visitor_id),
-  );
+  // Resolve `is_returning` via caller-provided snapshot, else read on demand.
+  let knownSet = knownVisitorIds;
+  if (!knownSet) {
+    const visitorIds = [...new Set([...deltas.values()].map((d) => d.visitorId))];
+    const { data: knownVisitors } = await supabaseAdmin
+      .from("analytics_visitors" as never)
+      .select("visitor_id")
+      .eq("site_id", siteId as never)
+      .in("visitor_id", visitorIds as never);
+    knownSet = new Set(
+      ((knownVisitors as Array<{ visitor_id: string }> | null) ?? []).map((r) => r.visitor_id),
+    );
+  }
+  const known = knownSet;
 
   const rows = [...deltas.values()].map((d) => {
     const prev = existingMap.get(d.sessionId);
