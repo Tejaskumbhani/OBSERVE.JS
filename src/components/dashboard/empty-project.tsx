@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Boxes, Plus } from "lucide-react";
+import { Boxes, Plus, Code2, Sparkles } from "lucide-react";
 
 export function NoProjectSelected() {
   return (
