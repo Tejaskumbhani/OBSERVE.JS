@@ -250,6 +250,7 @@ function SiteManager({
     const site = await create({ data: { teamId, name, domain } });
     await queryClient.invalidateQueries({ queryKey: ["sites", teamId] });
     setActiveSite(site.id);
+    setActiveTrackingKey(site.tracking_key);
     setName("");
     setDomain("");
   }
@@ -257,7 +258,10 @@ function SiteManager({
   async function handleDelete(id: string) {
     await remove({ data: { siteId: id } });
     await queryClient.invalidateQueries({ queryKey: ["sites", teamId] });
-    if (activeSite === id) setActiveSite(null);
+    if (activeSite === id) {
+      setActiveSite(null);
+      setActiveTrackingKey(null);
+    }
   }
 
   return (
