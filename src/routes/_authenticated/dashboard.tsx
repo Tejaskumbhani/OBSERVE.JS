@@ -15,6 +15,7 @@ import {
 import { useServerFn } from "@tanstack/react-start";
 import { CodeSnippet } from "@/components/code-snippet";
 import { supabase } from "@/integrations/supabase/client";
+import { OnboardingWizard } from "@/components/onboarding-wizard";
 
 const teamsQueryOptions = () =>
   queryOptions({
