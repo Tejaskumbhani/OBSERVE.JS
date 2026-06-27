@@ -136,10 +136,28 @@ function InvitePage() {
                   </p>
                   <Link
                     to="/auth"
-                    search={{ redirect: `/invite/${token}` } as never}
+                    onClick={() => {
+                      window.sessionStorage.setItem(
+                        "post_auth_redirect",
+                        `/invite/${token}`,
+                      );
+                    }}
                     className="block w-full text-center rounded-lg bg-primary px-5 py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90"
                   >
                     Sign in to accept
+                  </Link>
+                  <Link
+                    to="/auth"
+                    search={{ mode: "signup" }}
+                    onClick={() => {
+                      window.sessionStorage.setItem(
+                        "post_auth_redirect",
+                        `/invite/${token}`,
+                      );
+                    }}
+                    className="block w-full text-center text-xs text-muted hover:text-foreground"
+                  >
+                    Or create a new account
                   </Link>
                 </div>
               )}
