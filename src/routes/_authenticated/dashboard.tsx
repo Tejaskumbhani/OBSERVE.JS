@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import {
@@ -14,6 +14,7 @@ import {
 } from "@/lib/dashboard.functions";
 import { useServerFn } from "@tanstack/react-start";
 import { CodeSnippet } from "@/components/code-snippet";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
