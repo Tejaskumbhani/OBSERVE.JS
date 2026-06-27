@@ -27,7 +27,7 @@ When a brand-new user lands on `/dashboard` with no sites yet, show a 3-step wiz
 2. Copy & paste the snippet (with one-click copy).
 3. "Waiting for your first event…" — polls the events table and auto-advances to the live dashboard the moment the first pageview arrives.
 
-## Phase 4 — Team invites
+## Phase 4 — Team invites ✅
 
 - Settings → Team tab: list members, roles, pending invites.
 - "Invite by email" form — creates an `invitations` row with a token, sends an invite email.

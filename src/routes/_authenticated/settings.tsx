@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { TeamSection } from "@/components/team-section";
 
 export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/_authenticated/settings")({
   component: SettingsPage,
 });
 
-type Tab = "profile" | "security";
+type Tab = "profile" | "security" | "team";
 
 function SettingsPage() {
   const [tab, setTab] = useState<Tab>("profile");
@@ -63,11 +64,16 @@ function SettingsPage() {
               <TabButton active={tab === "security"} onClick={() => setTab("security")}>
                 Security
               </TabButton>
+              <TabButton active={tab === "team"} onClick={() => setTab("team")}>
+                Team
+              </TabButton>
             </nav>
           </aside>
 
           <section>
-            {tab === "profile" ? <ProfileSection /> : <SecuritySection />}
+            {tab === "profile" && <ProfileSection />}
+            {tab === "security" && <SecuritySection />}
+            {tab === "team" && <TeamSection />}
           </section>
         </div>
       </main>
