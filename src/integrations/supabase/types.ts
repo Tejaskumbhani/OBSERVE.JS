@@ -14,6 +14,102 @@ export type Database = {
   }
   public: {
     Tables: {
+      agg_daily_browsers: {
+        Row: {
+          browser: string
+          day: string
+          site_id: string
+          visitors: number
+          visits: number
+        }
+        Insert: {
+          browser: string
+          day: string
+          site_id: string
+          visitors?: number
+          visits?: number
+        }
+        Update: {
+          browser?: string
+          day?: string
+          site_id?: string
+          visitors?: number
+          visits?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agg_daily_browsers_site_id_fkey"
+            columns: ["site_id"]
+            isOneToOne: false
+            referencedRelation: "sites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      agg_daily_countries: {
+        Row: {
+          country: string
+          day: string
+          site_id: string
+          visitors: number
+          visits: number
+        }
+        Insert: {
+          country: string
+          day: string
+          site_id: string
+          visitors?: number
+          visits?: number
+        }
+        Update: {
+          country?: string
+          day?: string
+          site_id?: string
+          visitors?: number
+          visits?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agg_daily_countries_site_id_fkey"
+            columns: ["site_id"]
+            isOneToOne: false
+            referencedRelation: "sites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      agg_daily_devices: {
+        Row: {
+          day: string
+          device: string
+          site_id: string
+          visitors: number
+          visits: number
+        }
+        Insert: {
+          day: string
+          device: string
+          site_id: string
+          visitors?: number
+          visits?: number
+        }
+        Update: {
+          day?: string
+          device?: string
+          site_id?: string
+          visitors?: number
+          visits?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agg_daily_devices_site_id_fkey"
+            columns: ["site_id"]
+            isOneToOne: false
+            referencedRelation: "sites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       agg_daily_pageviews: {
         Row: {
           day: string
@@ -46,6 +142,79 @@ export type Database = {
           },
         ]
       }
+      agg_daily_referrers: {
+        Row: {
+          day: string
+          referrer_host: string
+          site_id: string
+          source_type: string
+          visitors: number
+          visits: number
+        }
+        Insert: {
+          day: string
+          referrer_host: string
+          site_id: string
+          source_type?: string
+          visitors?: number
+          visits?: number
+        }
+        Update: {
+          day?: string
+          referrer_host?: string
+          site_id?: string
+          source_type?: string
+          visitors?: number
+          visits?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agg_daily_referrers_site_id_fkey"
+            columns: ["site_id"]
+            isOneToOne: false
+            referencedRelation: "sites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      agg_daily_utm: {
+        Row: {
+          day: string
+          site_id: string
+          utm_campaign: string
+          utm_medium: string
+          utm_source: string
+          visitors: number
+          visits: number
+        }
+        Insert: {
+          day: string
+          site_id: string
+          utm_campaign?: string
+          utm_medium?: string
+          utm_source?: string
+          visitors?: number
+          visits?: number
+        }
+        Update: {
+          day?: string
+          site_id?: string
+          utm_campaign?: string
+          utm_medium?: string
+          utm_source?: string
+          visitors?: number
+          visits?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agg_daily_utm_site_id_fkey"
+            columns: ["site_id"]
+            isOneToOne: false
+            referencedRelation: "sites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       agg_daily_visitors: {
         Row: {
           day: string
@@ -71,6 +240,195 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "agg_daily_visitors_site_id_fkey"
+            columns: ["site_id"]
+            isOneToOne: false
+            referencedRelation: "sites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      agg_hourly_traffic: {
+        Row: {
+          events_count: number
+          hour_ts: string
+          pageviews: number
+          sessions: number
+          site_id: string
+          visitors: number
+        }
+        Insert: {
+          events_count?: number
+          hour_ts: string
+          pageviews?: number
+          sessions?: number
+          site_id: string
+          visitors?: number
+        }
+        Update: {
+          events_count?: number
+          hour_ts?: string
+          pageviews?: number
+          sessions?: number
+          site_id?: string
+          visitors?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agg_hourly_traffic_site_id_fkey"
+            columns: ["site_id"]
+            isOneToOne: false
+            referencedRelation: "sites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      analytics_sessions: {
+        Row: {
+          browser: string | null
+          browser_version: string | null
+          country: string | null
+          device: string | null
+          duration_sec: number
+          ended_at: string | null
+          entry_path: string | null
+          events_count: number
+          exit_path: string | null
+          is_bounce: boolean
+          is_returning: boolean
+          language: string | null
+          last_event_at: string
+          os: string | null
+          pageviews: number
+          referrer: string | null
+          referrer_host: string | null
+          region: string | null
+          session_id: string
+          site_id: string
+          source_type: string | null
+          started_at: string
+          timezone: string | null
+          utm_campaign: string | null
+          utm_content: string | null
+          utm_medium: string | null
+          utm_source: string | null
+          utm_term: string | null
+          visitor_id: string
+        }
+        Insert: {
+          browser?: string | null
+          browser_version?: string | null
+          country?: string | null
+          device?: string | null
+          duration_sec?: number
+          ended_at?: string | null
+          entry_path?: string | null
+          events_count?: number
+          exit_path?: string | null
+          is_bounce?: boolean
+          is_returning?: boolean
+          language?: string | null
+          last_event_at: string
+          os?: string | null
+          pageviews?: number
+          referrer?: string | null
+          referrer_host?: string | null
+          region?: string | null
+          session_id: string
+          site_id: string
+          source_type?: string | null
+          started_at: string
+          timezone?: string | null
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
+          visitor_id: string
+        }
+        Update: {
+          browser?: string | null
+          browser_version?: string | null
+          country?: string | null
+          device?: string | null
+          duration_sec?: number
+          ended_at?: string | null
+          entry_path?: string | null
+          events_count?: number
+          exit_path?: string | null
+          is_bounce?: boolean
+          is_returning?: boolean
+          language?: string | null
+          last_event_at?: string
+          os?: string | null
+          pageviews?: number
+          referrer?: string | null
+          referrer_host?: string | null
+          region?: string | null
+          session_id?: string
+          site_id?: string
+          source_type?: string | null
+          started_at?: string
+          timezone?: string | null
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
+          visitor_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "analytics_sessions_site_id_fkey"
+            columns: ["site_id"]
+            isOneToOne: false
+            referencedRelation: "sites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      analytics_visitors: {
+        Row: {
+          browser: string | null
+          country: string | null
+          device: string | null
+          first_seen: string
+          last_seen: string
+          os: string | null
+          site_id: string
+          total_events: number
+          total_pageviews: number
+          total_sessions: number
+          visitor_id: string
+        }
+        Insert: {
+          browser?: string | null
+          country?: string | null
+          device?: string | null
+          first_seen: string
+          last_seen: string
+          os?: string | null
+          site_id: string
+          total_events?: number
+          total_pageviews?: number
+          total_sessions?: number
+          visitor_id: string
+        }
+        Update: {
+          browser?: string | null
+          country?: string | null
+          device?: string | null
+          first_seen?: string
+          last_seen?: string
+          os?: string | null
+          site_id?: string
+          total_events?: number
+          total_pageviews?: number
+          total_sessions?: number
+          visitor_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "analytics_visitors_site_id_fkey"
             columns: ["site_id"]
             isOneToOne: false
             referencedRelation: "sites"
