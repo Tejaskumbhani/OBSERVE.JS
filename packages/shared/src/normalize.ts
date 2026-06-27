@@ -32,9 +32,9 @@ export function normalizeEvent(input: BaseEvent & { device?: unknown; sdk?: unkn
 
   const legacySdk = input.sdk as { name?: string; version?: string; api?: string } | undefined;
   if (legacySdk && typeof legacySdk === "object") {
-    e.sdkName ??= legacySdk.name;
-    e.sdkVersion ??= legacySdk.version;
-    e.apiVersion ??= legacySdk.api;
+    if (legacySdk.name && !e.sdkName) e.sdkName = legacySdk.name;
+    if (legacySdk.version && !e.sdkVersion) e.sdkVersion = legacySdk.version;
+    if (legacySdk.api && !e.apiVersion) e.apiVersion = legacySdk.api;
   }
 
   e.environment = (e.environment || "production").toLowerCase();
