@@ -228,7 +228,8 @@ function ErrorsPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <AdminShell>
+      <div className="space-y-6">
       <Header />
 
       {/* Top trend strip */}
