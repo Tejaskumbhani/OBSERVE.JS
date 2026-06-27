@@ -230,10 +230,12 @@ function SiteManager({
   teamId,
   activeSite,
   setActiveSite,
+  setActiveTrackingKey,
 }: {
   teamId: string;
   activeSite: string | null;
   setActiveSite: (id: string | null) => void;
+  setActiveTrackingKey: (key: string | null) => void;
 }) {
   const { data: sites } = useSuspenseQuery(sitesQueryOptions(teamId));
   const [name, setName] = useState("");
