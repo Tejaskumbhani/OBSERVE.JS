@@ -32,6 +32,7 @@ import {
   type Project,
   type Range,
 } from "@/components/dashboard/shell";
+import { SiteAnalytics } from "@/components/dashboard/analytics";
 
 /* ============================== Queries ============================== */
 
