@@ -8,6 +8,7 @@ import {
   type Project,
   type Range,
 } from "@/components/dashboard/shell";
+import { NoProjectSelected } from "@/components/dashboard/empty-project";
 
 const WS_KEY = "observe.activeWorkspaceId";
 
