@@ -61,7 +61,7 @@ function InvitePage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground flex items-center justify-center px-6">
-      <div className="w-full max-w-md rounded-2xl border border-border bg-[#0f0f12] p-8">
+      <div className="w-full max-w-md rounded-2xl border border-border bg-card p-8">
         <Link to="/" className="font-mono font-bold tracking-tighter text-xl text-primary block mb-6">
           OBSERVE.JS
         </Link>

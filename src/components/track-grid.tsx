@@ -9,13 +9,13 @@ const DEFAULT_ITEMS: Item[] = [
 
 export function TrackGrid({ items = DEFAULT_ITEMS }: { items?: Item[] }) {
   return (
-    <section className="py-24 bg-[#050507]">
+    <section className="py-24 bg-surface">
       <div className="max-w-7xl mx-auto px-6">
         <div
           className={`grid grid-cols-2 ${items.length > 4 ? "md:grid-cols-4" : "md:grid-cols-4"} gap-px bg-border border border-border overflow-hidden rounded-xl`}
         >
           {items.map((item, i) => (
-            <div key={item.title} className="bg-background p-8 hover:bg-[#0f0f12] transition-colors">
+            <div key={item.title} className="bg-background p-8 hover:bg-card transition-colors">
               <div className="size-10 rounded bg-primary/10 flex items-center justify-center mb-6">
                 <span className="text-primary font-mono text-lg">{String(i + 1).padStart(2, "0")}</span>
               </div>

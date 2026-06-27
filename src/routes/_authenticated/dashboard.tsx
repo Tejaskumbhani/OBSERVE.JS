@@ -244,7 +244,7 @@ function DashboardNav() {
               </svg>
             </button>
             {open && (
-              <div className="absolute right-0 mt-2 w-56 rounded-lg border border-border bg-[#0f0f12] shadow-lg overflow-hidden z-50">
+              <div className="absolute right-0 mt-2 w-56 rounded-lg border border-border bg-card shadow-lg overflow-hidden z-50">
                 <div className="px-4 py-3 border-b border-border">
                   <p className="text-xs text-muted">Signed in as</p>
                   <p className="text-sm font-medium text-foreground truncate">{email}</p>
@@ -273,7 +273,7 @@ function DashboardNav() {
 
 function RangePicker({ value, onChange }: { value: string; onChange: (v: "24h" | "7d" | "30d") => void }) {
   return (
-    <div className="flex p-1 bg-[#0f0f12] border border-border rounded-lg">
+    <div className="flex p-1 bg-card border border-border rounded-lg">
       {(["24h", "7d", "30d"] as const).map((r) => (
         <button
           key={r}
@@ -352,7 +352,7 @@ function SiteManager({
           className={`p-4 rounded-xl border cursor-pointer transition-colors ${
             activeSite === site.id
               ? "border-primary bg-primary/5"
-              : "border-border bg-[#0f0f12]/40 hover:bg-accent"
+              : "border-border bg-card/40 hover:bg-accent"
           }`}
         >
           <div className="flex items-start justify-between">
@@ -374,7 +374,7 @@ function SiteManager({
       ))}
       <form
         onSubmit={handleCreate}
-        className="p-4 rounded-xl border border-dashed border-border bg-[#0f0f12]/20 space-y-3"
+        className="p-4 rounded-xl border border-dashed border-border bg-card/20 space-y-3"
       >
         <div className="text-sm font-medium text-muted">Add site</div>
         <input
@@ -425,7 +425,7 @@ function SiteDashboard({
       </div>
 
       <div className="grid lg:grid-cols-2 gap-6">
-        <div className="p-6 rounded-xl border border-border bg-[#0f0f12]/40">
+        <div className="p-6 rounded-xl border border-border bg-card/40">
           <h3 className="font-semibold mb-4">Live event stream</h3>
           <div className="space-y-2 max-h-96 overflow-auto">
             {(events || []).length === 0 ? (
@@ -444,7 +444,7 @@ function SiteDashboard({
           </div>
         </div>
 
-        <div className="p-6 rounded-xl border border-border bg-[#0f0f12]/40">
+        <div className="p-6 rounded-xl border border-border bg-card/40">
           <h3 className="font-semibold mb-4">Install snippet</h3>
           <CodeSnippet filename="index.html">
             <span className="text-muted">{"<script>"}</span>
@@ -463,7 +463,7 @@ function SiteDashboard({
       </div>
 
       <div className="grid lg:grid-cols-2 gap-6">
-        <div className="p-6 rounded-xl border border-border bg-[#0f0f12]/40">
+        <div className="p-6 rounded-xl border border-border bg-card/40">
           <h3 className="font-semibold mb-4">Click heatmap</h3>
           <div className="space-y-2 max-h-80 overflow-auto">
             {(heatmap || []).length === 0 ? (
@@ -479,7 +479,7 @@ function SiteDashboard({
           </div>
         </div>
 
-        <div className="p-6 rounded-xl border border-border bg-[#0f0f12]/40">
+        <div className="p-6 rounded-xl border border-border bg-card/40">
           <h3 className="font-semibold mb-4">JS errors</h3>
           <div className="space-y-3 max-h-80 overflow-auto">
             {(errors || []).length === 0 ? (
@@ -498,7 +498,7 @@ function SiteDashboard({
         </div>
       </div>
 
-      <div className="p-6 rounded-xl border border-border bg-[#0f0f12]/40">
+      <div className="p-6 rounded-xl border border-border bg-card/40">
         <h3 className="font-semibold mb-4">Network requests</h3>
         <div className="space-y-2 max-h-80 overflow-auto">
           {(network || []).length === 0 ? (
@@ -526,7 +526,7 @@ function SiteDashboard({
 
 function StatCard({ label, value }: { label: string; value: number | string }) {
   return (
-    <div className="p-5 rounded-xl border border-border bg-[#0f0f12]/40">
+    <div className="p-5 rounded-xl border border-border bg-card/40">
       <div className="text-sm text-muted">{label}</div>
       <div className="text-3xl font-bold mt-2">{value}</div>
     </div>

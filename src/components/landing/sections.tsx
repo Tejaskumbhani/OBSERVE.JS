@@ -13,7 +13,7 @@ const LOGOS = ["Vercel", "Linear", "Stripe", "Supabase", "Raycast", "Clerk", "Lo
 
 export function SocialProof() {
   return (
-    <section className="relative border-y border-border bg-[#06091a]">
+    <section className="relative border-y border-border bg-surface">
       <div className="max-w-7xl mx-auto px-6 py-20">
         <p className="text-center text-[11px] uppercase tracking-[0.22em] text-muted font-medium">
           Trusted by growing engineering teams

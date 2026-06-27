@@ -90,12 +90,12 @@ function IntegrationsPage() {
         </div>
       </section>
 
-      <section className="py-24 px-6 bg-[#050507] border-y border-border">
+      <section className="py-24 px-6 bg-surface border-y border-border">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl font-bold tracking-tight mb-12">Native SDKs & plugins.</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border rounded-xl overflow-hidden">
             {PLATFORMS.map((p) => (
-              <div key={p.name} className="bg-background p-6 hover:bg-[#0f0f12] transition-colors">
+              <div key={p.name} className="bg-background p-6 hover:bg-card transition-colors">
                 <div className="font-mono text-primary text-sm mb-2">{p.name.toUpperCase()}</div>
                 <p className="text-sm text-muted leading-relaxed">{p.note}</p>
               </div>
