@@ -12,13 +12,17 @@ export const Route = createFileRoute("/auth")({
       { property: "og:description", content: "Sign in to your Observe.js dashboard." },
     ],
   }),
+  validateSearch: (search: Record<string, unknown>) => ({
+    mode: search.mode === "signup" ? ("signup" as const) : ("signin" as const),
+  }),
   ssr: false,
   component: AuthPage,
 });
 
 function AuthPage() {
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const search = Route.useSearch();
+  const [mode, setMode] = useState<"signin" | "signup">(search.mode);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -38,15 +42,24 @@ function AuthPage() {
     setMessage(null);
 
     if (mode === "signup") {
-      const { error: signUpError } = await supabase.auth.signUp({
+      const { data, error: signUpError } = await supabase.auth.signUp({
         email,
         password,
         options: { emailRedirectTo: window.location.origin },
       });
       if (signUpError) {
         setError(signUpError.message);
+      } else if (data.session) {
+        navigate({ to: "/dashboard" });
       } else {
-        setMessage("Check your email for a confirmation link.");
+        // Try immediate sign-in (auto-confirm is enabled)
+        const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
+        if (signInError) {
+          setMessage("Account created. You can now sign in.");
+          setMode("signin");
+        } else {
+          navigate({ to: "/dashboard" });
+        }
       }
     } else {
       const { error: signInError } = await supabase.auth.signInWithPassword({
