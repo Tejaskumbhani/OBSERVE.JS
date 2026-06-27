@@ -14,7 +14,7 @@ export const Route = createFileRoute("/_authenticated/settings")({
   component: SettingsPage,
 });
 
-type Tab = "profile" | "security";
+type Tab = "profile" | "security" | "team";
 
 function SettingsPage() {
   const [tab, setTab] = useState<Tab>("profile");
