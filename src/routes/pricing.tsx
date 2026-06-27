@@ -140,6 +140,8 @@ function PricingPage() {
           </p>
         </div>
       </section>
+      <Faq />
+      <FinalCta />
     </PageShell>
   );
 }
