@@ -8,6 +8,7 @@ import {
   type Project,
   type Range,
 } from "@/components/dashboard/shell";
+import { NoProjectSelected } from "@/components/dashboard/empty-project";
 
 const WS_KEY = "observe.activeWorkspaceId";
 
@@ -19,15 +20,21 @@ const sitesQ = (teamId: string) =>
     queryFn: () => getTeamSites({ data: { teamId } }),
   });
 
-export function AdminShell({ children }: { children: ReactNode }) {
+export function AdminShell({
+  children,
+  requireProject = true,
+}: {
+  children: ReactNode;
+  requireProject?: boolean;
+}) {
   return (
     <Suspense fallback={<ShellFallback />}>
-      <Inner>{children}</Inner>
+      <Inner requireProject={requireProject}>{children}</Inner>
     </Suspense>
   );
 }
 
-function Inner({ children }: { children: ReactNode }) {
+function Inner({ children, requireProject }: { children: ReactNode; requireProject: boolean }) {
   const { data: teams } = useSuspenseQuery(teamsQ());
   const navigate = useNavigate();
   const [activeTeam, setActiveTeam] = useState(() => {
@@ -67,6 +74,7 @@ function Inner({ children }: { children: ReactNode }) {
         setRange={setRange}
         activeSite={activeSite}
         setActiveSite={setActiveSite}
+        requireProject={requireProject}
       >
         {children}
       </WithSites>
@@ -84,6 +92,7 @@ function WithSites({
   setRange,
   activeSite,
   setActiveSite,
+  requireProject,
   children,
 }: {
   workspaces: Array<{ id: string; name: string; role: string; plan: string | null }>;
@@ -95,6 +104,7 @@ function WithSites({
   setRange: (r: Range) => void;
   activeSite: string | null;
   setActiveSite: (id: string | null) => void;
+  requireProject: boolean;
   children: ReactNode;
 }) {
   const navigate = useNavigate();
@@ -120,13 +130,13 @@ function WithSites({
       projects={projects}
       activeProject={activeProject}
       onSelectProject={(id) => setActiveSite(id)}
-      onCreateProject={() => navigate({ to: "/dashboard" })}
+      onCreateProject={() => navigate({ to: "/workspace/projects" })}
       env={env}
       onEnvChange={setEnv}
       range={range}
       onRangeChange={setRange}
     >
-      {children}
+      {requireProject && !activeProject ? <NoProjectSelected /> : children}
     </DashboardChrome>
   );
 }
