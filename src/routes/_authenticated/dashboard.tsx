@@ -265,7 +265,10 @@ function SiteManager({
       {(sites || []).map((site) => (
         <div
           key={site.id}
-          onClick={() => setActiveSite(site.id)}
+          onClick={() => {
+            setActiveSite(site.id);
+            setActiveTrackingKey(site.tracking_key);
+          }}
           className={`p-4 rounded-xl border cursor-pointer transition-colors ${
             activeSite === site.id
               ? "border-primary bg-primary/5"
