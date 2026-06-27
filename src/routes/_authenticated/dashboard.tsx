@@ -14,7 +14,7 @@ import {
   deleteSite,
 } from "@/lib/dashboard.functions";
 import { useServerFn } from "@tanstack/react-start";
-import { CodeSnippet } from "@/components/code-snippet";
+
 import { OnboardingWizard } from "@/components/onboarding-wizard";
 import {
   DashboardChrome,
