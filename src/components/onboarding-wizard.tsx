@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { createSite, getRecentEvents } from "@/lib/dashboard.functions";
 import { CodeSnippet } from "@/components/code-snippet";
@@ -22,7 +22,6 @@ export function OnboardingWizard({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const create = useServerFn(createSite);
-  const queryClient = useQueryClient();
 
   async function handleCreate(e: React.FormEvent) {
     e.preventDefault();
@@ -33,7 +32,8 @@ export function OnboardingWizard({
       const site = await create({ data: { teamId, name, domain } });
       setSiteId(site.id);
       setTrackingKey(site.tracking_key);
-      await queryClient.invalidateQueries({ queryKey: ["sites", teamId] });
+      // Do NOT invalidate the sites query here — that would re-render the parent
+      // and unmount the wizard. Parent refetches on completion.
       setStep(2);
     } catch (err: any) {
       setError(err.message ?? "Could not create site.");
