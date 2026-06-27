@@ -61,7 +61,7 @@ function SettingsPage() {
           <p className="mt-1 text-sm text-muted">Manage your profile and account security.</p>
         </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-6 md:gap-10">
           <aside>
             <nav className="flex md:flex-col gap-1">
               <TabButton active={tab === "profile"} onClick={() => setTab("profile")}>
