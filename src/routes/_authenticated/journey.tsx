@@ -117,25 +117,16 @@ function JourneyPage() {
   const seg = SEGMENTS.find((s) => s.id === segment)!;
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div
-        aria-hidden
-        className="pointer-events-none fixed inset-0 -z-10"
-        style={{
-          background:
-            "radial-gradient(900px 480px at 12% 0%, rgba(99,102,241,0.10), transparent 60%), radial-gradient(700px 360px at 90% 0%, rgba(244,114,182,0.06), transparent 60%)",
-        }}
-      />
+    <AdminShell>
+      <div className="space-y-6">
+        <Header
+          segment={segment}
+          setSegment={setSegment}
+          range={range}
+          setRange={setRange}
+          seg={seg}
+        />
 
-      <Header
-        segment={segment}
-        setSegment={setSegment}
-        range={range}
-        setRange={setRange}
-        seg={seg}
-      />
-
-      <main className="mx-auto max-w-[1500px] px-6 py-6 space-y-6">
         <OverviewStrip />
         <TimelineSection />
 
@@ -165,8 +156,8 @@ function JourneyPage() {
           <FeatureAdoptionCard />
           <ComparisonCard />
         </div>
-      </main>
-    </div>
+      </div>
+    </AdminShell>
   );
 }
 
