@@ -60,7 +60,7 @@ function AuthPage() {
       if (signUpError) {
         setError(signUpError.message);
       } else if (data.session) {
-        navigate({ to: "/dashboard" });
+        navigate({ to: nextDestination() });
       } else {
         // Try immediate sign-in (auto-confirm is enabled)
         const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
@@ -68,7 +68,7 @@ function AuthPage() {
           setMessage("Account created. You can now sign in.");
           setMode("signin");
         } else {
-          navigate({ to: "/dashboard" });
+          navigate({ to: nextDestination() });
         }
       }
     } else {
@@ -79,7 +79,7 @@ function AuthPage() {
       if (signInError) {
         setError(signInError.message);
       } else {
-        navigate({ to: "/dashboard" });
+        navigate({ to: nextDestination() });
       }
     }
     setLoading(false);
@@ -96,7 +96,7 @@ function AuthPage() {
       setLoading(false);
     }
     if (!result.redirected && !result.error) {
-      navigate({ to: "/dashboard" });
+      navigate({ to: nextDestination() });
     }
   }
 
