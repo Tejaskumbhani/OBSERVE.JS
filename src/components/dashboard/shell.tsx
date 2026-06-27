@@ -129,8 +129,9 @@ const NAV: Array<{
     group: "Intelligence",
     items: [
       { label: "Session replay", to: "/replay", icon: Compass },
-      { label: "Funnels", icon: LineChart, soon: true },
+      { label: "User journey", to: "/journey", icon: LineChart },
       { label: "AI insights", icon: Sparkles, soon: true },
+
     ],
   },
   {
