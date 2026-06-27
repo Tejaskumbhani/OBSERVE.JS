@@ -15,6 +15,7 @@ import {
 import { useServerFn } from "@tanstack/react-start";
 import { CodeSnippet } from "@/components/code-snippet";
 import { supabase } from "@/integrations/supabase/client";
+import { OnboardingWizard } from "@/components/onboarding-wizard";
 
 const teamsQueryOptions = () =>
   queryOptions({
@@ -324,6 +325,18 @@ function SiteManager({
       setActiveSite(null);
       setActiveTrackingKey(null);
     }
+  }
+
+  if ((sites || []).length === 0) {
+    return (
+      <OnboardingWizard
+        teamId={teamId}
+        onComplete={(id, key) => {
+          setActiveSite(id);
+          setActiveTrackingKey(key);
+        }}
+      />
+    );
   }
 
   return (

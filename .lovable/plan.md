@@ -20,7 +20,7 @@ New protected route `/settings` with three sections:
 
 Add a user menu (avatar + dropdown) in the dashboard header linking to Settings and Sign out, replacing the bare "Sign out" button.
 
-## Phase 3 — First-run onboarding
+## Phase 3 — First-run onboarding ✅
 
 When a brand-new user lands on `/dashboard` with no sites yet, show a 3-step wizard instead of the empty state:
 1. Name your site → creates the site row, surfaces the tracking key.
