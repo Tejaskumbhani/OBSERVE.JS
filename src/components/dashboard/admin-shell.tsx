@@ -33,7 +33,7 @@ export function AdminShell({
   );
 }
 
-function Inner({ children }: { children: ReactNode }) {
+function Inner({ children, requireProject }: { children: ReactNode; requireProject: boolean }) {
   const { data: teams } = useSuspenseQuery(teamsQ());
   const navigate = useNavigate();
   const [activeTeam, setActiveTeam] = useState(() => {
@@ -73,6 +73,7 @@ function Inner({ children }: { children: ReactNode }) {
         setRange={setRange}
         activeSite={activeSite}
         setActiveSite={setActiveSite}
+        requireProject={requireProject}
       >
         {children}
       </WithSites>
