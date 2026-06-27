@@ -275,6 +275,7 @@ function ReplayPage() {
         />
       </div>
     </div>
+    </AdminShell>
   );
 }
 
