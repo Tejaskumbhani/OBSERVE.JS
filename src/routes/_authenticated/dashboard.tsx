@@ -371,7 +371,7 @@ function SiteDashboard({
             {"\n  "}
             <span className="text-primary">window</span>
             {".__OBSERVE_ID = "}
-            <span className="text-amber-400">{`'${siteId}'`}</span>
+            <span className="text-amber-400">{`'${trackingKey || siteId}'`}</span>
             {";\n  "}
             <span className="text-primary">import</span>
             {"("}
