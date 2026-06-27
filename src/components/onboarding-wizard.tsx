@@ -33,7 +33,8 @@ export function OnboardingWizard({
       const site = await create({ data: { teamId, name, domain } });
       setSiteId(site.id);
       setTrackingKey(site.tracking_key);
-      await queryClient.invalidateQueries({ queryKey: ["sites", teamId] });
+      // Do NOT invalidate the sites query here — that would re-render the parent
+      // and unmount the wizard. Parent refetches on completion.
       setStep(2);
     } catch (err: any) {
       setError(err.message ?? "Could not create site.");
