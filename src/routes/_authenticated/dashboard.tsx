@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
-import { useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
+import { useState, Suspense } from "react";
+import { useSuspenseQuery, useQueryClient, queryOptions } from "@tanstack/react-query";
 import {
   getUserTeams,
   getTeamSites,
@@ -16,6 +16,48 @@ import { useServerFn } from "@tanstack/react-start";
 import { CodeSnippet } from "@/components/code-snippet";
 import { supabase } from "@/integrations/supabase/client";
 
+const teamsQueryOptions = () =>
+  queryOptions({
+    queryKey: ["teams"],
+    queryFn: () => getUserTeams(),
+  });
+
+const sitesQueryOptions = (teamId: string) =>
+  queryOptions({
+    queryKey: ["sites", teamId],
+    queryFn: () => getTeamSites({ data: { teamId } }),
+  });
+
+const statsQueryOptions = (siteId: string, range: "24h" | "7d" | "30d") =>
+  queryOptions({
+    queryKey: ["stats", siteId, range],
+    queryFn: () => getSiteStats({ data: { siteId, range } }),
+  });
+
+const eventsQueryOptions = (siteId: string) =>
+  queryOptions({
+    queryKey: ["events", siteId],
+    queryFn: () => getRecentEvents({ data: { siteId, limit: 50 } }),
+  });
+
+const heatmapQueryOptions = (siteId: string, range: "24h" | "7d" | "30d") =>
+  queryOptions({
+    queryKey: ["heatmap", siteId, range],
+    queryFn: () => getClickHeatmap({ data: { siteId, range } }),
+  });
+
+const errorsQueryOptions = (siteId: string, range: "24h" | "7d" | "30d") =>
+  queryOptions({
+    queryKey: ["errors", siteId, range],
+    queryFn: () => getErrorFeed({ data: { siteId, range } }),
+  });
+
+const networkQueryOptions = (siteId: string, range: "24h" | "7d" | "30d") =>
+  queryOptions({
+    queryKey: ["network", siteId, range],
+    queryFn: () => getNetworkLog({ data: { siteId, range } }),
+  });
+
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
     meta: [
@@ -23,46 +65,102 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
       { name: "description", content: "View real-time user interaction data for your sites." },
     ],
   }),
+  loader: async ({ context }) => {
+    await context.queryClient.ensureQueryData(teamsQueryOptions());
+  },
+  pendingComponent: DashboardSkeleton,
   component: DashboardPage,
   errorComponent: ({ error, reset }) => (
     <div className="p-10 text-center">
       <p className="text-destructive">{error.message}</p>
-      <button onClick={reset} className="mt-4 text-primary underline">Retry</button>
+      <button onClick={reset} className="mt-4 text-primary underline">
+        Retry
+      </button>
     </div>
   ),
+  notFoundComponent: () => <div className="p-10 text-center">Dashboard not found.</div>,
 });
 
 function DashboardPage() {
-  const fetchTeams = useServerFn(getUserTeams);
-  const { data: teams } = useSuspenseQuery({
-    queryKey: ["teams"],
-    queryFn: () => fetchTeams(),
-  });
-
-  const [activeTeam, setActiveTeam] = useState(teams[0]?.id || "");
-  const [activeSite, setActiveSite] = useState<string | null>(null);
-  const [range, setRange] = useState<"24h" | "7d" | "30d">("24h");
-
   return (
     <div className="min-h-screen bg-background text-foreground">
       <DashboardNav />
       <main className="p-6">
         <div className="max-w-7xl mx-auto">
-          {teams.length === 0 ? (
-            <EmptyState message="You are not a member of any team yet." />
-          ) : (
-            <DashboardContent
-              teams={teams}
-              activeTeam={activeTeam}
-              setActiveTeam={setActiveTeam}
-              activeSite={activeSite}
-              setActiveSite={setActiveSite}
-              range={range}
-              setRange={setRange}
-            />
-          )}
+          <Suspense fallback={<DashboardSkeleton />}>
+            <DashboardShell />
+          </Suspense>
         </div>
       </main>
+    </div>
+  );
+}
+
+function DashboardSkeleton() {
+  return (
+    <div className="space-y-8 animate-pulse">
+      <div className="h-8 w-48 bg-border rounded" />
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {[...Array(4)].map((_, i) => (
+          <div key={i} className="h-24 bg-border rounded-xl" />
+        ))}
+      </div>
+      <div className="h-96 bg-border rounded-xl" />
+    </div>
+  );
+}
+
+function DashboardShell() {
+  const { data: teams } = useSuspenseQuery(teamsQueryOptions());
+  const [activeTeam, setActiveTeam] = useState(teams[0]?.id || "");
+  const [activeSite, setActiveSite] = useState<string | null>(null);
+  const [range, setRange] = useState<"24h" | "7d" | "30d">("24h");
+
+  if (teams.length === 0) {
+    return <EmptyState message="You are not a member of any team yet." />;
+  }
+
+  return (
+    <div className="space-y-8">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
+          <p className="text-muted text-sm mt-1">Real-time telemetry across your sites.</p>
+        </div>
+        <div className="flex items-center gap-3">
+          <select
+            value={activeTeam}
+            onChange={(e) => {
+              setActiveTeam(e.target.value);
+              setActiveSite(null);
+            }}
+            className="rounded-lg border border-input bg-background px-3 py-2 text-sm"
+          >
+            {teams.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.name}
+              </option>
+            ))}
+          </select>
+          <RangePicker value={range} onChange={setRange} />
+        </div>
+      </div>
+
+      <Suspense fallback={<DashboardSkeleton />}>
+        <SiteManager
+          teamId={activeTeam}
+          activeSite={activeSite}
+          setActiveSite={setActiveSite}
+        />
+      </Suspense>
+
+      {activeSite ? (
+        <Suspense fallback={<DashboardSkeleton />}>
+          <SiteDashboard siteId={activeSite} range={range} />
+        </Suspense>
+      ) : (
+        <EmptyState message="Select or add a site to start tracking." />
+      )}
     </div>
   );
 }
@@ -103,75 +201,6 @@ function DashboardNav() {
   );
 }
 
-function DashboardContent({
-  teams,
-  activeTeam,
-  setActiveTeam,
-  activeSite,
-  setActiveSite,
-  range,
-  setRange,
-}: {
-  teams: any[];
-  activeTeam: string;
-  setActiveTeam: (id: string) => void;
-  activeSite: string | null;
-  setActiveSite: (id: string | null) => void;
-  range: "24h" | "7d" | "30d";
-  setRange: (r: "24h" | "7d" | "30d") => void;
-}) {
-  const fetchSites = useServerFn(getTeamSites);
-  const { data: sites } = useSuspenseQuery({
-    queryKey: ["sites", activeTeam],
-    queryFn: () => fetchSites({ data: { teamId: activeTeam } }),
-  });
-
-  return (
-    <div className="space-y-8">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
-          <p className="text-muted text-sm mt-1">Real-time telemetry across your sites.</p>
-        </div>
-        <div className="flex items-center gap-3">
-          <select
-            value={activeTeam}
-            onChange={(e) => {
-              setActiveTeam(e.target.value);
-              setActiveSite(null);
-            }}
-            className="rounded-lg border border-input bg-background px-3 py-2 text-sm"
-          >
-            {teams.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.name}
-              </option>
-            ))}
-          </select>
-          <RangePicker value={range} onChange={setRange} />
-        </div>
-      </div>
-
-      <SiteList
-        sites={sites || []}
-        activeSite={activeSite}
-        setActiveSite={setActiveSite}
-        teamId={activeTeam}
-        onCreate={(site) => setActiveSite(site.id)}
-        onDelete={(id) => {
-          if (activeSite === id) setActiveSite(null);
-        }}
-      />
-
-      {activeSite ? (
-        <SiteDashboard siteId={activeSite} range={range} />
-      ) : (
-        <EmptyState message="Select or add a site to start tracking." />
-      )}
-    </div>
-  );
-}
-
 function RangePicker({ value, onChange }: { value: string; onChange: (v: "24h" | "7d" | "30d") => void }) {
   return (
     <div className="flex p-1 bg-[#0f0f12] border border-border rounded-lg">
@@ -179,7 +208,9 @@ function RangePicker({ value, onChange }: { value: string; onChange: (v: "24h" |
         <button
           key={r}
           onClick={() => onChange(r)}
-          className={`px-3 py-1.5 text-xs font-medium rounded-md ${value === r ? "bg-border text-foreground" : "text-muted"}`}
+          className={`px-3 py-1.5 text-xs font-medium rounded-md ${
+            value === r ? "bg-border text-foreground" : "text-muted"
+          }`}
         >
           {r === "24h" ? "24 hours" : r === "7d" ? "7 days" : "30 days"}
         </button>
@@ -188,43 +219,48 @@ function RangePicker({ value, onChange }: { value: string; onChange: (v: "24h" |
   );
 }
 
-function SiteList({
-  sites,
+function SiteManager({
+  teamId,
   activeSite,
   setActiveSite,
-  teamId,
-  onCreate,
-  onDelete,
 }: {
-  sites: any[];
-  activeSite: string | null;
-  setActiveSite: (id: string) => void;
   teamId: string;
-  onCreate: (site: any) => void;
-  onDelete: (id: string) => void;
+  activeSite: string | null;
+  setActiveSite: (id: string | null) => void;
 }) {
+  const { data: sites } = useSuspenseQuery(sitesQueryOptions(teamId));
   const [name, setName] = useState("");
   const [domain, setDomain] = useState("");
   const create = useServerFn(createSite);
   const remove = useServerFn(deleteSite);
+  const queryClient = useQueryClient();
 
   async function handleCreate(e: React.FormEvent) {
     e.preventDefault();
     if (!name || !domain) return;
     const site = await create({ data: { teamId, name, domain } });
-    onCreate(site);
+    await queryClient.invalidateQueries({ queryKey: ["sites", teamId] });
+    setActiveSite(site.id);
     setName("");
     setDomain("");
   }
 
+  async function handleDelete(id: string) {
+    await remove({ data: { siteId: id } });
+    await queryClient.invalidateQueries({ queryKey: ["sites", teamId] });
+    if (activeSite === id) setActiveSite(null);
+  }
+
   return (
     <div className="grid md:grid-cols-3 gap-4">
-      {sites.map((site) => (
+      {(sites || []).map((site) => (
         <div
           key={site.id}
           onClick={() => setActiveSite(site.id)}
           className={`p-4 rounded-xl border cursor-pointer transition-colors ${
-            activeSite === site.id ? "border-primary bg-primary/5" : "border-border bg-[#0f0f12]/40 hover:bg-accent"
+            activeSite === site.id
+              ? "border-primary bg-primary/5"
+              : "border-border bg-[#0f0f12]/40 hover:bg-accent"
           }`}
         >
           <div className="flex items-start justify-between">
@@ -235,7 +271,7 @@ function SiteList({
             <button
               onClick={(e) => {
                 e.stopPropagation();
-                remove({ data: { siteId: site.id } }).then(() => onDelete(site.id));
+                handleDelete(site.id);
               }}
               className="text-xs text-muted hover:text-destructive"
             >
@@ -244,7 +280,10 @@ function SiteList({
           </div>
         </div>
       ))}
-      <form onSubmit={handleCreate} className="p-4 rounded-xl border border-dashed border-border bg-[#0f0f12]/20 space-y-3">
+      <form
+        onSubmit={handleCreate}
+        className="p-4 rounded-xl border border-dashed border-border bg-[#0f0f12]/20 space-y-3"
+      >
         <div className="text-sm font-medium text-muted">Add site</div>
         <input
           placeholder="Site name"
@@ -270,34 +309,11 @@ function SiteList({
 }
 
 function SiteDashboard({ siteId, range }: { siteId: string; range: "24h" | "7d" | "30d" }) {
-  const fetchStats = useServerFn(getSiteStats);
-  const fetchEvents = useServerFn(getRecentEvents);
-  const fetchHeatmap = useServerFn(getClickHeatmap);
-  const fetchErrors = useServerFn(getErrorFeed);
-  const fetchNetwork = useServerFn(getNetworkLog);
-
-  const { data: stats } = useSuspenseQuery({
-    queryKey: ["stats", siteId, range],
-    queryFn: () => fetchStats({ data: { siteId, range } }),
-  });
-  const { data: events } = useSuspenseQuery({
-    queryKey: ["events", siteId],
-    queryFn: () => fetchEvents({ data: { siteId, limit: 50 } }),
-  });
-  const { data: heatmap } = useSuspenseQuery({
-    queryKey: ["heatmap", siteId, range],
-    queryFn: () => fetchHeatmap({ data: { siteId, range } }),
-  });
-  const { data: errors } = useSuspenseQuery({
-    queryKey: ["errors", siteId, range],
-    queryFn: () => fetchErrors({ data: { siteId, range } }),
-  });
-  const { data: network } = useSuspenseQuery({
-    queryKey: ["network", siteId, range],
-    queryFn: () => fetchNetwork({ data: { siteId, range } }),
-  });
-
-  const activeSite = (stats as any)?.site || { tracking_key: "", domain: "" };
+  const { data: stats } = useSuspenseQuery(statsQueryOptions(siteId, range));
+  const { data: events } = useSuspenseQuery(eventsQueryOptions(siteId));
+  const { data: heatmap } = useSuspenseQuery(heatmapQueryOptions(siteId, range));
+  const { data: errors } = useSuspenseQuery(errorsQueryOptions(siteId, range));
+  const { data: network } = useSuspenseQuery(networkQueryOptions(siteId, range));
 
   return (
     <div className="space-y-8">
@@ -335,7 +351,7 @@ function SiteDashboard({ siteId, range }: { siteId: string; range: "24h" | "7d" 
             {"\n  "}
             <span className="text-primary">window</span>
             {".__OBSERVE_ID = "}
-            <span className="text-amber-400">{`'${activeSite.tracking_key || "..."}'`}</span>
+            <span className="text-amber-400">{`'${siteId}'`}</span>
             {";\n  "}
             <span className="text-primary">import</span>
             {"("}
