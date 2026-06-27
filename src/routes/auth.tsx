@@ -12,6 +12,7 @@ export const Route = createFileRoute("/auth")({
       { property: "og:description", content: "Sign in to your Observe.js dashboard." },
     ],
   }),
+  ssr: false,
   component: AuthPage,
 });
 
