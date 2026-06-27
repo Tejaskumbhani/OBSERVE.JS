@@ -320,7 +320,15 @@ function SiteManager({
   );
 }
 
-function SiteDashboard({ siteId, range }: { siteId: string; range: "24h" | "7d" | "30d" }) {
+function SiteDashboard({
+  siteId,
+  trackingKey,
+  range,
+}: {
+  siteId: string;
+  trackingKey: string | null;
+  range: "24h" | "7d" | "30d";
+}) {
   const { data: stats } = useSuspenseQuery(statsQueryOptions(siteId, range));
   const { data: events } = useSuspenseQuery(eventsQueryOptions(siteId));
   const { data: heatmap } = useSuspenseQuery(heatmapQueryOptions(siteId, range));
