@@ -80,6 +80,7 @@ function FeaturesPage() {
         title="Every signal that matters. Auto-captured."
         subtitle="Stop tagging every event by hand. Observe.js captures the full picture out of the box — and you decide what to keep."
       />
+      <SocialProof />
       <section className="py-24 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border rounded-xl overflow-hidden">
@@ -97,7 +98,8 @@ function FeaturesPage() {
           </div>
         </div>
       </section>
-      <CtaSection />
+      <Faq />
+      <FinalCta />
     </PageShell>
   );
 }
