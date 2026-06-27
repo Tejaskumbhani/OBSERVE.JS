@@ -114,6 +114,7 @@ function DashboardShell() {
   const { data: teams } = useSuspenseQuery(teamsQueryOptions());
   const [activeTeam, setActiveTeam] = useState(teams[0]?.id || "");
   const [activeSite, setActiveSite] = useState<string | null>(null);
+  const [activeTrackingKey, setActiveTrackingKey] = useState<string | null>(null);
   const [range, setRange] = useState<"24h" | "7d" | "30d">("24h");
 
   if (teams.length === 0) {
@@ -133,6 +134,7 @@ function DashboardShell() {
             onChange={(e) => {
               setActiveTeam(e.target.value);
               setActiveSite(null);
+              setActiveTrackingKey(null);
             }}
             className="rounded-lg border border-input bg-background px-3 py-2 text-sm"
           >
@@ -151,12 +153,17 @@ function DashboardShell() {
           teamId={activeTeam}
           activeSite={activeSite}
           setActiveSite={setActiveSite}
+          setActiveTrackingKey={setActiveTrackingKey}
         />
       </Suspense>
 
       {activeSite ? (
         <Suspense fallback={<DashboardSkeleton />}>
-          <SiteDashboard siteId={activeSite} range={range} />
+          <SiteDashboard
+            siteId={activeSite}
+            trackingKey={activeTrackingKey}
+            range={range}
+          />
         </Suspense>
       ) : (
         <EmptyState message="Select or add a site to start tracking." />
@@ -223,10 +230,12 @@ function SiteManager({
   teamId,
   activeSite,
   setActiveSite,
+  setActiveTrackingKey,
 }: {
   teamId: string;
   activeSite: string | null;
   setActiveSite: (id: string | null) => void;
+  setActiveTrackingKey: (key: string | null) => void;
 }) {
   const { data: sites } = useSuspenseQuery(sitesQueryOptions(teamId));
   const [name, setName] = useState("");
@@ -241,6 +250,7 @@ function SiteManager({
     const site = await create({ data: { teamId, name, domain } });
     await queryClient.invalidateQueries({ queryKey: ["sites", teamId] });
     setActiveSite(site.id);
+    setActiveTrackingKey(site.tracking_key);
     setName("");
     setDomain("");
   }
@@ -248,7 +258,10 @@ function SiteManager({
   async function handleDelete(id: string) {
     await remove({ data: { siteId: id } });
     await queryClient.invalidateQueries({ queryKey: ["sites", teamId] });
-    if (activeSite === id) setActiveSite(null);
+    if (activeSite === id) {
+      setActiveSite(null);
+      setActiveTrackingKey(null);
+    }
   }
 
   return (
@@ -256,7 +269,10 @@ function SiteManager({
       {(sites || []).map((site) => (
         <div
           key={site.id}
-          onClick={() => setActiveSite(site.id)}
+          onClick={() => {
+            setActiveSite(site.id);
+            setActiveTrackingKey(site.tracking_key);
+          }}
           className={`p-4 rounded-xl border cursor-pointer transition-colors ${
             activeSite === site.id
               ? "border-primary bg-primary/5"
@@ -308,7 +324,15 @@ function SiteManager({
   );
 }
 
-function SiteDashboard({ siteId, range }: { siteId: string; range: "24h" | "7d" | "30d" }) {
+function SiteDashboard({
+  siteId,
+  trackingKey,
+  range,
+}: {
+  siteId: string;
+  trackingKey: string | null;
+  range: "24h" | "7d" | "30d";
+}) {
   const { data: stats } = useSuspenseQuery(statsQueryOptions(siteId, range));
   const { data: events } = useSuspenseQuery(eventsQueryOptions(siteId));
   const { data: heatmap } = useSuspenseQuery(heatmapQueryOptions(siteId, range));
@@ -351,7 +375,7 @@ function SiteDashboard({ siteId, range }: { siteId: string; range: "24h" | "7d" 
             {"\n  "}
             <span className="text-primary">window</span>
             {".__OBSERVE_ID = "}
-            <span className="text-amber-400">{`'${siteId}'`}</span>
+            <span className="text-amber-400">{`'${trackingKey || siteId}'`}</span>
             {";\n  "}
             <span className="text-primary">import</span>
             {"("}
