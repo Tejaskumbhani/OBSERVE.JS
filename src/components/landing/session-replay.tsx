@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Play, Pause, MousePointer2, AlertTriangle, Eye, Lock } from "lucide-react";
+import { Play, Pause, MousePointer2, AlertTriangle, Eye, Lock, Search, Bell, ShoppingCart, CreditCard, ChevronRight, TrendingUp } from "lucide-react";
 
 /**
  * Animated session-replay mockup.
@@ -74,21 +74,92 @@ export function SessionReplayDemo() {
         {/* Replay canvas */}
         <div className="relative">
           <div className="relative aspect-[16/10] overflow-hidden">
-            {/* Faux page being replayed */}
-            <div className="absolute inset-0 p-5 bg-gradient-to-b from-[#0F0F12] to-[#070708]">
-              <div className="h-3 w-32 rounded bg-white/10 mb-3" />
-              <div className="h-8 w-2/3 rounded bg-white/[0.06] mb-2" />
-              <div className="h-8 w-1/2 rounded bg-white/[0.06] mb-5" />
-              <div className="grid grid-cols-3 gap-3">
-                <div className="h-24 rounded-lg bg-white/[0.04] border border-white/5" />
-                <div className="h-24 rounded-lg bg-white/[0.04] border border-white/5" />
-                <div className="h-24 rounded-lg bg-white/[0.04] border border-white/5" />
+            {/* Faux app being replayed */}
+            <div className="absolute inset-0 flex bg-gradient-to-b from-[#0F0F12] to-[#070708]">
+              {/* Sidebar */}
+              <div className="hidden sm:flex w-[120px] shrink-0 flex-col gap-1 border-r border-white/5 bg-white/[0.015] p-3">
+                <div className="flex items-center gap-1.5 mb-3">
+                  <div className="size-4 rounded-md bg-primary/80" />
+                  <div className="h-2 w-12 rounded bg-white/15" />
+                </div>
+                {["Overview","Orders","Customers","Products","Reports","Settings"].map((l,i)=>(
+                  <div key={l} className={`flex items-center gap-1.5 rounded-md px-1.5 py-1 ${i===1?"bg-primary/15":""}`}>
+                    <div className={`size-1.5 rounded-full ${i===1?"bg-primary":"bg-white/20"}`} />
+                    <span className={`text-[8px] font-medium ${i===1?"text-foreground":"text-muted"}`}>{l}</span>
+                  </div>
+                ))}
               </div>
-              <div className="mt-5 grid grid-cols-2 gap-3">
-                <div className="h-9 rounded-md bg-white/[0.03] border border-white/5" />
-                <div className="h-9 rounded-md bg-primary/80 shadow-[0_0_24px_rgba(99,102,241,0.45)]" />
+              {/* Main */}
+              <div className="flex-1 min-w-0 p-4 space-y-3">
+                {/* Topbar */}
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-1.5 text-[8px] font-mono text-muted">
+                    <span>Dashboard</span><ChevronRight className="size-2" /><span className="text-foreground/80">Orders</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1 rounded-md border border-white/10 bg-white/[0.03] px-1.5 py-0.5">
+                      <Search className="size-2 text-muted" />
+                      <div className="h-1.5 w-12 rounded bg-white/10" />
+                    </div>
+                    <Bell className="size-2.5 text-muted" />
+                    <div className="size-3.5 rounded-full bg-gradient-to-br from-primary to-fuchsia-500" />
+                  </div>
+                </div>
+                {/* Heading */}
+                <div className="flex items-end justify-between">
+                  <div>
+                    <div className="text-[11px] font-semibold text-foreground">Recent orders</div>
+                    <div className="text-[8px] text-muted">Last 24 hours · 1,284 events</div>
+                  </div>
+                  <div className="flex items-center gap-1 text-[8px] text-emerald-400"><TrendingUp className="size-2.5" />+12.4%</div>
+                </div>
+                {/* KPI cards */}
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    {l:"Revenue",v:"$48.2k",d:"+8.1%"},
+                    {l:"Conv. rate",v:"3.42%",d:"+0.6%"},
+                    {l:"Sessions",v:"12,841",d:"+212"},
+                  ].map((k)=>(
+                    <div key={k.l} className="rounded-md border border-white/5 bg-white/[0.025] p-2">
+                      <div className="text-[7px] uppercase tracking-wider text-muted">{k.l}</div>
+                      <div className="mt-0.5 text-[10px] font-semibold text-foreground">{k.v}</div>
+                      <div className="mt-1 flex items-end gap-px h-3">
+                        {[3,5,4,6,5,7,6,8,7,9,8,10].map((h,i)=>(
+                          <span key={i} className="w-px sm:w-0.5 rounded-sm bg-primary/60" style={{height:`${h*9}%`}} />
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                {/* Filter + CTA */}
+                <div className="grid grid-cols-[1fr_auto] gap-2">
+                  <div className="h-6 rounded-md border border-white/5 bg-white/[0.02] flex items-center px-2 gap-1.5">
+                    <span className="text-[8px] font-mono text-muted">status:</span>
+                    <span className="text-[8px] font-mono text-foreground/80">paid · pending · failed</span>
+                  </div>
+                  <button className="h-6 px-3 rounded-md bg-primary text-primary-foreground text-[8px] font-medium flex items-center gap-1 shadow-[0_0_24px_rgba(99,102,241,0.45)]">
+                    <CreditCard className="size-2.5" /> Checkout (3)
+                  </button>
+                </div>
+                {/* Table */}
+                <div className="rounded-md border border-white/5 bg-white/[0.02] overflow-hidden">
+                  <div className="grid grid-cols-[1fr_60px_50px_40px] gap-2 px-2 py-1 border-b border-white/5 text-[7px] uppercase tracking-wider text-muted">
+                    <span>Customer</span><span>Amount</span><span>Status</span><span></span>
+                  </div>
+                  {[
+                    {n:"a.morgan@acme.io",a:"$129.00",s:"paid",c:"text-emerald-400"},
+                    {n:"l.chen@northwind.dev",a:"$84.50",s:"pending",c:"text-amber-400"},
+                    {n:"j.singh@helio.co",a:"$2,410.00",s:"failed",c:"text-rose-400"},
+                  ].map((r)=>(
+                    <div key={r.n} className="grid grid-cols-[1fr_60px_50px_40px] gap-2 px-2 py-1 items-center border-b border-white/5 last:border-0">
+                      <span className="text-[8px] font-mono text-foreground/85 truncate">{r.n}</span>
+                      <span className="text-[8px] font-mono text-foreground/85">{r.a}</span>
+                      <span className={`text-[7px] font-medium uppercase ${r.c}`}>{r.s}</span>
+                      <ShoppingCart className="size-2.5 text-muted justify-self-end" />
+                    </div>
+                  ))}
+                </div>
               </div>
-              <div className="mt-5 h-20 rounded-lg bg-white/[0.03] border border-white/5" />
             </div>
 
             {/* Click pulse */}
