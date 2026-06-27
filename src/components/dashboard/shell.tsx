@@ -120,7 +120,7 @@ const NAV: Array<{
     items: [
       { label: "Overview", to: "/dashboard", icon: LayoutDashboard, exact: true },
       { label: "Live events", to: "/dashboard", icon: Activity },
-      { label: "Errors", icon: AlertTriangle, soon: true },
+      { label: "Errors", to: "/errors", icon: AlertTriangle },
       { label: "Network", icon: Network, soon: true },
       { label: "Clicks", icon: MousePointerClick, soon: true },
     ],
