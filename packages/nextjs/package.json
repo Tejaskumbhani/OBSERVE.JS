@@ -1,14 +1,51 @@
 {
   "name": "@observejs/nextjs",
-  "version": "0.0.0",
-  "description": "Reserved package for Observe.js. Implementation lands in a later phase.",
+  "version": "0.1.0",
+  "description": "Next.js bindings for Observe.js — drop-in <ObserveProvider /> and usePageView() hook.",
   "type": "module",
-  "main": "./src/index.ts",
-  "module": "./src/index.ts",
-  "types": "./src/index.ts",
-  "exports": { ".": "./src/index.ts" },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
   "sideEffects": false,
-  "peerDependencies": { "@observejs/browser": "^0.1.0", "@observejs/types": "^0.1.0" },
-  "license": "MIT",
-  "private": true
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "@observejs/browser": ">=0.1.0",
+    "@observejs/plugin-auto-track": ">=0.1.0",
+    "next": ">=13.0.0",
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@observejs/plugin-auto-track": { "optional": true }
+  },
+  "devDependencies": {
+    "@observejs/browser": "^0.1.0",
+    "@types/react": "^18.3.12",
+    "next": "^14.2.15",
+    "react": "^18.3.1",
+    "tsup": "^8.3.5",
+    "typescript": "^5.6.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/observejs/observejs.git",
+    "directory": "packages/nextjs"
+  },
+  "homepage": "https://observejs.lovable.app",
+  "keywords": ["observejs", "nextjs", "next", "analytics", "tracking", "react"],
+  "license": "MIT"
 }
