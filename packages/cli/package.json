@@ -1,0 +1,38 @@
+{
+  "name": "@observejs/cli",
+  "version": "0.1.0",
+  "description": "Cross-platform CLI for Observe.js — `npx observejs init` and `npx observejs verify`.",
+  "type": "module",
+  "bin": {
+    "observejs": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "README.md", "LICENSE"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.6.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/observejs/observejs.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://observejs.lovable.app",
+  "keywords": ["observejs", "cli", "analytics", "init", "verify", "doctor"],
+  "license": "MIT"
+}
