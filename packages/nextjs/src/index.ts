@@ -1,10 +1,17 @@
+"use client";
+
 /**
- * @observejs/nextjs
+ * @observejs/nextjs — Next.js bindings for Observe.js.
  *
- * Reserved package — implementation lands in a future phase.
- * It will consume the shared event contract from `@observejs/types` and
- * register through the SDK plugin system, with no changes required to
- * `@observejs/browser` or the ingestion platform.
+ * Single-line integration for the Next.js App Router (and pages router).
+ *
+ *   import { ObserveProvider } from "@observejs/nextjs";
+ *
+ *   <ObserveProvider apiKey={process.env.NEXT_PUBLIC_OBSERVE_API_KEY!}>
+ *     {children}
+ *   </ObserveProvider>
  */
-export const PACKAGE_NAME = "@observejs/nextjs" as const;
-export const STATUS = "reserved" as const;
+
+export { ObserveProvider } from "./provider";
+export { usePageView } from "./use-page-view";
+export { useObserve } from "./use-observe";

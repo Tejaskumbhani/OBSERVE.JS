@@ -150,19 +150,23 @@ import { observe } from "@observejs/sdk";
 observe.init({ key: "${key}" });`;
   }
   if (fw === "next") {
-    return `// app/layout.tsx
-import Script from "next/script";
+    return `// 1. Install
+//    npm install @observejs/nextjs @observejs/browser @observejs/plugin-auto-track
+//
+// 2. Add to .env.local
+//    NEXT_PUBLIC_OBSERVE_API_KEY=${key}
+//
+// 3. app/layout.tsx
+import { ObserveProvider } from "@observejs/nextjs";
 
-export default function RootLayout({ children }) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html>
-      <head>
-        <Script id="observe" strategy="afterInteractive">{\`
-          window.__OBSERVE_ID = '${key}';
-          import("/observe.js");
-        \`}</Script>
-      </head>
-      <body>{children}</body>
+    <html lang="en">
+      <body>
+        <ObserveProvider apiKey={process.env.NEXT_PUBLIC_OBSERVE_API_KEY!}>
+          {children}
+        </ObserveProvider>
+      </body>
     </html>
   );
 }`;
