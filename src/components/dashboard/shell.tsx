@@ -327,10 +327,12 @@ function UserMenu() {
       </div>
       <button
         onClick={signOut}
-        className="grid place-items-center size-7 rounded-md text-muted hover:text-foreground hover:bg-white/[0.05]"
+        className="flex items-center gap-1.5 px-2 h-7 rounded-md text-[11px] text-muted hover:text-foreground hover:bg-white/[0.05] border border-white/8"
         aria-label="Sign out"
+        title="Sign out"
       >
         <LogOut className="size-3.5" />
+        <span>Sign out</span>
       </button>
     </div>
   );
