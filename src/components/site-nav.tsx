@@ -1,16 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { Menu, X } from "lucide-react";
+import { Github, Menu, X } from "lucide-react";
 import observeLogo from "@/assets/observejs-logo.png.asset.json";
+import { BetaBadge } from "@/components/beta-badge";
 
 
 const links = [
   { to: "/features", label: "Features" },
-  { to: "/integrations", label: "Integrations" },
   { to: "/pricing", label: "Pricing" },
   { to: "/docs", label: "Docs" },
-  { to: "/about", label: "Company" },
+  { to: "/roadmap", label: "Roadmap" },
 ] as const;
 
 export function SiteNav() {
