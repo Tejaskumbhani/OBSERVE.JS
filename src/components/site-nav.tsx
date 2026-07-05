@@ -2,7 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Menu, X } from "lucide-react";
-import { LogoMark } from "@/components/logo";
+import observeLogo from "@/assets/observejs-logo.png.asset.json";
+
 
 const links = [
   { to: "/features", label: "Features" },
@@ -48,11 +49,12 @@ export function SiteNav() {
         }`}
       >
         <div className="flex items-center gap-6 sm:gap-8 min-w-0">
-          <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight shrink-0">
-            <LogoMark size={22} className="drop-shadow-[0_0_10px_rgba(139,92,246,0.35)]" />
-            <span className="text-[14px] text-foreground">
-              Observe<span style={{ color: "#A78BFA" }}>.js</span>
-            </span>
+          <Link to="/" className="flex items-center shrink-0" aria-label="Observe.js home">
+            <img
+              src={observeLogo.url}
+              alt="Observe.js"
+              className="h-7 w-auto drop-shadow-[0_0_12px_rgba(139,92,246,0.35)]"
+            />
           </Link>
           <div className="hidden lg:flex gap-6 text-[12px] font-medium text-muted">
             {links.map((l) => (
