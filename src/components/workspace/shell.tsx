@@ -1,6 +1,7 @@
 import { Link, useRouterState, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import observeLogo from "@/assets/observejs-logo.png.asset.json";
 import {
   LayoutDashboard,
   FolderKanban,
@@ -139,13 +140,8 @@ function Sidebar({
   return (
     <aside className="hidden lg:flex flex-col border-r border-white/8 bg-black/40 backdrop-blur-xl">
       <div className="h-14 px-4 flex items-center border-b border-white/8 shrink-0">
-        <Link to="/" className="flex items-center gap-2 group">
-          <span className="grid place-items-center size-6 rounded-md bg-primary shadow-[0_0_18px_rgba(99,102,241,0.55)]">
-            <span className="size-1.5 rounded-full bg-white" />
-          </span>
-          <span className="font-mono text-[13px] font-semibold tracking-tight">
-            OBSERVE<span className="text-muted">.JS</span>
-          </span>
+        <Link to="/" className="inline-flex items-center group" aria-label="Observe.js home">
+          <img src={observeLogo.url} alt="Observe.js" className="h-6 w-auto drop-shadow-[0_0_10px_rgba(139,92,246,0.35)]" />
         </Link>
       </div>
 
