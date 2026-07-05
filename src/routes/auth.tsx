@@ -10,7 +10,6 @@ import {
   Divider,
   Alert,
   GoogleIcon,
-  GithubIcon,
 } from "@/components/auth/primitives";
 
 export const Route = createFileRoute("/auth")({
@@ -36,7 +35,7 @@ function AuthPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [oauthLoading, setOauthLoading] = useState<"google" | "github" | null>(null);
+  const [oauthLoading, setOauthLoading] = useState<"google" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
 
@@ -110,18 +109,6 @@ function AuthPage() {
     }
   }
 
-  async function handleGithub() {
-    setOauthLoading("github");
-    setError(null);
-    const { error: ghError } = await supabase.auth.signInWithOAuth({
-      provider: "github",
-      options: { redirectTo: window.location.origin },
-    });
-    if (ghError) {
-      setError(ghError.message || "GitHub sign in failed");
-      setOauthLoading(null);
-    }
-  }
 
   const isSignup = mode === "signup";
 
@@ -172,22 +159,13 @@ function AuthPage() {
         {error && <Alert tone="error">{error}</Alert>}
         {message && <Alert tone="success">{message}</Alert>}
 
-        <div className="grid grid-cols-2 gap-2.5">
-          <OAuthButton
-            icon={<GoogleIcon />}
-            onClick={handleGoogle}
-            disabled={loading || oauthLoading !== null}
-          >
-            {oauthLoading === "google" ? "Connecting…" : "Google"}
-          </OAuthButton>
-          <OAuthButton
-            icon={<GithubIcon />}
-            onClick={handleGithub}
-            disabled={loading || oauthLoading !== null}
-          >
-            {oauthLoading === "github" ? "Connecting…" : "GitHub"}
-          </OAuthButton>
-        </div>
+        <OAuthButton
+          icon={<GoogleIcon />}
+          onClick={handleGoogle}
+          disabled={loading || oauthLoading !== null}
+        >
+          {oauthLoading === "google" ? "Connecting…" : "Continue with Google"}
+        </OAuthButton>
 
         <Divider label="Or with email" />
 
