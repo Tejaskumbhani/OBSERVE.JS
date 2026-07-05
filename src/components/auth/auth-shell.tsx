@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { Activity, ArrowUpRight, Shield, Sparkles, Users, Zap } from "lucide-react";
+import observeLogo from "@/assets/observejs-logo.png.asset.json";
 
 /**
  * Premium two-pane auth shell (Clerk / Vercel inspired).
@@ -40,9 +41,8 @@ export function AuthShell({
         <main className="relative flex flex-col">
           {/* Mobile top bar */}
           <div className="lg:hidden flex items-center justify-between px-6 h-16 border-b border-white/5">
-            <Link to="/" className="flex items-center gap-2">
-              <span className="size-6 rounded-md bg-primary shadow-[0_0_18px_rgba(99,102,241,0.55)]" />
-              <span className="font-mono text-sm font-semibold tracking-tight">OBSERVE.JS</span>
+            <Link to="/" className="inline-flex items-center" aria-label="Observe.js home">
+              <img src={observeLogo.url} alt="Observe.js" className="h-7 w-auto drop-shadow-[0_0_12px_rgba(139,92,246,0.35)]" />
             </Link>
             <Link to="/" className="text-xs text-muted hover:text-foreground transition-colors">
               ← Back
@@ -83,13 +83,8 @@ export function AuthShell({
 function BrandHeader() {
   return (
     <div className="relative z-10 flex items-center justify-between">
-      <Link to="/" className="flex items-center gap-2.5 group">
-        <span className="relative size-7 rounded-lg bg-primary shadow-[0_0_22px_rgba(99,102,241,0.55)]">
-          <span className="absolute inset-0 rounded-lg bg-gradient-to-br from-white/40 to-transparent opacity-50" />
-        </span>
-        <span className="font-mono text-[15px] font-semibold tracking-tight">
-          OBSERVE<span className="text-muted">.JS</span>
-        </span>
+      <Link to="/" className="inline-flex items-center group" aria-label="Observe.js home">
+        <img src={observeLogo.url} alt="Observe.js" className="h-8 w-auto drop-shadow-[0_0_14px_rgba(139,92,246,0.4)]" />
       </Link>
       <Link
         to="/"
