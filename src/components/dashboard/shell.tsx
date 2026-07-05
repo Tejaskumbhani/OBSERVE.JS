@@ -2,6 +2,7 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import observeLogo from "@/assets/observejs-logo.png.asset.json";
+import { BetaBadge } from "@/components/beta-badge";
 import {
   Activity,
   AlertTriangle,
@@ -374,6 +375,7 @@ function DashTopbar({
             onCreate={onCreateProject}
           />
           <EnvSelector value={env} onChange={onEnvChange} />
+          <BetaBadge className="hidden md:inline-flex" />
         </div>
 
         <div className="flex-1" />
