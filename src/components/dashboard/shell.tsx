@@ -4,6 +4,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import observeLogo from "@/assets/observejs-logo.png.asset.json";
 import {
   Activity,
+  AlertTriangle,
+  Bell,
   BookOpen,
   Boxes,
   Check,
