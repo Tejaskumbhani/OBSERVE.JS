@@ -45,13 +45,22 @@ export function LogoMark({
         </linearGradient>
       </defs>
 
-      {/* Bold closed observation ring */}
-      <circle cx="16" cy="16" r="11" fill="none" stroke={stroke} strokeWidth="3.6" />
-      {/* Focus point at center */}
+      {/* Outer orbit arc — ~300° sweep, opens toward top-right where the node sits */}
+      <path
+        d="M 23.778 8.222 A 11 11 0 1 0 24.5 9.02"
+        fill="none"
+        stroke={stroke}
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+      {/* Orbiting node on the arc's terminus */}
+      <circle cx="24.15" cy="7.85" r="2.6" fill={fill} />
+      {/* Inner thin observation ring */}
+      <circle cx="16" cy="16" r="5" fill="none" stroke={stroke} strokeWidth="1.6" />
+      {/* Focus point */}
       <circle cx="16" cy="16" r="2.4" fill={fill} />
-      {/* Event beacon: halo + solid core, anchored at 12 o'clock */}
-      <circle cx="16" cy="4.2" r="4.2" fill={halo} />
-      <circle cx="16" cy="4.2" r="2.6" fill={fill} />
+      {/* Halo kept in defs for potential reuse */}
+      <circle cx="0" cy="0" r="0" fill={halo} opacity="0" />
     </svg>
   );
 }
