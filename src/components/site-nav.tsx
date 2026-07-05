@@ -69,14 +69,6 @@ export function SiteNav() {
                 {l.label}
               </Link>
             ))}
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
-            >
-              <Github className="size-3.5" /> GitHub
-            </a>
           </div>
         </div>
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
