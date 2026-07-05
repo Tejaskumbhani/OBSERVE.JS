@@ -77,25 +77,28 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Observe.js — Front-end observability for every click and error" },
+      { title: "Observe.js — Product analytics built for developers" },
       {
         name: "description",
         content:
-          "Drop one snippet into any site to track clicks, page views, network requests, JS errors, and funnel drop-off. Built for product and engineering teams.",
+          "Fast, privacy-friendly product analytics for modern web apps. Track events, sessions, and user journeys with a lightweight SDK in minutes.",
       },
       { name: "author", content: "Observe.js" },
-      { property: "og:title", content: "Observe.js — Front-end observability for every click and error" },
+      { property: "og:site_name", content: "Observe.js" },
+      { property: "og:title", content: "Observe.js — Product analytics built for developers" },
       {
         property: "og:description",
         content:
-          "See every click, error, and network request from your real users. One snippet, every framework.",
+          "Fast, privacy-friendly product analytics for modern web apps. One lightweight SDK, real user analytics, sessions, and a public roadmap.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Observe.js — Front-end observability for every click and error" },
-      { name: "description", content: "Track user interactions across your website to identify engagement patterns and points of friction." },
-      { property: "og:description", content: "Track user interactions across your website to identify engagement patterns and points of friction." },
-      { name: "twitter:description", content: "Track user interactions across your website to identify engagement patterns and points of friction." },
+      { name: "twitter:title", content: "Observe.js — Product analytics built for developers" },
+      {
+        name: "twitter:description",
+        content:
+          "Fast, privacy-friendly product analytics for modern web apps.",
+      },
       { property: "og:image", content: "https://observejs.lovable.app/og-observejs.png" },
       { name: "twitter:image", content: "https://observejs.lovable.app/og-observejs.png" },
     ],
