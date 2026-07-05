@@ -2,7 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Menu, X } from "lucide-react";
-import { LogoMark } from "@/components/logo";
+import observeLogo from "@/assets/observejs-logo.png.asset.json";
+
 
 const links = [
   { to: "/features", label: "Features" },
