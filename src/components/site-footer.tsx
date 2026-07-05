@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import observeLogo from "@/assets/observejs-logo.png.asset.json";
 
 const cols = [
   {
@@ -40,14 +41,12 @@ export function SiteFooter() {
     <footer className="border-t border-border bg-background">
       <div className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-2 md:grid-cols-5 gap-10">
         <div className="col-span-2">
-          <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight">
-            <span className="grid place-items-center size-7 rounded-md bg-gradient-to-br from-primary to-secondary text-primary-foreground">
-              <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <circle cx="12" cy="12" r="3" />
-                <path d="M12 2v3M12 19v3M2 12h3M19 12h3" strokeLinecap="round" />
-              </svg>
-            </span>
-            Observe<span className="text-muted">.js</span>
+          <Link to="/" className="inline-flex items-center" aria-label="Observe.js home">
+            <img
+              src={observeLogo.url}
+              alt="Observe.js"
+              className="h-9 w-auto drop-shadow-[0_0_12px_rgba(139,92,246,0.35)]"
+            />
           </Link>
           <p className="text-sm text-muted mt-5 max-w-xs leading-relaxed">
             Front-end observability for engineering teams who ship to real users.
