@@ -9,7 +9,7 @@ import {
   KeyRound,
   Globe2,
   Webhook,
-  CreditCard,
+  
   Gauge,
   Bell,
   ScrollText,
