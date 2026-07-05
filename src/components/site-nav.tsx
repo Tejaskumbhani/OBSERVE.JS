@@ -70,15 +70,6 @@ export function SiteNav() {
           </div>
         </div>
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub"
-            className="hidden md:inline-flex items-center justify-center size-7 text-muted hover:text-foreground transition-colors"
-          >
-            <Github className="size-4" />
-          </a>
           {isAuthed ? (
             <Link
               to="/dashboard"
@@ -159,14 +150,6 @@ export function SiteNav() {
                   </Link>
                 </>
               )}
-              <a
-                href="https://github.com"
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center justify-center gap-2 px-4 py-2.5 text-sm text-muted hover:text-foreground"
-              >
-                <Github className="size-4" /> GitHub
-              </a>
             </div>
           </div>
         </div>
