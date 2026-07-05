@@ -38,26 +38,27 @@ export function LogoMark({
         </linearGradient>
       </defs>
 
-      {/* Ring with a gap at ~1 o'clock */}
+      {/* Ring with a gap at ~1-2 o'clock */}
       <path
-        d="M22.8 6.4 A11 11 0 1 0 26.4 12.5"
+        d="M21.6 5.2 A11.5 11.5 0 1 0 27.2 13.8"
         stroke={stroke}
-        strokeWidth="3.2"
+        strokeWidth="3"
         strokeLinecap="round"
       />
 
-      {/* Pulse line escaping the gap */}
+      {/* ECG pulse escaping the gap */}
       <path
-        d="M22.6 6.6 L24.6 6.6 L26.0 3.2 L27.6 9.6 L29.0 6.6 L31 6.6"
+        d="M21.4 5.6 L23.4 5.6 L24.6 2.2 L26.4 9.0 L27.6 5.6 L30.5 5.6"
         stroke={stroke}
-        strokeWidth="2.2"
+        strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        transform="translate(-2 2)"
+        fill="none"
       />
 
-      {/* Signal node at the ring break */}
-      <circle cx="22.9" cy="8.5" r="1.7" fill={stroke} />
+      {/* Signal node where the pulse leaves the ring */}
+      <circle cx="21.4" cy="5.6" r="1.6" fill={stroke} />
+
     </svg>
   );
 }
