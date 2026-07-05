@@ -27,6 +27,16 @@ export const Route = createFileRoute("/api/public/ingest")({
           return new Response("Missing tracking key", { status: 400 });
         }
 
+        const { checkRateLimit } = await import("@/lib/rate-limit.server");
+        // 600 requests per minute per tracking key
+        const allowed = await checkRateLimit(`ingest:${key}`, 600, 60);
+        if (!allowed) {
+          return new Response("Too Many Requests", {
+            status: 429,
+            headers: { "retry-after": "60" },
+          });
+        }
+
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
         // Validate site key

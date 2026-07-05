@@ -32,6 +32,25 @@ export const Route = createFileRoute("/api/public/v1/ingest")({
 
       POST: async ({ request }) => {
         try {
+          const url = new URL(request.url);
+          const key =
+            request.headers.get("x-observe-key") || url.searchParams.get("key") || "";
+          const { checkRateLimit, clientIp } = await import("@/lib/rate-limit.server");
+          const bucket = key ? `ingestv1:${key}` : `ingestv1:ip:${clientIp(request)}`;
+          const allowed = await checkRateLimit(bucket, 600, 60);
+          if (!allowed) {
+            return new Response(
+              JSON.stringify({ error: "rate limited", code: "rate_limited" }),
+              {
+                status: 429,
+                headers: {
+                  "content-type": "application/json",
+                  "retry-after": "60",
+                  ...CORS_HEADERS,
+                },
+              },
+            );
+          }
           const result = await runIngestion(request);
           return json(result.status, result.body);
         } catch (err) {
