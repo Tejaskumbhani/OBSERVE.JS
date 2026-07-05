@@ -8,7 +8,6 @@ const cols = [
       { to: "/features", label: "Features" },
       { to: "/pricing", label: "Pricing" },
       { to: "/docs", label: "Docs" },
-      { to: "/integrations", label: "Integrations" },
       { to: "/roadmap", label: "Roadmap" },
       { to: "/changelog", label: "Changelog" },
     ],
