@@ -16,9 +16,8 @@ const cols = [
   {
     title: "Developers",
     links: [
-      { to: "/docs", label: "SDK" },
-      { to: "/docs", label: "API" },
-      { to: "/", label: "GitHub", external: true },
+      { to: "/docs", label: "SDK & Docs" },
+      { to: "/integrations", label: "Integrations" },
       { to: "/status", label: "Status" },
       { to: "/contact", label: "Support" },
     ],
