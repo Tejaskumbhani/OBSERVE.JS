@@ -53,7 +53,7 @@ export function SiteNav() {
             <img
               src={observeLogo.url}
               alt="Observe.js"
-              className="h-7 w-auto drop-shadow-[0_0_12px_rgba(139,92,246,0.35)]"
+              className="h-8 sm:h-9 w-auto drop-shadow-[0_0_12px_rgba(139,92,246,0.35)]"
             />
           </Link>
           <div className="hidden lg:flex gap-6 text-[12px] font-medium text-muted">
