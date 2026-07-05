@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { Github, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 const links = [
   { to: "/features", label: "Features" },
