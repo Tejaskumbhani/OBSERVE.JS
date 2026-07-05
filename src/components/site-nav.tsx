@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Menu, X } from "lucide-react";
+import { LogoMark } from "@/components/logo";
 
 const links = [
   { to: "/features", label: "Features" },
@@ -48,12 +49,10 @@ export function SiteNav() {
       >
         <div className="flex items-center gap-6 sm:gap-8 min-w-0">
           <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight shrink-0">
-            <span className="grid place-items-center size-5 rounded-[5px] bg-primary shadow-[0_0_15px_rgba(99,102,241,0.55)]">
-              <svg viewBox="0 0 24 24" className="size-3 text-white" fill="none" stroke="currentColor" strokeWidth="3">
-                <circle cx="12" cy="12" r="3" />
-              </svg>
+            <LogoMark size={22} className="drop-shadow-[0_0_10px_rgba(139,92,246,0.35)]" />
+            <span className="text-[14px] text-foreground">
+              Observe<span style={{ color: "#A78BFA" }}>.js</span>
             </span>
-            <span className="text-[14px] text-foreground">Observe<span className="text-muted">.js</span></span>
           </Link>
           <div className="hidden lg:flex gap-6 text-[12px] font-medium text-muted">
             {links.map((l) => (

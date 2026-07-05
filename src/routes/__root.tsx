@@ -96,11 +96,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Track user interactions across your website to identify engagement patterns and points of friction." },
       { property: "og:description", content: "Track user interactions across your website to identify engagement patterns and points of friction." },
       { name: "twitter:description", content: "Track user interactions across your website to identify engagement patterns and points of friction." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/4cc98604-d023-4ed0-90e1-ee60c14402e4/id-preview-3b9dcea8--c9eced65-c3ea-49be-b8ed-57dd59b600c2.lovable.app-1781939680129.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/4cc98604-d023-4ed0-90e1-ee60c14402e4/id-preview-3b9dcea8--c9eced65-c3ea-49be-b8ed-57dd59b600c2.lovable.app-1781939680129.png" },
+      { property: "og:image", content: "https://observejs.lovable.app/og-observejs.png" },
+      { name: "twitter:image", content: "https://observejs.lovable.app/og-observejs.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "icon", type: "image/svg+xml", href: "/observe-mark.svg" },
+      { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon.png" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
