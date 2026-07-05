@@ -48,12 +48,12 @@ export function EarlyAccessForm({
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder={placeholder}
-          className="flex-1 bg-transparent px-4 text-[14px] text-foreground placeholder:text-muted focus:outline-none"
+          className="min-w-0 flex-1 bg-transparent px-4 text-[14px] text-foreground placeholder:text-muted focus:outline-none"
         />
         <button
           type="submit"
           disabled={state === "loading"}
-          className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-[13px] font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-60"
+          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-4 py-2 text-[13px] font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-60"
         >
           {state === "loading" ? (
             <Loader2 className="size-4 animate-spin" />
