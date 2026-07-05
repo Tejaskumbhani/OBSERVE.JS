@@ -436,6 +436,27 @@ export type Database = {
           },
         ]
       }
+      early_access_signups: {
+        Row: {
+          created_at: string
+          email: string
+          feature: string | null
+          id: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          feature?: string | null
+          id?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          feature?: string | null
+          id?: string
+        }
+        Relationships: []
+      }
       events: {
         Row: {
           created_at: string
