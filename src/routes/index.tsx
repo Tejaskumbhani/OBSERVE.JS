@@ -2,28 +2,34 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/page-shell";
 import { HeroDashboard } from "@/components/landing/hero-dashboard";
 import {
-  AiSection, DashboardShowcase, Enterprise, Faq, FeatureBento, FinalCta,
-  Integrations, JourneySection, Pricing, ProblemSolution, SectionHeader, SocialProof, Testimonials,
+  DashboardShowcase, Faq, FinalCta, Integrations, Pricing,
+  SectionHeader, SocialProof, Testimonials,
 } from "@/components/landing/sections";
-import { SessionReplayDemo } from "@/components/landing/session-replay";
-import { ArrowRight, PlayCircle } from "lucide-react";
+import { ROADMAP } from "@/components/roadmap-grid";
+import {
+  Activity, ArrowRight, BarChart3, BookOpen, Compass,
+  MousePointerClick, Sparkles, Users, Zap,
+} from "lucide-react";
+import { BetaBadge } from "@/components/beta-badge";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Observe.js — Find the bug before your users tell you about it." },
+      { title: "Observe.js — Product analytics built for developers" },
       {
         name: "description",
         content:
-          "Front-end observability that replays every broken session, traces every slow API, and explains the root cause in plain English. Ship fixes in minutes, not days.",
+          "Fast, privacy-friendly product analytics for modern web apps. Track events, sessions, and user journeys with a lightweight SDK in minutes.",
       },
-      { property: "og:title", content: "Observe.js — Front-end observability for shipping teams." },
+      { property: "og:title", content: "Observe.js — Product analytics built for developers" },
       {
         property: "og:description",
         content:
-          "Replay every session. Trace every API. Auto-explain every regression. One snippet, every signal.",
+          "Fast, privacy-friendly, and open. One lightweight SDK for events, sessions, and user journeys.",
       },
+      { property: "og:url", content: "https://observejs.lovable.app/" },
     ],
+    links: [{ rel: "canonical", href: "https://observejs.lovable.app/" }],
   }),
   component: HomePage,
 });
@@ -33,14 +39,10 @@ function HomePage() {
     <PageShell>
       <Hero />
       <SocialProof />
-      <ProblemSolution />
+      <AvailableToday />
       <DashboardShowcase />
-      <FeatureBento />
-      <JourneySection />
-      <SessionReplaySection />
-      <AiSection />
+      <ComingNext />
       <Integrations />
-      <Enterprise />
       <Pricing />
       <Testimonials />
       <Faq />
@@ -54,26 +56,21 @@ function Hero() {
     <section className="relative pt-24 pb-24 md:pt-32 md:pb-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         <div className="max-w-4xl mx-auto text-center animate-slide-up">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/[0.02] backdrop-blur-sm text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <span className="size-1.5 rounded-full bg-primary animate-pulse" />
-            Observe 2.0 · session replay + AI root-cause
-            <ArrowRight className="size-3" />
-          </Link>
+          <div className="inline-flex items-center gap-2">
+            <BetaBadge />
+          </div>
 
-          <h1 className="mt-8 text-5xl sm:text-6xl md:text-7xl font-semibold tracking-[-0.03em] leading-[1.02] text-white text-balance">
-            Find the bug before
+          <h1 className="mt-6 text-5xl sm:text-6xl md:text-7xl font-semibold tracking-[-0.03em] leading-[1.02] text-white text-balance">
+            Product analytics built
             <br />
             <span className="bg-gradient-to-b from-white via-white to-white/40 bg-clip-text text-transparent">
-              your users tell you about it.
+              for developers.
             </span>
           </h1>
 
           <p className="mt-7 mx-auto max-w-2xl text-[17px] text-muted-foreground leading-relaxed text-pretty">
-            Observe.js replays every broken session, traces every slow API, and explains the root
-            cause in plain English — so your team ships fixes in minutes, not days.
+            Fast, privacy-friendly, and open. Track events, sessions, and user journeys with a
+            lightweight SDK in minutes — no cookie banners, no third-party trackers.
           </p>
 
           <div className="mt-10 flex flex-col sm:flex-row justify-center items-center gap-3">
@@ -85,10 +82,10 @@ function Hero() {
               Start free <ArrowRight className="size-4" />
             </Link>
             <Link
-              to="/contact"
+              to="/docs"
               className="btn-secondary inline-flex items-center gap-2 h-11 px-5 rounded-lg text-[14px]"
             >
-              <PlayCircle className="size-4" /> Watch 90-sec demo
+              <BookOpen className="size-4" /> View documentation
             </Link>
           </div>
 
@@ -107,17 +104,104 @@ function Hero() {
   );
 }
 
-function SessionReplaySection() {
+const AVAILABLE = [
+  { icon: BarChart3, title: "Analytics", desc: "Pageviews, referrers, UTM, countries, devices, and browsers." },
+  { icon: Activity, title: "Live Visitors", desc: "Realtime feed of who's on your site right now." },
+  { icon: Compass, title: "Sessions", desc: "Timeline of every session with the full event stream." },
+  { icon: Zap, title: "Event Tracking", desc: "Fire custom events with typed properties from anywhere." },
+  { icon: Users, title: "Visitor Journey", desc: "Identify users, track them across sessions, group by cohort." },
+  { icon: Sparkles, title: "Lightweight SDK", desc: "2.3 KB gzipped. One snippet. Zero dependencies." },
+];
+
+function AvailableToday() {
   return (
-    <section className="py-32 px-6 border-b border-border">
-      <div className="max-w-6xl mx-auto">
+    <section className="py-24 md:py-32 px-6 border-b border-border">
+      <div className="max-w-7xl mx-auto">
         <SectionHeader
-          eyebrow="Session replay"
-          title={<>Watch what your users actually did.</>}
-          subtitle="Pixel-perfect playback of every session — clicks, scrolls, network calls, and errors in one timeline. Inputs and PII are masked before they ever leave the browser."
+          eyebrow="Available today"
+          title={<>Everything you need to understand your product.</>}
+          subtitle="Ship a complete analytics stack today. No feature flags, no beta gates."
         />
-        <div className="mt-14">
-          <SessionReplayDemo />
+        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {AVAILABLE.map((f) => (
+            <div
+              key={f.title}
+              className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-white/20 transition-colors"
+            >
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-[10px] font-mono uppercase tracking-widest text-emerald-300">
+                Available
+              </div>
+              <div className="mt-4 flex items-center gap-3">
+                <span className="grid place-items-center size-9 rounded-lg bg-primary/10 text-primary">
+                  <f.icon className="size-4" />
+                </span>
+                <h3 className="text-[15px] font-semibold text-foreground">{f.title}</h3>
+              </div>
+              <p className="mt-3 text-[13.5px] text-muted-foreground leading-relaxed">{f.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const COMING_ICON: Record<string, typeof Zap> = {
+  "Session Replay": MousePointerClick,
+  "Error Tracking": Zap,
+  "Performance": Activity,
+  "Heatmaps": Compass,
+  "Network Monitoring": Users,
+  "AI Insights": Sparkles,
+};
+
+function ComingNext() {
+  const upcoming = ROADMAP.filter(
+    (r) => r.status !== "shipped" && COMING_ICON[r.title],
+  );
+  return (
+    <section className="py-24 md:py-32 px-6 border-b border-border">
+      <div className="max-w-7xl mx-auto">
+        <SectionHeader
+          eyebrow="Coming next"
+          title={<>What we're building next.</>}
+          subtitle="A public roadmap so you always know what's shipping and what's planned."
+        />
+        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {upcoming.map((f) => {
+            const Icon = COMING_ICON[f.title] ?? Sparkles;
+            return (
+              <Link
+                key={f.title}
+                to="/roadmap"
+                className="group rounded-2xl border border-white/10 bg-white/[0.015] p-6 hover:border-primary/40 transition-colors"
+              >
+                <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 text-[10px] font-mono uppercase tracking-widest text-primary">
+                  Coming soon · {f.version}
+                </div>
+                <div className="mt-4 flex items-center gap-3">
+                  <span className="grid place-items-center size-9 rounded-lg bg-white/[0.04] text-muted-foreground group-hover:text-primary transition-colors">
+                    <Icon className="size-4" />
+                  </span>
+                  <h3 className="text-[15px] font-semibold text-foreground">{f.title}</h3>
+                </div>
+                <p className="mt-3 text-[13.5px] text-muted-foreground leading-relaxed">
+                  {f.description}
+                </p>
+                <div className="mt-4 inline-flex items-center gap-1 text-[12px] text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+                  See on roadmap <ArrowRight className="size-3" />
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+        <div className="mt-10 text-center">
+          <Link
+            to="/roadmap"
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-primary hover:underline"
+          >
+            View full roadmap <ArrowRight className="size-3.5" />
+          </Link>
         </div>
       </div>
     </section>
