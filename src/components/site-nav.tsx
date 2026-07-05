@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { Github, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import observeLogo from "@/assets/observejs-logo.png.asset.json";
 import { BetaBadge } from "@/components/beta-badge";
 
@@ -69,14 +69,6 @@ export function SiteNav() {
                 {l.label}
               </Link>
             ))}
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
-            >
-              <Github className="size-3.5" /> GitHub
-            </a>
           </div>
         </div>
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
