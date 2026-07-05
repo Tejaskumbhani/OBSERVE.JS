@@ -4,8 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import observeLogo from "@/assets/observejs-logo.png.asset.json";
 import {
   Activity,
-  AlertTriangle,
-  Bell,
+  BookOpen,
   Boxes,
   Check,
   ChevronsUpDown,
@@ -13,16 +12,14 @@ import {
   Compass,
   FolderKanban,
   Gauge,
+  KeyRound,
   Layers,
   LayoutDashboard,
-  LineChart,
   LogOut,
-  MousePointerClick,
-  Network,
   Plus,
+  Rocket,
   Search,
   Settings,
-  Sparkles,
   Users,
   Zap,
 } from "lucide-react";
@@ -114,36 +111,33 @@ export function DashboardChrome({
 
 const NAV: Array<{
   group: string;
-  items: Array<{ label: string; to?: string; icon: typeof Users; exact?: boolean; soon?: boolean }>;
+  items: Array<{ label: string; to?: string; icon: typeof Users; exact?: boolean }>;
 }> = [
+  {
+    group: "Analytics",
+    items: [
+      { label: "Overview", to: "/dashboard", icon: LayoutDashboard, exact: true },
+      { label: "Live", to: "/realtime", icon: Activity },
+      { label: "Sessions", to: "/sessions", icon: Compass },
+      { label: "Visitors", to: "/journey", icon: Users },
+      { label: "Events", to: "/sdk", icon: Zap },
+    ],
+  },
+  {
+    group: "Settings",
+    items: [
+      { label: "Projects", to: "/workspace/projects", icon: FolderKanban },
+      { label: "SDK", to: "/workspace/sdk", icon: Layers },
+      { label: "API Keys", to: "/workspace/api-keys", icon: KeyRound },
+      { label: "Team", to: "/workspace/members", icon: Users },
+      { label: "Documentation", to: "/docs", icon: BookOpen },
+      { label: "Settings", to: "/settings", icon: Settings },
+    ],
+  },
   {
     group: "Product",
     items: [
-      { label: "Dashboard", to: "/dashboard", icon: LayoutDashboard, exact: true },
-      { label: "Realtime", to: "/realtime", icon: Activity },
-      { label: "Sessions", to: "/sessions", icon: Compass },
-      { label: "Funnels", to: "/funnels", icon: LineChart },
-      { label: "Heatmaps", to: "/heatmaps", icon: MousePointerClick },
-      { label: "Errors", to: "/errors", icon: AlertTriangle },
-      { label: "Feature Usage", to: "/feature-usage", icon: Zap },
-      { label: "User Journey", to: "/journey", icon: Compass },
-      { label: "SDK", to: "/sdk", icon: Layers },
-    ],
-  },
-  {
-    group: "Coming soon",
-    items: [
-      { label: "Network", to: "/network", icon: Network, soon: true },
-      { label: "Performance", to: "/performance", icon: Gauge, soon: true },
-      { label: "AI Insights", to: "/ai-insights", icon: Sparkles, soon: true },
-    ],
-  },
-  {
-    group: "Workspace",
-    items: [
-      { label: "Members", to: "/workspace/members", icon: Users },
-      { label: "Usage", to: "/workspace/usage", icon: Gauge },
-      { label: "Settings", to: "/settings", icon: Settings },
+      { label: "Roadmap", to: "/roadmap", icon: Rocket },
     ],
   },
 ];
@@ -198,12 +192,7 @@ function DashSidebar({
                       }
                     />
                     <span className="truncate">{item.label}</span>
-                    {item.soon && (
-                      <span className="ml-auto text-[9px] font-mono uppercase tracking-widest text-muted/70">
-                        soon
-                      </span>
-                    )}
-                    {isActive && !item.soon && (
+                    {isActive && (
                       <span className="ml-auto size-1 rounded-full bg-primary" />
                     )}
                   </>
