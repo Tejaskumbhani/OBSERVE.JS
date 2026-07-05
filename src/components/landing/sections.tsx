@@ -466,38 +466,50 @@ export function Enterprise() {
 export function Pricing() {
   const tiers = [
     {
-      name: "Starter", price: "Free", desc: "For prototypes and side projects.",
-      features: ["100K events / month", "7-day retention", "1 project", "Community support"],
+      name: "Free", price: "$0", desc: "For hobby projects and prototypes.",
+      features: [
+        "10,000 events / month",
+        "1 project",
+        "Analytics + Sessions",
+        "Auto-tracking SDK",
+        "Community support",
+      ],
       cta: "Start free",
     },
     {
-      name: "Growth", price: "$49", suffix: "/mo", desc: "For teams shipping to real users.",
-      features: ["10M events / month", "90-day retention", "Unlimited projects", "Session replay", "AI insights", "Slack & PagerDuty"],
-      cta: "Start 14-day trial", featured: true,
-    },
-    {
-      name: "Enterprise", price: "Custom", desc: "For regulated and high-volume workloads.",
-      features: ["Unlimited events", "Custom retention", "SSO / SAML / SCIM", "Dedicated support", "Self-hosted option", "Custom DPA"],
-      cta: "Contact sales",
+      name: "Pro", price: "$19", suffix: "/mo", desc: "For teams shipping to real users.",
+      features: [
+        "100K events / month",
+        "$5 per additional 100K",
+        "Unlimited projects and teammates",
+        "Custom events, identify, groups",
+        "API access",
+        "Priority email support",
+      ],
+      cta: "Start free", featured: true,
     },
   ];
   return (
     <section className="py-32 px-6 border-b border-border">
       <div className="max-w-7xl mx-auto">
-        <SectionHeader eyebrow="Pricing" title={<>Honest pricing. No per-seat tax.</>} subtitle="Event-based billing with transparent overage alerts before you ever hit a limit." />
-        <div className="mt-14 grid lg:grid-cols-3 gap-5 items-stretch">
+        <SectionHeader
+          eyebrow="Pricing"
+          title={<>Two plans. No per-seat tax.</>}
+          subtitle="Start free. Upgrade when you outgrow it. All future premium features (Replay, Errors, Performance, AI Insights) will be included in Pro when they ship."
+        />
+        <div className="mt-14 grid md:grid-cols-2 gap-5 items-stretch max-w-3xl mx-auto">
           {tiers.map((t) => (
             <div
               key={t.name}
               className={`relative rounded-2xl border bg-card p-8 flex flex-col ${
                 t.featured
-                  ? "border-primary/40 lg:scale-[1.03] shadow-glow bg-[linear-gradient(180deg,rgba(99,102,241,0.05),transparent)]"
+                  ? "border-primary/40 shadow-glow bg-[linear-gradient(180deg,rgba(139,92,246,0.06),transparent)]"
                   : "border-border"
               }`}
             >
               {t.featured && (
                 <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-widest rounded-full bg-primary text-primary-foreground">
-                  Most popular
+                  Recommended
                 </span>
               )}
               <div className="text-[12px] uppercase tracking-widest text-muted">{t.name}</div>
@@ -516,6 +528,7 @@ export function Pricing() {
               </ul>
               <Link
                 to="/auth"
+                search={{ mode: "signup" } as never}
                 className={`mt-8 inline-flex justify-center items-center gap-1.5 px-4 py-2.5 rounded-md text-[13px] font-semibold transition-colors ${
                   t.featured
                     ? "bg-primary text-primary-foreground hover:opacity-90"

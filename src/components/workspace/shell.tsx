@@ -9,7 +9,7 @@ import {
   KeyRound,
   Globe2,
   Webhook,
-  CreditCard,
+  
   Gauge,
   Bell,
   ScrollText,
@@ -116,7 +116,6 @@ const NAV: Array<{
   {
     group: "Account",
     items: [
-      { label: "Billing", to: "/workspace/billing", icon: CreditCard },
       { label: "Usage", to: "/workspace/usage", icon: Gauge },
       { label: "Notifications", to: "/workspace/notifications", icon: Bell },
       { label: "Audit logs", to: "/workspace/audit-logs", icon: ScrollText },

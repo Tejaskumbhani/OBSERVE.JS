@@ -7,11 +7,10 @@ const cols = [
     links: [
       { to: "/features", label: "Features" },
       { to: "/pricing", label: "Pricing" },
-      { to: "/pricing", label: "Enterprise" },
       { to: "/docs", label: "Docs" },
       { to: "/integrations", label: "Integrations" },
-      { to: "/", label: "Roadmap" },
-      { to: "/", label: "Changelog" },
+      { to: "/roadmap", label: "Roadmap" },
+      { to: "/changelog", label: "Changelog" },
     ],
   },
   {
@@ -20,18 +19,17 @@ const cols = [
       { to: "/docs", label: "SDK" },
       { to: "/docs", label: "API" },
       { to: "/", label: "GitHub", external: true },
-      { to: "/", label: "Status" },
+      { to: "/status", label: "Status" },
       { to: "/contact", label: "Support" },
     ],
   },
   {
     title: "Company",
     links: [
-      { to: "/", label: "Blog" },
       { to: "/about", label: "About" },
-      { to: "/", label: "Privacy" },
-      { to: "/", label: "Terms" },
-      { to: "/", label: "Careers" },
+      { to: "/contact", label: "Contact" },
+      { to: "/privacy", label: "Privacy" },
+      { to: "/terms", label: "Terms" },
     ],
   },
 ] as const;
@@ -49,11 +47,13 @@ export function SiteFooter() {
             />
           </Link>
           <p className="text-sm text-muted mt-5 max-w-xs leading-relaxed">
-            Front-end observability for engineering teams who ship to real users.
+            Product analytics built for developers. Fast, privacy-friendly, and open.
           </p>
           <div className="mt-6 flex items-center gap-2 text-xs text-muted">
             <span className="size-2 rounded-full bg-success" />
-            All systems normal
+            <Link to="/status" className="hover:text-foreground transition-colors">
+              All systems normal
+            </Link>
           </div>
         </div>
         {cols.map((c) => (
@@ -75,8 +75,8 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-border">
         <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
-          <p>© {new Date().getFullYear()} Observe.js Inc. All rights reserved.</p>
-          <p className="font-mono">SOC 2 · GDPR · HIPAA-ready</p>
+          <p>© {new Date().getFullYear()} Observe.js. Public Beta v0.9.</p>
+          <p className="font-mono">Privacy-friendly · GDPR-ready</p>
         </div>
       </div>
     </footer>

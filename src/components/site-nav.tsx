@@ -1,16 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { Menu, X } from "lucide-react";
+import { Github, Menu, X } from "lucide-react";
 import observeLogo from "@/assets/observejs-logo.png.asset.json";
+import { BetaBadge } from "@/components/beta-badge";
 
 
 const links = [
   { to: "/features", label: "Features" },
-  { to: "/integrations", label: "Integrations" },
   { to: "/pricing", label: "Pricing" },
   { to: "/docs", label: "Docs" },
-  { to: "/about", label: "Company" },
+  { to: "/roadmap", label: "Roadmap" },
 ] as const;
 
 export function SiteNav() {
@@ -48,13 +48,14 @@ export function SiteNav() {
             : "bg-white/[0.02] border border-white/10 backdrop-blur-md"
         }`}
       >
-        <div className="flex items-center gap-6 sm:gap-8 min-w-0">
-          <Link to="/" className="flex items-center shrink-0" aria-label="Observe.js home">
+        <div className="flex items-center gap-4 sm:gap-6 min-w-0">
+          <Link to="/" className="flex items-center gap-2 shrink-0" aria-label="Observe.js home">
             <img
               src={observeLogo.url}
               alt="Observe.js"
               className="h-8 sm:h-9 w-auto drop-shadow-[0_0_12px_rgba(139,92,246,0.35)]"
             />
+            <BetaBadge className="hidden md:inline-flex" />
           </Link>
           <div className="hidden lg:flex gap-6 text-[12px] font-medium text-muted">
             {links.map((l) => (
@@ -68,6 +69,14 @@ export function SiteNav() {
                 {l.label}
               </Link>
             ))}
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
+            >
+              <Github className="size-3.5" /> GitHub
+            </a>
           </div>
         </div>
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
