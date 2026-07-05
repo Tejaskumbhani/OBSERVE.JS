@@ -268,9 +268,9 @@ function SettingsHeader({ current }: { current: Item }) {
             {current.label}
           </span>
         </div>
-        <h1 className="mt-1 text-[26px] font-semibold tracking-tight">Workspace settings</h1>
+        <h1 className="mt-1 text-[26px] font-semibold tracking-tight">Settings</h1>
         <p className="text-[13px] text-muted mt-1 max-w-2xl">
-          Configure the workspace, billing, security and developer surface for your team.
+          Manage your account, workspace, projects and developer tools from one place.
         </p>
       </div>
     </div>
