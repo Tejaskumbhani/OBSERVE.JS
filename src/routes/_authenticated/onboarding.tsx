@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+import observeLogo from "@/assets/observejs-logo.png.asset.json";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -94,13 +95,8 @@ function OnboardingPage() {
 
       {/* Top bar */}
       <header className="h-14 px-5 sm:px-8 border-b border-white/8 bg-black/40 backdrop-blur-xl flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2">
-          <span className="grid place-items-center size-6 rounded-md bg-primary shadow-[0_0_18px_rgba(99,102,241,0.55)]">
-            <span className="size-1.5 rounded-full bg-white" />
-          </span>
-          <span className="font-mono text-[13px] font-semibold tracking-tight">
-            OBSERVE<span className="text-muted">.JS</span>
-          </span>
+        <Link to="/" className="inline-flex items-center" aria-label="Observe.js home">
+          <img src={observeLogo.url} alt="Observe.js" className="h-6 w-auto drop-shadow-[0_0_10px_rgba(139,92,246,0.35)]" />
         </Link>
         <button
           onClick={finish}
