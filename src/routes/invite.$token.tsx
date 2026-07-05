@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import observeLogo from "@/assets/observejs-logo.png.asset.json";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { useQueryClient } from "@tanstack/react-query";
@@ -62,8 +63,8 @@ function InvitePage() {
   return (
     <div className="min-h-screen bg-background text-foreground flex items-center justify-center px-6">
       <div className="w-full max-w-md rounded-2xl border border-border bg-card p-8">
-        <Link to="/" className="font-mono font-bold tracking-tighter text-xl text-primary block mb-6">
-          OBSERVE.JS
+        <Link to="/" className="inline-flex items-center mb-6" aria-label="Observe.js home">
+          <img src={observeLogo.url} alt="Observe.js" className="h-8 w-auto drop-shadow-[0_0_12px_rgba(139,92,246,0.35)]" />
         </Link>
 
         {loading && <p className="text-sm text-muted">Loading invitation…</p>}
