@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/page-shell";
 import { RoadmapGrid } from "@/components/roadmap-grid";
 import { EarlyAccessForm } from "@/components/early-access-form";
-import { BetaBadge } from "@/components/beta-badge";
 
 export const Route = createFileRoute("/roadmap")({
   head: () => ({
@@ -30,7 +29,7 @@ function RoadmapPage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow={<BetaBadge />}
+        eyebrow="Public Beta v0.9"
         title="What we're building next."
         subtitle="Observe.js is in public beta. Analytics, sessions, and the SDK are shipping today. Here's what's coming after."
       />
