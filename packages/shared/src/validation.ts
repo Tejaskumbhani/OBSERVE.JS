@@ -57,7 +57,18 @@ export const baseEventSchema = z.object({
   browserVersion: optString(64),
   os: optString(64),
   osVersion: optString(64),
-  device: z.enum(["desktop", "mobile", "tablet", "bot", "unknown"]).optional(),
+  // Legacy SDK sends `device` as a nested object { browser, os, device: "desktop", ... }.
+  // Unwrap it to the string form before enum validation; `normalizeEvent` re-hydrates
+  // the browser/os/etc. fields onto the root afterward.
+  device: z
+    .preprocess((v) => {
+      if (v && typeof v === "object" && !Array.isArray(v)) {
+        const nested = (v as { device?: unknown }).device;
+        return typeof nested === "string" ? nested : undefined;
+      }
+      return v;
+    }, z.enum(["desktop", "mobile", "tablet", "bot", "unknown"]).optional())
+    .optional(),
   language: optString(32),
   timezone: optString(64),
 
