@@ -560,12 +560,12 @@ function InstallStep({
 
   const snippet = useMemo(() => {
     if (fw === "html") {
-      return `<script>\n  window.__OBSERVE_ID = '${trackingKey}';\n  import("/observe.js");\n</script>`;
+      return `<script>\n  window.__OBSERVE_ID = '${trackingKey}';\n  window.__OBSERVE_ENDPOINT = 'https://observejs.lovable.app/api/public/ingest';\n</script>\n<script async src="https://observejs.lovable.app/observe.js"></script>`;
     }
     if (fw === "next") {
-      return `// app/layout.tsx\nimport Script from "next/script";\n\nexport default function RootLayout({ children }) {\n  return (\n    <html><head>\n      <Script id="observe" strategy="afterInteractive">{\`\n        window.__OBSERVE_ID = '${trackingKey}';\n        import("/observe.js");\n      \`}</Script>\n    </head><body>{children}</body></html>\n  );\n}`;
+      return `// app/layout.tsx\nimport Script from "next/script";\n\nexport default function RootLayout({ children }) {\n  return (\n    <html><head>\n      <Script id="observe-config" strategy="beforeInteractive">{\`\n        window.__OBSERVE_ID = '${trackingKey}';\n        window.__OBSERVE_ENDPOINT = 'https://observejs.lovable.app/api/public/ingest';\n      \`}</Script>\n      <Script src="https://observejs.lovable.app/observe.js" strategy="afterInteractive" />\n    </head><body>{children}</body></html>\n  );\n}`;
     }
-    return `import { observe } from "@observejs/sdk";\n\nobserve.init({ key: "${trackingKey}" });`;
+    return `import { Observe } from "@observejs/browser";\n\nObserve.init({\n  apiKey: "${trackingKey}",\n  apiUrl: "https://observejs.lovable.app/api/public",\n});`;
   }, [fw, trackingKey]);
 
   async function copy() {
