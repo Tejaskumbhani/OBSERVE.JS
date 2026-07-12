@@ -969,6 +969,17 @@ export type Database = {
         Args: { _key: string; _max: number; _window_seconds: number }
         Returns: boolean
       }
+      get_invitation_by_token: {
+        Args: { _token: string }
+        Returns: {
+          accepted_at: string
+          email: string
+          expires_at: string
+          id: string
+          role: Database["public"]["Enums"]["team_role"]
+          team_name: string
+        }[]
+      }
       has_team_role: {
         Args: {
           _role: Database["public"]["Enums"]["team_role"]

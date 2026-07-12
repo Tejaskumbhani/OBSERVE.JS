@@ -116,25 +116,20 @@ export const getInvitationByToken = createServerFn({ method: "GET" })
       process.env.SUPABASE_PUBLISHABLE_KEY!,
       { auth: { persistSession: false, autoRefreshToken: false } },
     );
-    const { data: invite, error } = await supa
-      .from("invitations")
-      .select("id, email, role, expires_at, accepted_at, team_id")
-      .eq("token", data.token)
-      .maybeSingle();
+    const { data: rows, error } = await (supa as any).rpc(
+      "get_invitation_by_token",
+      { _token: data.token },
+    );
     if (error) throw error;
+    const invite = Array.isArray(rows) ? rows[0] : rows;
     if (!invite) return null;
-    const { data: team } = await supa
-      .from("teams")
-      .select("name")
-      .eq("id", invite.team_id)
-      .maybeSingle();
     return {
       id: invite.id,
       email: invite.email,
       role: invite.role,
       expiresAt: invite.expires_at,
       acceptedAt: invite.accepted_at,
-      teamName: team?.name ?? null,
+      teamName: invite.team_name ?? null,
     };
   });
 
