@@ -131,7 +131,10 @@ import { ObserveProvider as Base } from "@observejs/nextjs";
 
 export function ObserveProvider({ children }: { children: React.ReactNode }) {
   return (
-    <Base apiKey={process.env.NEXT_PUBLIC_OBSERVE_API_KEY!}>
+    <Base
+      apiKey={process.env.NEXT_PUBLIC_OBSERVE_API_KEY!}
+      apiUrl="https://observejs.lovable.app/api/public"
+    >
       {children}
     </Base>
   );
@@ -144,7 +147,10 @@ import { ObserveProvider as Base } from "@observejs/nextjs";
 
 export function ObserveProvider({ children }) {
   return (
-    <Base apiKey={process.env.NEXT_PUBLIC_OBSERVE_API_KEY}>
+    <Base
+      apiKey={process.env.NEXT_PUBLIC_OBSERVE_API_KEY}
+      apiUrl="https://observejs.lovable.app/api/public"
+    >
       {children}
     </Base>
   );
@@ -182,7 +188,10 @@ function printManualLayout() {
   log(c.dim("    // app/layout.tsx"));
   log(c.dim("    import { ObserveProvider } from \"@observejs/nextjs\";"));
   log("");
-  log(c.dim("    <ObserveProvider apiKey={process.env.NEXT_PUBLIC_OBSERVE_API_KEY!}>"));
+  log(c.dim("    <ObserveProvider"));
+  log(c.dim("      apiKey={process.env.NEXT_PUBLIC_OBSERVE_API_KEY!}"));
+  log(c.dim("      apiUrl=\"https://observejs.lovable.app/api/public\""));
+  log(c.dim("    >"));
   log(c.dim("      {children}"));
   log(c.dim("    </ObserveProvider>"));
   log("");

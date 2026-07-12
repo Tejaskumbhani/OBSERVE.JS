@@ -50,7 +50,10 @@ import { ObserveProvider as Base } from "@observejs/nextjs";
 
 export function ObserveProvider({ children }: { children: React.ReactNode }) {
   return (
-    <Base apiKey={process.env.NEXT_PUBLIC_OBSERVE_API_KEY!}>
+    <Base
+      apiKey={process.env.NEXT_PUBLIC_OBSERVE_API_KEY!}
+      apiUrl="https://observejs.lovable.app/api/public"
+    >
       {children}
     </Base>
   );

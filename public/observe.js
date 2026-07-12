@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  const DEFAULT_ENDPOINT = "/api/public/ingest";
+  const DEFAULT_ENDPOINT = "https://observejs.lovable.app/api/public/ingest";
   const FLUSH_INTERVAL_MS = 5000;
   const MAX_BATCH_SIZE = 50;
   const RETRIES = 3;

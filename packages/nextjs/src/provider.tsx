@@ -23,6 +23,7 @@ export interface ObserveProviderProps extends Omit<ObserveConfig, "apiKey"> {
  */
 export function ObserveProvider({
   apiKey,
+  apiUrl = "https://observejs.lovable.app/api/public",
   disabled,
   disablePageViews,
   plugins,
@@ -52,6 +53,7 @@ export function ObserveProvider({
 
       Observe.init({
         apiKey,
+        apiUrl,
         plugins: [...extras, ...(plugins ?? [])],
         ...rest,
       });

@@ -13,11 +13,12 @@ export const DEFAULTS = {
 } as const;
 
 export function resolveConfig(input: ObserveConfig): ResolvedConfig {
-  if (!input || !input.apiKey || typeof input.apiKey !== "string") {
+  const apiKey = input?.apiKey ?? input?.key;
+  if (!input || !apiKey || typeof apiKey !== "string") {
     throw new Error("[observe] init: `apiKey` is required");
   }
   return {
-    apiKey: input.apiKey,
+    apiKey,
     apiUrl: (input.apiUrl ?? DEFAULTS.apiUrl).replace(/\/+$/, ""),
     environment: input.environment ?? DEFAULTS.environment,
     release: input.release,
