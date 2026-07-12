@@ -140,14 +140,18 @@ function buildSnippet(fw: FW, key: string): string {
   if (fw === "html") {
     return `<script>
   window.__OBSERVE_ID = '${key}';
-  import("/observe.js");
-</script>`;
+  window.__OBSERVE_ENDPOINT = 'https://observejs.lovable.app/api/public/ingest';
+</script>
+<script async src="https://observejs.lovable.app/observe.js"></script>`;
   }
   if (fw === "react") {
     return `// main.tsx
-import { observe } from "@observejs/sdk";
+import { Observe } from "@observejs/browser";
 
-observe.init({ key: "${key}" });`;
+Observe.init({
+  apiKey: "${key}",
+  apiUrl: "https://observejs.lovable.app/api/public",
+});`;
   }
   if (fw === "next") {
     return `// 1. Install
@@ -175,7 +179,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }`;
   }
   return `// main.ts
-import { observe } from "@observejs/sdk";
+import { Observe } from "@observejs/browser";
 
-observe.init({ key: "${key}" });`;
+Observe.init({
+  apiKey: "${key}",
+  apiUrl: "https://observejs.lovable.app/api/public",
+});`;
 }
