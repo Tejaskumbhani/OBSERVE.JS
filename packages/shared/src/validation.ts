@@ -24,7 +24,7 @@ const jsonObject = z.record(jsonValue);
  * Base event schema — every plugin must produce events that pass this.
  * --------------------------------------------------------------------- */
 
-export const baseEventSchema = z.object({
+const rawEventSchema = z.object({
   eventId: z.string().min(8).max(128),
   eventName: safeString(LIMITS.MAX_EVENT_NAME_LENGTH),
   eventType: safeString(64).default("track"),
@@ -57,18 +57,7 @@ export const baseEventSchema = z.object({
   browserVersion: optString(64),
   os: optString(64),
   osVersion: optString(64),
-  // Legacy SDK sends `device` as a nested object { browser, os, device: "desktop", ... }.
-  // Unwrap it to the string form before enum validation; `normalizeEvent` re-hydrates
-  // the browser/os/etc. fields onto the root afterward.
-  device: z
-    .preprocess((v) => {
-      if (v && typeof v === "object" && !Array.isArray(v)) {
-        const nested = (v as { device?: unknown }).device;
-        return typeof nested === "string" ? nested : undefined;
-      }
-      return v;
-    }, z.enum(["desktop", "mobile", "tablet", "bot", "unknown"]).optional())
-    .optional(),
+  device: z.enum(["desktop", "mobile", "tablet", "bot", "unknown"]).optional(),
   language: optString(32),
   timezone: optString(64),
 
@@ -79,6 +68,38 @@ export const baseEventSchema = z.object({
   metadata: jsonObject.optional(),
   properties: jsonObject.optional(),
 });
+
+/**
+ * The `@observejs/browser` SDK (v0.1.0) ships a nested `device` object
+ * `{ browser, browserVersion, os, osVersion, device: "desktop", language, timezone, userAgent, screen }`
+ * and a nested `sdk` object `{ name, version, api }`. Preprocess events to flatten
+ * those onto the root before enum validation runs, so both the legacy and modern
+ * flat shapes validate successfully.
+ */
+export const baseEventSchema = z.preprocess((input) => {
+  if (!input || typeof input !== "object" || Array.isArray(input)) return input;
+  const src = input as Record<string, unknown>;
+  const out: Record<string, unknown> = { ...src };
+  const d = src.device;
+  if (d && typeof d === "object" && !Array.isArray(d)) {
+    const nested = d as Record<string, unknown>;
+    if (out.browser === undefined && typeof nested.browser === "string") out.browser = nested.browser;
+    if (out.browserVersion === undefined && typeof nested.browserVersion === "string") out.browserVersion = nested.browserVersion;
+    if (out.os === undefined && typeof nested.os === "string") out.os = nested.os;
+    if (out.osVersion === undefined && typeof nested.osVersion === "string") out.osVersion = nested.osVersion;
+    if (out.language === undefined && typeof nested.language === "string") out.language = nested.language;
+    if (out.timezone === undefined && typeof nested.timezone === "string") out.timezone = nested.timezone;
+    out.device = typeof nested.device === "string" ? nested.device : undefined;
+  }
+  const s = src.sdk;
+  if (s && typeof s === "object" && !Array.isArray(s)) {
+    const nested = s as Record<string, unknown>;
+    if (out.sdkName === undefined && typeof nested.name === "string") out.sdkName = nested.name;
+    if (out.sdkVersion === undefined && typeof nested.version === "string") out.sdkVersion = nested.version;
+    if (out.apiVersion === undefined && typeof nested.api === "string") out.apiVersion = nested.api;
+  }
+  return out;
+}, rawEventSchema);
 
 export const ingestRequestSchema = z.object({
   events: z.array(baseEventSchema).min(1).max(LIMITS.MAX_BATCH_EVENTS),
