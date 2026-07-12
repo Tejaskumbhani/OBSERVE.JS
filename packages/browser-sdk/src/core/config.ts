@@ -1,7 +1,7 @@
 import type { ObserveConfig, ResolvedConfig } from "../types";
 
 export const DEFAULTS = {
-  apiUrl: "https://ingest.observejs.com",
+  apiUrl: "https://observejs.lovable.app/api/public",
   environment: "production",
   debug: false,
   batchSize: 20,

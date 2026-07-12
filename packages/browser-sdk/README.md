@@ -60,7 +60,7 @@ All options for `Observe.init(config)`:
 | Option            | Type                          | Default                          | Description |
 | ----------------- | ----------------------------- | -------------------------------- | ----------- |
 | `apiKey`          | `string` **required**         | —                                | Project tracking key (publishable). |
-| `apiUrl`          | `string`                      | `https://ingest.observejs.com`   | Ingestion base URL. Override for self-hosting. |
+| `apiUrl`          | `string`                      | `https://observejs.lovable.app/api/public` | Ingestion base URL. Override for self-hosting. |
 | `environment`     | `string`                      | `"production"`                   | Environment slug (`"production"`, `"staging"`, `"dev"`, …). |
 | `release`         | `string`                      | —                                | App version / git SHA for source-map correlation. |
 | `debug`           | `boolean`                     | `false`                          | Verbose console logging. |
@@ -83,7 +83,7 @@ import { Observe } from "@observejs/browser";
 
 Observe.init({
   apiKey: import.meta.env.VITE_OBSERVE_KEY,
-  apiUrl: "https://ingest.observejs.com",
+  apiUrl: "https://observejs.lovable.app/api/public",
   environment: import.meta.env.MODE,        // "production" | "development"
   release: __APP_VERSION__,                  // injected at build time
   debug: import.meta.env.DEV,

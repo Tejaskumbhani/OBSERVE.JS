@@ -163,7 +163,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
-        <ObserveProvider apiKey={process.env.NEXT_PUBLIC_OBSERVE_API_KEY!}>
+        <ObserveProvider
+          apiKey={process.env.NEXT_PUBLIC_OBSERVE_API_KEY!}
+          apiUrl="https://observejs.lovable.app/api/public"
+        >
           {children}
         </ObserveProvider>
       </body>
