@@ -11,7 +11,7 @@ export const INGEST_API_VERSION = "v1";
 
 export interface ObserveConfig {
   /** Project tracking key (publishable). Required. */
-  apiKey: string;
+  apiKey?: string;
   /** @deprecated Use `apiKey`. Kept so older snippets do not fail silently. */
   key?: string;
   /** Ingestion base URL. Defaults to https://observejs.lovable.app/api/public */
