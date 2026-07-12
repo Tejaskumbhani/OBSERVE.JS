@@ -12,7 +12,7 @@ export const INGEST_API_VERSION = "v1";
 export interface ObserveConfig {
   /** Project tracking key (publishable). Required. */
   apiKey: string;
-  /** Ingestion base URL. Defaults to https://ingest.observejs.com */
+  /** Ingestion base URL. Defaults to https://observejs.lovable.app/api/public */
   apiUrl?: string;
   /** Environment slug (e.g. "production", "staging"). */
   environment?: string;
