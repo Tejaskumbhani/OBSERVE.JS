@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Observe } from "@observejs/browser";
 import type { ObserveConfig, Plugin } from "@observejs/browser";
 import { usePageView } from "./use-page-view";
@@ -31,8 +31,10 @@ export function ObserveProvider({
   ...rest
 }: ObserveProviderProps) {
   const initialized = useRef(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    setReady(false);
     if (disabled || initialized.current || !apiKey) return;
     initialized.current = true;
 
@@ -57,6 +59,7 @@ export function ObserveProvider({
         plugins: [...extras, ...(plugins ?? [])],
         ...rest,
       });
+      setReady(true);
     })();
 
     return () => {
@@ -67,13 +70,14 @@ export function ObserveProvider({
         /* noop */
       }
       initialized.current = false;
+      setReady(false);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [apiKey, disabled]);
+  }, [apiKey, apiUrl, disabled]);
 
   return (
     <>
-      {!disabled && !disablePageViews ? <PageViewTracker /> : null}
+      {ready && !disabled && !disablePageViews ? <PageViewTracker /> : null}
       {children}
     </>
   );
